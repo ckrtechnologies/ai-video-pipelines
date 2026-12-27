@@ -1,0 +1,263 @@
+{
+  "title": "How Docker Containers Actually Work Under The Hood",
+  "style_id": "d06_cad_cyanotype_light",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+5%",
+  "music": true,
+  "music_db": -24.0,
+  "burn_captions": true,
+  "transition_sec": 0.25,
+  "thumbnail_metric": "0ms VM Boot",
+  "thumbnail_text": "How Docker Really Works",
+  "beats": [
+    {
+      "type": "motion_card",
+      "narration": "Every time you run docker run, a full Linux environment spins up in less than half a second. Most developers assume Docker is just a lightweight virtual machine.",
+      "headline": "Instant Boot",
+      "metric": "400ms",
+      "sublabel": "Cold Start To Running Process",
+      "sfx": "c01_transitions__01_silk_air_whoosh_fast.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "If you open a container shell and run ps, you see PID 1, your own filesystem, and your own IP address. It looks completely isolated.",
+      "headline": "Inside A Container",
+      "code": [
+        "$ docker exec -it api sh",
+        "PID 1     node server.js",
+        "eth0      172.17.0.2/16"
+      ],
+      "transition": "smoothleft",
+      "sfx": "c02_tactile_clicks__01_ceramic_keycap_thock.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "But here is the twist: there is no hypervisor, no virtual BIOS, and no second operating system running inside that container at all.",
+      "headline": "No Virtual Machine",
+      "metric": "0 Hypervisors",
+      "sublabel": "Shared Host Linux Kernel",
+      "transition": "fade",
+      "sfx": "c06_subtle_impacts__01_clean_keynote_sub_hit.wav",
+      "pause_after_sec": 0.12
+    },
+    {
+      "type": "motion_card",
+      "narration": "A traditional virtual machine virtualizes hardware. A hypervisor carves out virtual CPUs, virtual RAM, and boots a completely separate guest kernel on top.",
+      "headline": "VM vs Container",
+      "metric": "18 MB",
+      "sublabel": "Footprint Without Guest OS",
+      "cutaway": { "from": "1.2 GB VM", "to": "18 MB" },
+      "transition": "smoothleft",
+      "sfx": "c05_payoff_chimes__03_emerald_success_spark.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "broll",
+      "narration": "That guest kernel duplicates scheduling, memory management, and disk drivers that your host machine is already running.",
+      "broll_query": "pc_motherboard_ram_slots",
+      "transition": "wipeleft",
+      "sfx": "c01_transitions__04_clean_whip_cut.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "A Docker container skips all of that. To the host Linux kernel, your containerized Node or Python app is literally just another normal process.",
+      "headline": "Host Kernel View",
+      "code": [
+        "$ ps aux | grep node",
+        "root  48291  0.4%  node server.js"
+      ],
+      "transition": "smoothleft",
+      "sfx": "c04_data_ticks__03_code_spotlight_glide.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "In fact, Docker itself did not invent containerization. It simply wrapped three existing Linux kernel primitives into one clean developer workflow: Namespaces, Cgroups, and OverlayFS.",
+      "headline": "Kernel Primitives",
+      "sublabel": "How Containers Are Built",
+      "nodes": ["Namespaces", "Cgroups", "OverlayFS"],
+      "transition": "slideleft",
+      "sfx": "c03_ui_pops__03_double_bubble_stagger.wav",
+      "pause_after_sec": 0.12
+    },
+    {
+      "type": "motion_card",
+      "narration": "First up: Namespaces. Namespaces control what a process is allowed to see. Without them, any process on Linux can inspect every other running program.",
+      "headline": "Namespaces",
+      "metric": "Isolated View",
+      "sublabel": "Controls Process Visibility",
+      "transition": "fade",
+      "sfx": "c01_transitions__02_warm_paper_glide.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "When Docker starts a container, it asks the kernel to create a fresh PID namespace. Inside the container, your app thinks it is Process ID 1.",
+      "headline": "PID Namespace",
+      "code": [
+        "Container View  -> PID 1 (Isolated)",
+        "Host Kernel     -> PID 48291 (Real)"
+      ],
+      "transition": "smoothleft",
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "At the exact same time, a Network Namespace gives the container its own virtual network card, routing table, and local loopback, connected to the host via a veth pair.",
+      "headline": "Network Isolation",
+      "sublabel": "Virtual Ethernet Bridge",
+      "nodes": ["veth0", "docker0", "Host eth0"],
+      "transition": "wipeleft",
+      "sfx": "c03_ui_pops__02_water_droplet_blip.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "A Mount Namespace isolates the root filesystem, a UTS Namespace gives it a private hostname, and an IPC Namespace blocks shared memory leaks.",
+      "headline": "Six Core Namespaces",
+      "code": [
+        "PID  -> Process tree",
+        "NET  -> Virtual NIC and IP",
+        "MNT  -> Root filesystem",
+        "UTS  -> Private hostname"
+      ],
+      "transition": "smoothleft",
+      "sfx": "c02_tactile_clicks__02_braun_rotary_detent.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "You can even create a mini container right now without Docker installed, using a single Linux command called unshare.",
+      "headline": "DIY Container",
+      "code": [
+        "$ unshare --pid --net --mount --fork /bin/sh"
+      ],
+      "transition": "slideleft",
+      "sfx": "c05_payoff_chimes__03_emerald_success_spark.wav",
+      "pause_after_sec": 0.12
+    },
+    {
+      "type": "broll",
+      "narration": "Namespaces solve visibility, but they do not stop a buggy container from eating 100 percent of your server CPU or crashing the host with a memory leak.",
+      "broll_query": "stressed_frustrated_developer",
+      "transition": "fade",
+      "sfx": "c06_subtle_impacts__03_soft_analog_error_buzz.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "That is the job of Control Groups, or cgroups. If Namespaces control what a process can see, cgroups control how much hardware it can use.",
+      "headline": "Control Groups",
+      "metric": "cgroups v2",
+      "sublabel": "Strict CPU And RAM Limits",
+      "transition": "smoothleft",
+      "sfx": "c01_transitions__03_frosted_glass_shimmer_swipe.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "When you pass memory equals 512m or cpus equals 1.5, Docker writes those exact numbers into the kernel virtual files under slash sys slash fs slash cgroup.",
+      "headline": "Kernel Resource Files",
+      "code": [
+        "$ docker run --memory=512m --cpus=1.5 api",
+        "# Kernel writes:",
+        "/sys/fs/cgroup/memory.max = 536870912"
+      ],
+      "transition": "wipeleft",
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "If your container crosses that memory ceiling, the Linux kernel Out-Of-Memory killer terminates only that cgroup, leaving every other container on the machine untouched.",
+      "headline": "Isolated Blast Radius",
+      "metric": "OOM Killed",
+      "sublabel": "Host Stays Online",
+      "transition": "fade",
+      "sfx": "c06_subtle_impacts__01_clean_keynote_sub_hit.wav",
+      "pause_after_sec": 0.12
+    },
+    {
+      "type": "motion_card",
+      "narration": "Third: how can you launch twenty containers from a one-gigabyte image without copying twenty gigabytes of files on disk?",
+      "headline": "Shared Layers",
+      "metric": "20x Less Disk",
+      "sublabel": "Copy-On-Write Storage",
+      "cutaway": { "from": "20 GB Copies", "to": "1 GB Shared" },
+      "transition": "smoothleft",
+      "sfx": "c01_transitions__01_silk_air_whoosh_fast.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "Docker uses a union filesystem called OverlayFS. Every instruction in your Dockerfile creates an immutable, read-only layer stacked like transparent sheets.",
+      "headline": "Dockerfile Layers",
+      "code": [
+        "FROM node:20-alpine   # Layer 1",
+        "COPY package.json .   # Layer 2",
+        "RUN npm ci            # Layer 3"
+      ],
+      "transition": "slideleft",
+      "sfx": "c04_data_ticks__02_velvet_chart_riser_ticks.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "When a container starts, Docker adds one razor-thin writable layer on top called the UpperDir. Reads fall through to the shared base; writes happen only in that top layer.",
+      "headline": "OverlayFS Stack",
+      "sublabel": "Unified Mount View",
+      "layers": [
+        "UpperDir  (Writable Container)",
+        "LowerDir  (Read-Only App Layers)",
+        "BaseDir   (Read-Only Alpine RootFS)"
+      ],
+      "transition": "smoothleft",
+      "sfx": "c03_ui_pops__01_soft_wooden_pop.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "motion_card",
+      "narration": "That copy-on-write trick is why rebuilding one line of app code takes seconds instead of re-downloading the entire operating system.",
+      "headline": "Build Cache Speed",
+      "metric": "34x Faster",
+      "sublabel": "Cached Layer Reuse",
+      "bars": [
+        { "label": "Clean Build", "value": 48, "display": "48.0s", "highlight": false },
+        { "label": "Cached Layer", "value": 1.4, "display": "1.4s", "highlight": true }
+      ],
+      "transition": "wipeleft",
+      "sfx": "c05_payoff_chimes__02_teenage_eng_synth_confirm.wav",
+      "pause_after_sec": 0.12
+    },
+    {
+      "type": "motion_card",
+      "narration": "So when you run docker run, Docker pulls the OverlayFS layers, creates isolated Namespaces, attaches cgroup limits, and executes your app directly on the host kernel.",
+      "headline": "Execution Flow",
+      "sublabel": "docker run Under The Hood",
+      "nodes": ["OverlayFS", "Namespaces + cgroups", "Host Kernel"],
+      "transition": "smoothleft",
+      "sfx": "c06_subtle_impacts__02_airy_harmonic_riser.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "broll",
+      "narration": "There is one major trade-off: because every container shares the same host kernel, a kernel exploit inside an untrusted container is far more dangerous than inside a VM.",
+      "broll_query": "cybersecurity_hacker_hoodie",
+      "transition": "fade",
+      "sfx": "c06_subtle_impacts__03_soft_analog_error_buzz.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "type": "broll",
+      "narration": "That is why cloud providers pair containers with micro-VMs like AWS Firecracker or sandboxes like gVisor, giving you container speed with virtual-machine boundaries.",
+      "broll_query": "datacenter_server_racks",
+      "transition": "fade",
+      "sfx": "c05_payoff_chimes__01_warm_glass_fifth.wav",
+      "pause_after_sec": 0.2
+    }
+  ]
+}

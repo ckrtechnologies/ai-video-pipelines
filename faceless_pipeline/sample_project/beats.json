@@ -1,0 +1,60 @@
+{
+  "title": "Why Edge Functions Are 10x Faster",
+  "style_id": "d07_emerald_quant_telemetry",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+8%",
+  "music": true,
+  "music_db": -24.0,
+  "burn_captions": true,
+  "transition_sec": 0.22,
+  "thumbnail_metric": "12ms",
+  "thumbnail_text": "Edge Compute Explained",
+  "beats": [
+    {
+      "type": "motion_card",
+      "narration": "A traditional cloud server takes four hundred milliseconds just to respond.",
+      "headline": "Origin Latency",
+      "sublabel": "Single Region Server",
+      "odometer": { "target": 400, "suffix": "ms", "decimals": 0, "label": "400ms" },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Edge functions run in thirty-five global cities right next to your users.",
+      "headline": "Global Edge Network",
+      "sublabel": "Zero Cold Hops",
+      "nodes": ["User", "Edge POP", "KV Cache"],
+      "transition": "smoothleft",
+      "sfx": "c03_ui_pops__02_water_droplet_blip.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Deployments take one single command from your terminal.",
+      "headline": "Instant Deploy",
+      "terminal": [
+        "$ npx edge deploy --prod",
+        "✓ Live in 35 regions (420ms)"
+      ],
+      "transition": "wipeleft",
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "And throughput scales linearly as traffic spikes.",
+      "headline": "Throughput Growth",
+      "sublabel": "Requests Per Second",
+      "chart": [
+        { "x": "10s", "y": 12 },
+        { "x": "20s", "y": 38 },
+        { "x": "30s", "y": 74 },
+        { "x": "40s", "y": 98 }
+      ],
+      "transition": "smoothleft",
+      "sfx": "c05_payoff_chimes__03_emerald_success_spark.wav",
+      "pause_after_sec": 0.08
+    }
+  ]
+}

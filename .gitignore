@@ -1,0 +1,23 @@
+# OS & Python
+.DS_Store
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Node / HyperFrames cache
+node_modules/
+.hyperframes/
+
+# Pipeline generated build & heavy video outputs (keep beats.json, reports, source code)
+faceless_pipeline/*/build/
+faceless_pipeline/*/output/*.mp4
+faceless_pipeline/*/output/shorts/
+faceless-hyperframe/*/output/
+faceless-hyperframe/*/assets/
+faceless-hyperframe/*/compositions/
+canvas_evolution_pipeline/*/build/
+canvas_evolution_pipeline/*/output/*.mp4
+*.mov

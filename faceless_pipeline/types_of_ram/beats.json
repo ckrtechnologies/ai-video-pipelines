@@ -1,0 +1,1060 @@
+{
+  "title": "Every Type of RAM Explained: DDR1 to DDR6, LPDDR, GDDR and HBM",
+  "total_scenes": 69,
+  "style_id": "d01_braun_swiss_orange",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+8%",
+  "music": false,
+  "music_db": -24,
+  "burn_captions": true,
+  "transition_sec": 0.22,
+  "thumbnail_metric": "23x Faster",
+  "thumbnail_text": "DDR1 vs DDR5",
+  "beats": [
+    {
+      "scene": 1,
+      "type": "motion_card",
+      "narration": "This 32 gigabyte RAM kit once cost 72 dollars. Now it's 439.",
+      "headline": "32 GB DDR5 Kit",
+      "sublabel": "Lowest US Price, December 2026",
+      "odometer": {
+        "target": 439,
+        "suffix": " USD",
+        "decimals": 0,
+        "label": "KIT PRICE"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d01_braun_swiss_orange"
+    },
+    {
+      "scene": 2,
+      "type": "motion_card",
+      "narration": "So buying the wrong type of RAM has never hurt more.",
+      "headline": "Same Kit, New Price",
+      "bars": [
+        {
+          "label": "Record Low",
+          "value": 72,
+          "display": "$72"
+        },
+        {
+          "label": "Dec 2026",
+          "value": 439,
+          "display": "$439",
+          "highlight": true
+        }
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d01_braun_swiss_orange"
+    },
+    {
+      "scene": 3,
+      "type": "motion_card",
+      "narration": "DDR, LPDDR, GDDR, HBM. Four families, four very different jobs.",
+      "headline": "Four RAM Families",
+      "layers": [
+        "HBM: AI Chips",
+        "GDDR: Graphics",
+        "LPDDR: Phones",
+        "DDR: Computers"
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05,
+      "style_id": "d01_braun_swiss_orange"
+    },
+    {
+      "scene": 4,
+      "type": "motion_card",
+      "narration": "In five minutes, you'll know exactly which one you need.",
+      "headline": "The Roadmap",
+      "nodes": [
+        "Basics",
+        "DDR1 to DDR6",
+        "Families",
+        "Buying"
+      ],
+      "pause_after_sec": 0.1,
+      "style_id": "d01_braun_swiss_orange"
+    },
+    {
+      "scene": 5,
+      "type": "broll",
+      "broll_query": "cpu_microchip_circuit_board",
+      "narration": "First, why does RAM exist? Your processor is painfully impatient.",
+      "transition": "wipeleft",
+      "sfx": "c01_transitions__04_clean_whip_cut.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 6,
+      "type": "motion_card",
+      "narration": "Storage is slow, so active data waits in RAM instead.",
+      "headline": "The Data Path",
+      "nodes": [
+        "SSD",
+        "RAM",
+        "Cache",
+        "CPU"
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "scene": 7,
+      "type": "motion_card",
+      "narration": "The fastest kind is SRAM, built right inside your processor.",
+      "headline": "Memory Pyramid",
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light",
+      "diagram": "pyramid"
+    },
+    {
+      "scene": 8,
+      "type": "motion_card",
+      "narration": "But SRAM needs six transistors for every bit. DRAM needs just one.",
+      "headline": "Transistors per Bit",
+      "cutaway": {
+        "from": "6 Transistors",
+        "to": "1 Transistor"
+      },
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "scene": 9,
+      "type": "motion_card",
+      "narration": "DRAM stores each bit as charge inside a tiny, leaky capacitor.",
+      "headline": "One DRAM Cell",
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light",
+      "diagram": "dram_cell"
+    },
+    {
+      "scene": 10,
+      "type": "motion_card",
+      "narration": "So every cell gets refreshed roughly every 64 milliseconds, or data disappears.",
+      "headline": "Refresh Window",
+      "sublabel": "Why It Is Called Dynamic",
+      "odometer": {
+        "target": 64,
+        "suffix": "ms",
+        "decimals": 0,
+        "label": "REFRESH"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.1,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "scene": 11,
+      "type": "motion_card",
+      "narration": "In the nineties, SDRAM moved data once per clock tick.",
+      "headline": "SDRAM",
+      "sublabel": "One Transfer per Clock",
+      "nodes": [
+        "Clock Up",
+        "Send Data",
+        "Clock Down",
+        "Wait"
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "scene": 12,
+      "type": "motion_card",
+      "narration": "Then engineers had a brilliant idea. Use both edges of the clock.",
+      "headline": "Double Data Rate",
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light",
+      "diagram": "clock_ddr"
+    },
+    {
+      "scene": 13,
+      "type": "motion_card",
+      "narration": "Same clock, double the data. That's literally what DDR means.",
+      "headline": "What DDR Means",
+      "terminal": [
+        "D = Double",
+        "D = Data",
+        "R = Rate"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "scene": 14,
+      "type": "image_kenburns",
+      "narration": "DDR1 arrived around 2000, and topped out at 400 megatransfers.",
+      "headline": "DDR1",
+      "sublabel": "2.5 Volts, 184 Pins",
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light",
+      "image_query": "DDR SDRAM"
+    },
+    {
+      "scene": 15,
+      "type": "motion_card",
+      "narration": "One stick could move 3.2 gigabytes every second. Huge, back then.",
+      "headline": "Module Bandwidth",
+      "bars": [
+        {
+          "label": "PC133 SDRAM",
+          "value": 1.07,
+          "display": "1.07 GB/s"
+        },
+        {
+          "label": "DDR1-400",
+          "value": 3.2,
+          "display": "3.2 GB/s",
+          "highlight": true
+        }
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "scene": 16,
+      "type": "motion_card",
+      "narration": "DDR2 landed in 2003, and doubled the data fetched per access.",
+      "headline": "Prefetch Size",
+      "sublabel": "Bits Grabbed per Pin",
+      "layers": [
+        "DDR2: 4 Bits",
+        "DDR1: 2 Bits",
+        "SDRAM: 1 Bit"
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "scene": 17,
+      "type": "motion_card",
+      "narration": "Speed hit 800 megatransfers, while voltage dropped to 1.8.",
+      "headline": "DDR2 Voltage",
+      "cutaway": {
+        "from": "2.5 V",
+        "to": "1.8 V"
+      },
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "scene": 18,
+      "type": "motion_card",
+      "narration": "DDR3 came in 2007, and ruled computers for almost a decade.",
+      "headline": "DDR3 Era",
+      "sublabel": "JEDEC Peak in MT/s",
+      "chart": [
+        {
+          "x": "DDR1",
+          "y": 400
+        },
+        {
+          "x": "DDR2",
+          "y": 800
+        },
+        {
+          "x": "DDR3",
+          "y": 2133
+        }
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "scene": 19,
+      "type": "motion_card",
+      "narration": "It ran at 1.5 volts, and reached 2,133 megatransfers.",
+      "headline": "DDR3",
+      "sublabel": "1.5 Volts, 240 Pins",
+      "odometer": {
+        "target": 2133,
+        "suffix": " MT/s",
+        "decimals": 0,
+        "label": "DDR3 PEAK"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "scene": 20,
+      "type": "motion_card",
+      "narration": "DDR4 followed in 2014, with 288 pins and just 1.2 volts.",
+      "headline": "Voltage Keeps Falling",
+      "chart": [
+        {
+          "x": "DDR1",
+          "y": 2.5
+        },
+        {
+          "x": "DDR2",
+          "y": 1.8
+        },
+        {
+          "x": "DDR3",
+          "y": 1.5
+        },
+        {
+          "x": "DDR4",
+          "y": 1.2
+        }
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "scene": 21,
+      "type": "motion_card",
+      "narration": "It splits memory into bank groups that work in parallel.",
+      "headline": "Bank Groups",
+      "nodes": [
+        "Controller",
+        "Group 0",
+        "Group 1",
+        "Group 2",
+        "Group 3"
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "scene": 22,
+      "type": "broll",
+      "broll_query": "pc_motherboard_ram_slots",
+      "narration": "The official ceiling is 3,200. That's 25.6 gigabytes per second.",
+      "transition": "smoothleft",
+      "sfx": "c01_transitions__01_silk_air_whoosh_fast.wav",
+      "pause_after_sec": 0.1
+    },
+    {
+      "scene": 23,
+      "type": "motion_card",
+      "narration": "Then came DDR5, the biggest redesign in the whole family.",
+      "headline": "DDR5",
+      "sublabel": "Published 2020, Desktops 2021",
+      "layers": [
+        "Power Chip",
+        "On-Die ECC",
+        "Two Subchannels"
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 24,
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/DDR5_SDRAM",
+      "narration": "The standard was published in 2020, and desktops got it in 2021.",
+      "headline": "DDR5 SDRAM",
+      "pause_after_sec": 0.05,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 25,
+      "type": "motion_card",
+      "narration": "Every stick now works as two independent 32 bit subchannels.",
+      "headline": "One Stick, Two Lanes",
+      "nodes": [
+        "CPU",
+        "Subchannel A",
+        "Subchannel B"
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 26,
+      "type": "motion_card",
+      "narration": "Voltage regulation moved off the motherboard, and onto the stick itself.",
+      "headline": "Power Management",
+      "cutaway": {
+        "from": "Motherboard Power",
+        "to": "On-Module PMIC"
+      },
+      "pause_after_sec": 0.05,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 27,
+      "type": "motion_card",
+      "narration": "And on-die ECC quietly fixes small errors inside each chip.",
+      "headline": "On-Die ECC",
+      "terminal": [
+        "read  1011 0110",
+        "error bit 3",
+        "fixed 1011 1110"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 28,
+      "type": "motion_card",
+      "narration": "But careful. That is not the same as real server ECC.",
+      "headline": "Two Kinds of ECC",
+      "layers": [
+        "Server ECC: Chip to CPU",
+        "On-Die ECC: Chip Only"
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 29,
+      "type": "motion_card",
+      "narration": "Official DDR5 speeds now stretch all the way to 9,200.",
+      "headline": "DDR5 Ceiling",
+      "sublabel": "JEDEC Standard Speed",
+      "odometer": {
+        "target": 9200,
+        "suffix": " MT/s",
+        "decimals": 0,
+        "label": "DDR5 PEAK"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 30,
+      "type": "motion_card",
+      "narration": "That's 23 times faster than the DDR1 we started with.",
+      "headline": "DDR1 to DDR5",
+      "chart": [
+        {
+          "x": "DDR1",
+          "y": 400
+        },
+        {
+          "x": "DDR2",
+          "y": 800
+        },
+        {
+          "x": "DDR3",
+          "y": 2133
+        },
+        {
+          "x": "DDR4",
+          "y": 3200
+        },
+        {
+          "x": "DDR5",
+          "y": 9200
+        }
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.1,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 31,
+      "type": "motion_card",
+      "narration": "Now here's the twist nobody prints on the box. Latency.",
+      "headline": "The Hidden Number",
+      "terminal": [
+        "DDR4-3200 CL16",
+        "DDR5-6000 CL30",
+        "Which is quicker?"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 32,
+      "type": "motion_card",
+      "narration": "DDR4 at CL16 responds in ten nanoseconds. DDR5 at CL30? Also ten.",
+      "headline": "True Latency",
+      "bars": [
+        {
+          "label": "DDR4-3200 CL16",
+          "value": 10,
+          "display": "10 ns"
+        },
+        {
+          "label": "DDR5-6000 CL30",
+          "value": 10,
+          "display": "10 ns",
+          "highlight": true
+        }
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 33,
+      "type": "motion_card",
+      "narration": "The formula is simple. CL times 2,000, divided by speed.",
+      "headline": "Latency Formula",
+      "terminal": [
+        "$ echo $((30 * 2000 / 6000))",
+        "10"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 34,
+      "type": "motion_card",
+      "narration": "So newer RAM isn't quicker to answer. It just carries far more.",
+      "headline": "Bandwidth Wins",
+      "bars": [
+        {
+          "label": "DDR4-3200",
+          "value": 25.6,
+          "display": "25.6 GB/s"
+        },
+        {
+          "label": "DDR5-6000",
+          "value": 48,
+          "display": "48 GB/s",
+          "highlight": true
+        }
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 35,
+      "type": "motion_card",
+      "narration": "Think of a wider highway, with exactly the same speed limit.",
+      "headline": "Wider Highway",
+      "nodes": [
+        "RAM",
+        "Lane 1",
+        "Lane 2",
+        "CPU"
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.1,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "scene": 36,
+      "type": "motion_card",
+      "narration": "What about DDR6? You can't buy it, and nothing supports it yet.",
+      "headline": "DDR6 Status",
+      "sublabel": "As of December 2026",
+      "layers": [
+        "Products: None",
+        "Final Standard: Pending",
+        "Preview: November 2026"
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d09_macos_ide_indigo"
+    },
+    {
+      "scene": 37,
+      "type": "motion_card",
+      "narration": "But JEDEC previewed it in November 2026, starting at 12,800 megatransfers.",
+      "headline": "DDR6 Starting Speed",
+      "sublabel": "JEDEC Preview, Not Final",
+      "odometer": {
+        "target": 12800,
+        "suffix": " MT/s",
+        "decimals": 0,
+        "label": "DDR6 LAUNCH TARGET"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d09_macos_ide_indigo"
+    },
+    {
+      "scene": 38,
+      "type": "motion_card",
+      "narration": "The data bus grows from 64 lines to 96 lines.",
+      "headline": "Wider Data Bus",
+      "bars": [
+        {
+          "label": "DDR5",
+          "value": 64,
+          "display": "64 Lines"
+        },
+        {
+          "label": "DDR6",
+          "value": 96,
+          "display": "96 Lines",
+          "highlight": true
+        }
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d09_macos_ide_indigo"
+    },
+    {
+      "scene": 39,
+      "type": "motion_card",
+      "narration": "And the stick shrinks to 74 millimetres, from about 133 today.",
+      "headline": "Shorter Module",
+      "cutaway": {
+        "from": "133 mm",
+        "to": "74 mm"
+      },
+      "pause_after_sec": 0.05,
+      "style_id": "d09_macos_ide_indigo"
+    },
+    {
+      "scene": 40,
+      "type": "motion_card",
+      "narration": "Reports say servers around 2028, and desktops closer to 2030.",
+      "headline": "Expected Timeline",
+      "sublabel": "Industry Estimates",
+      "nodes": [
+        "Preview 2026",
+        "Servers 2028",
+        "Desktops 2030"
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05,
+      "style_id": "d09_macos_ide_indigo"
+    },
+    {
+      "scene": 41,
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/DDR6_SDRAM",
+      "narration": "So if you need memory today, don't wait for DDR6.",
+      "headline": "DDR6 SDRAM",
+      "pause_after_sec": 0.1,
+      "style_id": "d09_macos_ide_indigo"
+    },
+    {
+      "scene": 42,
+      "type": "image_kenburns",
+      "narration": "Next family. LPDDR, the low power memory inside your phone.",
+      "headline": "LPDDR",
+      "sublabel": "Low Power DDR",
+      "pause_after_sec": 0.05,
+      "style_id": "d07_emerald_quant_telemetry",
+      "image_query": "LPDDR"
+    },
+    {
+      "scene": 43,
+      "type": "motion_card",
+      "narration": "It drops the voltage and sleeps aggressively, so your battery survives.",
+      "headline": "Lower I/O Voltage",
+      "cutaway": {
+        "from": "DDR5 1.1 V",
+        "to": "LPDDR5 0.5 V"
+      },
+      "pause_after_sec": 0.05,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "scene": 44,
+      "type": "motion_card",
+      "narration": "The new LPDDR6 standard goes up to 14,400 megatransfers.",
+      "headline": "LPDDR6",
+      "sublabel": "Published July 2025",
+      "odometer": {
+        "target": 14400,
+        "suffix": " MT/s",
+        "decimals": 0,
+        "label": "LPDDR6 PEAK"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "scene": 45,
+      "type": "motion_card",
+      "narration": "The catch? It's usually soldered down, so upgrades are impossible.",
+      "headline": "Soldered vs Socketed",
+      "bars": [
+        {
+          "label": "Soldered LPDDR",
+          "value": 0.05,
+          "display": "No Upgrade"
+        },
+        {
+          "label": "DDR Module",
+          "value": 1,
+          "display": "Swap Anytime",
+          "highlight": true
+        }
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "scene": 46,
+      "type": "motion_card",
+      "narration": "Third family. GDDR, the memory built for graphics cards.",
+      "headline": "GDDR",
+      "sublabel": "Graphics DDR",
+      "nodes": [
+        "Game",
+        "GPU",
+        "GDDR",
+        "Display"
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "scene": 47,
+      "type": "image_kenburns",
+      "narration": "A GPU doesn't want quick answers. It wants a flood of pixels.",
+      "headline": "Built for Floods",
+      "pause_after_sec": 0.05,
+      "style_id": "d07_emerald_quant_telemetry",
+      "image_query": "GeForce RTX"
+    },
+    {
+      "scene": 48,
+      "type": "motion_card",
+      "narration": "With GDDR7, an RTX 5090 moves 1,792 gigabytes every second.",
+      "headline": "RTX 5090 Memory",
+      "sublabel": "GDDR7, 512-Bit Bus",
+      "odometer": {
+        "target": 1792,
+        "suffix": " GB/s",
+        "decimals": 0,
+        "label": "GPU BANDWIDTH"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "scene": 49,
+      "type": "motion_card",
+      "narration": "Your dual channel DDR5 desktop manages roughly 96.",
+      "headline": "GPU vs Desktop",
+      "bars": [
+        {
+          "label": "Dual DDR5-6000",
+          "value": 96,
+          "display": "96 GB/s"
+        },
+        {
+          "label": "RTX 5090",
+          "value": 1792,
+          "display": "1,792 GB/s",
+          "highlight": true
+        }
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "scene": 50,
+      "type": "motion_card",
+      "narration": "And the final boss is HBM, or high bandwidth memory.",
+      "headline": "HBM",
+      "sublabel": "High Bandwidth Memory",
+      "pause_after_sec": 0.05,
+      "style_id": "d07_emerald_quant_telemetry",
+      "diagram": "hbm_stack"
+    },
+    {
+      "scene": 51,
+      "type": "motion_card",
+      "narration": "Chips are stacked up to 16 high, right beside the processor.",
+      "headline": "Stack Height",
+      "odometer": {
+        "target": 16,
+        "suffix": " Layers",
+        "decimals": 0,
+        "label": "HBM4 STACK"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "scene": 52,
+      "type": "motion_card",
+      "narration": "One HBM4 stack has 2,048 data lines. A DDR5 stick has 64.",
+      "headline": "Data Lines",
+      "bars": [
+        {
+          "label": "DDR5 Module",
+          "value": 64,
+          "display": "64"
+        },
+        {
+          "label": "HBM4 Stack",
+          "value": 2048,
+          "display": "2,048",
+          "highlight": true
+        }
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "scene": 53,
+      "type": "motion_card",
+      "narration": "That gives two terabytes per second, from a single stack.",
+      "headline": "HBM4 Bandwidth",
+      "sublabel": "GB/s per Device",
+      "chart": [
+        {
+          "x": "DDR4",
+          "y": 25.6
+        },
+        {
+          "x": "DDR5",
+          "y": 48
+        },
+        {
+          "x": "HBM4",
+          "y": 2048
+        }
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.1,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "scene": 54,
+      "type": "broll",
+      "broll_query": "stock_market_candlestick",
+      "narration": "And that explains why your RAM suddenly got so expensive.",
+      "transition": "fade",
+      "sfx": "c06_subtle_impacts__03_soft_analog_error_buzz.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 55,
+      "type": "motion_card",
+      "narration": "Factories shifted capacity to AI memory, leaving less for everyone else.",
+      "headline": "Who Gets the Wafers",
+      "layers": [
+        "AI Accelerators",
+        "Server Memory",
+        "Consumer PCs"
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "scene": 56,
+      "type": "motion_card",
+      "narration": "Analysts expect prices to level off in late 2027, then fall.",
+      "headline": "Price Outlook",
+      "sublabel": "TrendForce Forecast",
+      "nodes": [
+        "2026 High",
+        "Late 2027 Flat",
+        "2028 Lower"
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.1,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "scene": 57,
+      "type": "motion_card",
+      "narration": "So, which one should you buy? Start with your motherboard.",
+      "headline": "Check the Board First",
+      "layers": [
+        "Your RAM",
+        "Motherboard Slot",
+        "CPU Support"
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "scene": 58,
+      "type": "motion_card",
+      "narration": "The notch moves every generation, so DDR4 never fits a DDR5 slot.",
+      "headline": "Not Interchangeable",
+      "pause_after_sec": 0.05,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "diagram": "ram_notch"
+    },
+    {
+      "scene": 59,
+      "type": "motion_card",
+      "narration": "On Windows, this one command reveals exactly what you have.",
+      "headline": "Check Your RAM",
+      "terminal": [
+        "> Get-CimInstance Win32_PhysicalMemory |",
+        "    Select SMBIOSMemoryType, Speed",
+        "26 = DDR4",
+        "34 = DDR5"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "scene": 60,
+      "type": "motion_card",
+      "narration": "Laptops use a shorter stick called SO-DIMM, about half the length.",
+      "headline": "Laptop Modules",
+      "cutaway": {
+        "from": "DIMM 133 mm",
+        "to": "SO-DIMM 68 mm"
+      },
+      "pause_after_sec": 0.05,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "scene": 61,
+      "type": "motion_card",
+      "narration": "Already on DDR4? Keep it. Adding capacity beats switching platforms.",
+      "headline": "DDR4 Owners",
+      "nodes": [
+        "DDR4 PC",
+        "Add Capacity",
+        "Skip New Board"
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "scene": 62,
+      "type": "motion_card",
+      "narration": "Building new? DDR5 at 6,000 with CL30 is the sweet spot.",
+      "headline": "DDR5 Sweet Spot",
+      "sublabel": "Look for CL30",
+      "odometer": {
+        "target": 6000,
+        "suffix": " MT/s",
+        "decimals": 0,
+        "label": "BUY THIS SPEED"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "scene": 63,
+      "type": "motion_card",
+      "narration": "Always buy two matched sticks. Dual channel doubles your bandwidth.",
+      "headline": "Dual Channel",
+      "bars": [
+        {
+          "label": "One Stick",
+          "value": 48,
+          "display": "48 GB/s"
+        },
+        {
+          "label": "Two Sticks",
+          "value": 96,
+          "display": "96 GB/s",
+          "highlight": true
+        }
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "scene": 64,
+      "type": "motion_card",
+      "narration": "Then enable XMP or EXPO, or you'll run at slower default speeds.",
+      "headline": "BIOS Setting",
+      "terminal": [
+        "Memory Profile: Disabled",
+        "Speed: 4800 MT/s",
+        "Memory Profile: EXPO",
+        "Speed: 6000 MT/s"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.1,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "scene": 65,
+      "type": "motion_card",
+      "narration": "Quick recap. DDR for computers, and LPDDR for phones.",
+      "headline": "Recap",
+      "layers": [
+        "LPDDR: Battery Life",
+        "DDR: Upgradable PCs"
+      ],
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "scene": 66,
+      "type": "motion_card",
+      "narration": "GDDR feeds your graphics card, and HBM feeds the AI boom.",
+      "headline": "Recap",
+      "nodes": [
+        "GDDR",
+        "Gaming GPU",
+        "HBM",
+        "AI Chip"
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "scene": 67,
+      "type": "motion_card",
+      "narration": "Every generation chases one goal. Move more data, using less power.",
+      "headline": "The Real Pattern",
+      "sublabel": "Peak Speed in MT/s",
+      "chart": [
+        {
+          "x": "DDR1",
+          "y": 400
+        },
+        {
+          "x": "DDR2",
+          "y": 800
+        },
+        {
+          "x": "DDR3",
+          "y": 2133
+        },
+        {
+          "x": "DDR4",
+          "y": 3200
+        },
+        {
+          "x": "DDR5",
+          "y": 9200
+        },
+        {
+          "x": "DDR6",
+          "y": 12800
+        }
+      ],
+      "pause_after_sec": 0.05,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "scene": 68,
+      "type": "motion_card",
+      "narration": "Which RAM is in your machine right now? Tell me below.",
+      "headline": "Your Turn",
+      "terminal": [
+        "$ comment",
+        "DDR3, DDR4 or DDR5?"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.05,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "scene": 69,
+      "type": "broll",
+      "broll_query": "datacenter_server_racks",
+      "narration": "Subscribe for more hardware explained fast. See you in the next one.",
+      "transition": "fade",
+      "sfx": "c05_payoff_chimes__01_warm_glass_fifth.wav",
+      "pause_after_sec": 0.3
+    }
+  ]
+}

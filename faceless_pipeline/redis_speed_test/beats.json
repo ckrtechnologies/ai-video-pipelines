@@ -1,0 +1,99 @@
+{
+  "title": "Why Redis Hits 100,000 Requests Per Second",
+  "style_id": "d01_braun_swiss_orange",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+8%",
+  "music": true,
+  "music_db": -24.0,
+  "burn_captions": true,
+  "transition_sec": 0.22,
+  "thumbnail_metric": "100k req/s",
+  "thumbnail_text": "Why Redis Is So Fast",
+  "beats": [
+    {
+      "type": "motion_card",
+      "narration": "A normal SQL query takes around twelve milliseconds to read from disk.",
+      "headline": "Disk Query Latency",
+      "sublabel": "Traditional SQL Read",
+      "odometer": { "target": 12, "suffix": "ms", "decimals": 0, "label": "12ms" },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Redis answers the exact same request in under zero point two milliseconds.",
+      "headline": "60x Faster",
+      "sublabel": "In-Memory Lookup",
+      "cutaway": { "from": "12.0 ms", "to": "0.2 ms" },
+      "transition": "smoothleft",
+      "sfx": "c01_transitions__01_silk_air_whoosh_fast.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "narration": "The secret is not magic, it simply skips the hard drive completely.",
+      "broll_query": "pc_motherboard_ram_slots",
+      "transition": "wipeleft",
+      "sfx": "c01_transitions__04_clean_whip_cut.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Every key and value lives directly inside RAM as an in-memory hash table.",
+      "headline": "In-Memory Hash",
+      "sublabel": "Zero Disk I/O",
+      "nodes": ["Client", "Event Loop", "RAM Hash"],
+      "transition": "smoothleft",
+      "sfx": "c03_ui_pops__02_water_droplet_blip.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "And instead of spinning up heavy threads, Redis uses one single-threaded event loop.",
+      "headline": "Zero Lock Contention",
+      "sublabel": "Single Event Loop",
+      "bars": [
+        { "label": "Multi-Thread", "value": 42, "display": "Lock Wait", "highlight": false },
+        { "label": "Event Loop", "value": 100, "display": "Zero Locks", "highlight": true }
+      ],
+      "transition": "slideleft",
+      "sfx": "c02_tactile_clicks__02_braun_rotary_detent.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "You can benchmark it yourself with one built-in command.",
+      "headline": "Live Benchmark",
+      "terminal": [
+        "$ redis-benchmark -t get -n 100000",
+        "✓ 104,166 requests per second"
+      ],
+      "transition": "wipeleft",
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "As concurrency climbs, throughput scales straight up past one hundred thousand requests per second.",
+      "headline": "Throughput Scale",
+      "sublabel": "Requests Per Second",
+      "chart": [
+        { "x": "10c", "y": 18 },
+        { "x": "25c", "y": 52 },
+        { "x": "50c", "y": 86 },
+        { "x": "100c", "y": 104 }
+      ],
+      "transition": "smoothleft",
+      "sfx": "c05_payoff_chimes__03_emerald_success_spark.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "narration": "That is why almost every high-traffic app puts Redis in front of its database.",
+      "broll_query": "datacenter_server_racks",
+      "transition": "fade",
+      "sfx": "c05_payoff_chimes__01_warm_glass_fifth.wav",
+      "pause_after_sec": 0.1
+    }
+  ]
+}

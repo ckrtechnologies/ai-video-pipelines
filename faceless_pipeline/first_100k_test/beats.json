@@ -1,0 +1,169 @@
+{
+  "title": "Why Your First $100K Takes Forever",
+  "total_scenes": 14,
+  "style_id": "d01_braun_swiss_orange",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+8%",
+  "music": true,
+  "music_db": -24.0,
+  "burn_captions": true,
+  "transition_sec": 0.22,
+  "thumbnail_metric": "6.8 Yrs",
+  "thumbnail_text": "First 100K Trap",
+  "beats": [
+    {
+      "scene": 1,
+      "type": "motion_card",
+      "style_id": "d01_braun_swiss_orange",
+      "narration": "Saving ten thousand yearly makes your first hundred thousand painfully slow.",
+      "headline": "The First $100K",
+      "sublabel": "$10,000/yr at 10% Return",
+      "odometer": { "target": 6.8, "suffix": " Yrs", "decimals": 1, "label": "TIME TO $100K" },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 2,
+      "type": "broll",
+      "style_id": "d01_braun_swiss_orange",
+      "narration": "In the early years, almost every dollar comes straight from work.",
+      "broll_query": "us_hundred_dollar_cash_bills",
+      "transition": "wipeleft",
+      "sfx": "c01_transitions__01_silk_air_whoosh_fast.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 3,
+      "type": "image_kenburns",
+      "style_id": "d06_cad_cyanotype_light",
+      "narration": "Charlie Munger famously warned that the first hundred thousand hits hardest.",
+      "image_query": "Charlie Munger",
+      "headline": "Charlie Munger",
+      "sublabel": "Berkshire Hathaway",
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 4,
+      "type": "motion_card",
+      "style_id": "d06_cad_cyanotype_light",
+      "narration": "Year one adds ten thousand from savings and just one thousand back.",
+      "headline": "Year 1 Breakdown",
+      "bars": [
+        { "label": "Your Savings", "value": 10000, "display": "$10,000", "highlight": true },
+        { "label": "Market Return (10%)", "value": 1000, "display": "$1,000" }
+      ],
+      "sfx": "c03_ui_pops__03_double_bubble_stagger.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 5,
+      "type": "broll",
+      "style_id": "d09_macos_ide_indigo",
+      "narration": "So early progress feels like pushing a boulder uphill alone.",
+      "broll_query": "hands_typing_computer_keyboard",
+      "transition": "wipeleft",
+      "sfx": "c02_tactile_clicks__01_ceramic_keycap_thock.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 6,
+      "type": "motion_card",
+      "style_id": "d09_macos_ide_indigo",
+      "narration": "After three full years, compounding has barely moved your balance.",
+      "headline": "Early Drag",
+      "terminal": [
+        "Year 1: $11,000",
+        "Year 2: $23,100",
+        "Year 3: $36,410"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 7,
+      "type": "image_kenburns",
+      "style_id": "d08_swiss_kinetic_limestone",
+      "narration": "That quiet plateau makes most new investors quit before year four.",
+      "image_query": "New York Stock Exchange",
+      "headline": "The Quit Zone",
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 8,
+      "type": "web_scroll",
+      "style_id": "d08_swiss_kinetic_limestone",
+      "url": "https://en.wikipedia.org/wiki/Compound_interest",
+      "narration": "Compound interest always hides its steepest curve near the very end.",
+      "transition": "fade",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 9,
+      "type": "motion_card",
+      "style_id": "d07_emerald_quant_telemetry",
+      "narration": "Once you pass one hundred thousand, each new block accelerates fast.",
+      "headline": "Years Per $100K",
+      "sublabel": "$10,000/yr at 10% Return",
+      "chart": [
+        { "x": "1st", "y": 6.8 },
+        { "x": "2nd", "y": 4.1 },
+        { "x": "3rd", "y": 2.9 },
+        { "x": "4th", "y": 2.3 }
+      ],
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 10,
+      "type": "broll",
+      "style_id": "d07_emerald_quant_telemetry",
+      "narration": "At ten percent, your portfolio now matches your entire yearly contribution.",
+      "broll_query": "stock_market_candlestick",
+      "transition": "wipeleft",
+      "sfx": "c01_transitions__04_clean_whip_cut.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 11,
+      "type": "image_kenburns",
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "narration": "Every hundred thousand milestone cuts the waiting time for the next.",
+      "image_query": "Nasdaq",
+      "headline": "Momentum Shift",
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 12,
+      "type": "motion_card",
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "narration": "Your first hundred thousand takes nearly seven years; your tenth takes one.",
+      "headline": "The Flip Point",
+      "cutaway": { "from": "$0 to $100K: 6.8 Yrs", "to": "$900K to $1M: 1.0 Yr" },
+      "sfx": "c05_payoff_chimes__03_emerald_success_spark.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 13,
+      "type": "image_kenburns",
+      "style_id": "d08_swiss_kinetic_limestone",
+      "narration": "Warren Buffett earned almost all his wealth long after turning fifty.",
+      "image_query": "Warren Buffett",
+      "headline": "Time Wins",
+      "transition": "smoothleft",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 14,
+      "type": "motion_card",
+      "style_id": "d01_braun_swiss_orange",
+      "narration": "Focus on savings rate, rising income, and low fees to cross first.",
+      "headline": "Three Core Levers",
+      "layers": ["High Savings Rate", "Rising Income", "Low Index Fees"],
+      "sfx": "c05_payoff_chimes__03_emerald_success_spark.wav",
+      "pause_after_sec": 0.05
+    }
+  ]
+}

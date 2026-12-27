@@ -1,0 +1,320 @@
+{
+  "title": "Why Car Loans Are Quietly Keeping You Broke",
+  "total_scenes": 32,
+  "style_id": "d01_braun_swiss_orange",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+8%",
+  "music": false,
+  "music_db": -26.0,
+  "burn_captions": true,
+  "thumbnail_metric": "$802/mo Trap",
+  "thumbnail_text": "Why Car Loans Keep You Broke",
+  "beats": [
+    {
+      "scene": 1,
+      "type": "broll",
+      "broll_query": "us_hundred_dollar_cash_bills",
+      "narration": "A new car feels like a milestone, until you check the five-year loan math.",
+      "sfx": "c01_transitions__01_silk_air_whoosh_fast.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 2,
+      "type": "motion_card",
+      "style_id": "d01_braun_swiss_orange",
+      "narration": "On a forty-thousand-dollar car at seven point five percent, you pay eight hundred two every month.",
+      "headline": "Monthly Drain",
+      "sublabel": "$40K Loan, 60 Months @ 7.5%",
+      "odometer": { "target": 802, "suffix": " /mo", "decimals": 0, "label": "MONTHLY PAYMENT" },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 3,
+      "type": "image_kenburns",
+      "image_query": "Car dealership",
+      "narration": "Dealers sell you the monthly payment so you ignore the total price.",
+      "headline": "The Payment Illusion",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 4,
+      "type": "motion_card",
+      "style_id": "d01_braun_swiss_orange",
+      "narration": "Over five years, you hand over forty-eight thousand dollars for a shrinking asset.",
+      "headline": "True Loan Cost",
+      "bars": [
+        { "label": "Car Sticker Price", "value": 40000, "display": "$40,000" },
+        { "label": "Total Paid (w/ Interest)", "value": 48091, "display": "$48,091", "highlight": true }
+      ],
+      "pause_after_sec": 0.08
+    },
+
+    {
+      "scene": 5,
+      "type": "image_kenburns",
+      "image_query": "Automobile",
+      "narration": "The moment you drive off the lot, your car starts losing value.",
+      "headline": "Instant Depreciation",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 6,
+      "type": "motion_card",
+      "style_id": "d06_cad_cyanotype_light",
+      "narration": "After five years of payments, that forty-thousand-dollar car is worth around sixteen thousand.",
+      "headline": "5-Year Value Drop",
+      "sublabel": "Estimated Resale Value",
+      "chart": [
+        { "x": "Yr 0", "y": 40000 },
+        { "x": "Yr 1", "y": 32000 },
+        { "x": "Yr 3", "y": 23000 },
+        { "x": "Yr 5", "y": 16000 }
+      ],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 7,
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Depreciation",
+      "narration": "You paid interest on top of an asset dropping sixty percent in value.",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 8,
+      "type": "motion_card",
+      "style_id": "d06_cad_cyanotype_light",
+      "narration": "That is a thirty-two-thousand-dollar net wealth loss on a single vehicle.",
+      "headline": "Net Wealth Hit",
+      "cutaway": { "from": "Paid: $48,091", "to": "Worth: $16,000" },
+      "sfx": "c06_subtle_impacts__01_clean_keynote_sub_hit.wav",
+      "pause_after_sec": 0.08
+    },
+
+    {
+      "scene": 9,
+      "type": "broll",
+      "broll_query": "stock_market_candlestick",
+      "narration": "Now look at the hidden half nobody calculates: opportunity cost.",
+      "sfx": "c01_transitions__04_clean_whip_cut.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 10,
+      "type": "motion_card",
+      "style_id": "d07_emerald_quant_telemetry",
+      "narration": "If you invested eight hundred two dollars monthly at ten percent, five years gives sixty-two thousand.",
+      "headline": "5-Year Opportunity",
+      "odometer": { "target": 62100, "suffix": " USD", "decimals": 0, "label": "INVESTED INSTEAD" },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 11,
+      "type": "image_kenburns",
+      "image_query": "New York Stock Exchange",
+      "narration": "Even worse, most people immediately trade in and roll into another car loan.",
+      "headline": "The Perpetual Cycle",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 12,
+      "type": "motion_card",
+      "style_id": "d07_emerald_quant_telemetry",
+      "narration": "Eight hundred two a month invested for thirty years grows to one point eight million dollars.",
+      "headline": "30-Year Cost",
+      "sublabel": "$802/mo @ 10% Annual Return",
+      "chart": [
+        { "x": "Yr 5", "y": 62100 },
+        { "x": "Yr 15", "y": 332000 },
+        { "x": "Yr 30", "y": 1813000 }
+      ],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 13,
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Opportunity_cost",
+      "narration": "Every new car payment quietly trades future financial freedom for a depreciating metal box.",
+      "pause_after_sec": 0.08
+    },
+
+    {
+      "scene": 14,
+      "type": "broll",
+      "broll_query": "stressed_frustrated_developer",
+      "narration": "And the loan payment is only half of what the car actually costs.",
+      "sfx": "c06_subtle_impacts__03_soft_analog_error_buzz.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 15,
+      "type": "motion_card",
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "narration": "Full-coverage insurance, fuel, registration, and maintenance easily add another four hundred every month.",
+      "headline": "Hidden Monthly Stack",
+      "layers": ["Loan: $802/mo", "Insurance: $210/mo", "Fuel & Upkeep: $220/mo"],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 16,
+      "type": "image_kenburns",
+      "image_query": "Gasoline",
+      "narration": "Your real transportation bill quietly climbs past twelve hundred dollars every single month.",
+      "headline": "$1,232 / Month Total",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 17,
+      "type": "motion_card",
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "narration": "Add a seventy-two or eighty-four-month term, and you end up underwater for years.",
+      "headline": "Negative Equity Trap",
+      "bars": [
+        { "label": "Car Worth (Yr 2)", "value": 27000, "display": "$27,000" },
+        { "label": "Loan Balance (84m)", "value": 31400, "display": "$31,400", "highlight": true }
+      ],
+      "pause_after_sec": 0.08
+    },
+
+    {
+      "scene": 18,
+      "type": "broll",
+      "broll_query": "hands_typing_computer_keyboard",
+      "narration": "So how do you buy a reliable car without wrecking your net worth?",
+      "sfx": "c01_transitions__01_silk_air_whoosh_fast.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 19,
+      "type": "motion_card",
+      "style_id": "d08_swiss_kinetic_limestone",
+      "narration": "Follow the simple twenty, three, eight rule before signing any loan.",
+      "headline": "The 20 / 3 / 8 Rule",
+      "nodes": ["20% Down", "3 Years Max", "8% Income Cap"],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 20,
+      "type": "motion_card",
+      "style_id": "d08_swiss_kinetic_limestone",
+      "narration": "Put at least twenty percent down so you never owe more than the car is worth.",
+      "headline": "20% Down Payment",
+      "odometer": { "target": 20, "suffix": "% Down", "decimals": 0, "label": "MINIMUM EQUITY" },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 21,
+      "type": "image_kenburns",
+      "image_query": "Used car",
+      "narration": "Keep the loan to three years maximum, and buy a three-year-old used model.",
+      "headline": "Buy Post-Dip",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 22,
+      "type": "motion_card",
+      "style_id": "d08_swiss_kinetic_limestone",
+      "narration": "Let the first owner absorb the steepest thirty-five-percent depreciation hit for you.",
+      "headline": "Used Car Savings",
+      "cutaway": { "from": "New: $40,000", "to": "3-Yr Used: $24,000" },
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 23,
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Car_finance",
+      "narration": "And cap your monthly payment under eight percent of your gross monthly income.",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 24,
+      "type": "motion_card",
+      "style_id": "d08_swiss_kinetic_limestone",
+      "narration": "On a six-thousand-dollar monthly income, your car payment should never exceed four hundred eighty.",
+      "headline": "8% Safety Cap",
+      "terminal": [
+        "gross_income = $6,000 / mo",
+        "max_payment  = $480 / mo (8%)"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.08
+    },
+
+    {
+      "scene": 25,
+      "type": "broll",
+      "broll_query": "tech_team_collaborating",
+      "narration": "Better yet, once a modest car is paid off, keep driving it payment-free.",
+      "sfx": "c05_payoff_chimes__03_emerald_success_spark.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 26,
+      "type": "image_kenburns",
+      "image_query": "Warren Buffett",
+      "narration": "Even billionaires like Warren Buffett famously drove modest cars for years.",
+      "headline": "Quiet Wealth",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 27,
+      "type": "motion_card",
+      "style_id": "d07_emerald_quant_telemetry",
+      "narration": "Redirecting that eight hundred two dollars monthly into an index fund builds real wealth.",
+      "headline": "Flip The Flow",
+      "bars": [
+        { "label": "5-Yr Car Loan", "value": 16000, "display": "$16,000 Car" },
+        { "label": "5-Yr Index Fund", "value": 62100, "display": "$62,100 Cash", "highlight": true }
+      ],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 28,
+      "type": "image_kenburns",
+      "image_query": "Savings",
+      "narration": "Cars signal wealth to strangers, while investments actually build wealth for you.",
+      "headline": "Signal vs Wealth",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 29,
+      "type": "motion_card",
+      "style_id": "d01_braun_swiss_orange",
+      "narration": "Remember: buy transportation with cash or short terms, never eight-year debt.",
+      "headline": "Three Rules",
+      "layers": ["20% Down Payment", "36-Month Max Term", "Under 8% Income"],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 30,
+      "type": "broll",
+      "broll_query": "us_hundred_dollar_cash_bills",
+      "narration": "Keep your monthly overhead light, and let compounding buy your dream car later.",
+      "sfx": "c05_payoff_chimes__01_warm_glass_fifth.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 31,
+      "type": "image_kenburns",
+      "image_query": "Compound interest",
+      "narration": "Your future self will thank you for skipping the showroom flex today.",
+      "headline": "Play The Long Game",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 32,
+      "type": "motion_card",
+      "style_id": "d08_swiss_kinetic_limestone",
+      "narration": "How much is your current car payment? Drop it below and subscribe for more math.",
+      "headline": "Your Turn",
+      "terminal": [
+        "$ car_payment = ?",
+        "Cash or 36-month rule?"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.25
+    }
+  ]
+}

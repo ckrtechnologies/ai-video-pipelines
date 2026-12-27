@@ -1,0 +1,356 @@
+{
+  "title": "Why Your First $100K Takes Forever (And What Happens After)",
+  "total_scenes": 34,
+  "style_id": "d07_emerald_quant_telemetry",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+8%",
+  "music": false,
+  "music_db": -24.0,
+  "burn_captions": true,
+  "thumbnail_metric": "$100K = 7.2 Yrs",
+  "thumbnail_text": "Why Compounding Explodes After",
+  "beats": [
+    {
+      "scene": 1,
+      "type": "broll",
+      "broll_query": "us_hundred_dollar_cash_bills",
+      "narration": "If you save ten thousand dollars a year, your first hundred thousand feels painfully slow.",
+      "sfx": "c01_transitions__01_silk_air_whoosh_fast.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 2,
+      "type": "motion_card",
+      "style_id": "d01_braun_swiss_orange",
+      "narration": "At a ten percent return, reaching one hundred thousand takes over seven years.",
+      "headline": "The First $100K",
+      "sublabel": "$10,000/yr at 10% Return",
+      "odometer": { "target": 7.2, "suffix": " Yrs", "decimals": 1, "label": "TIME TO $100K" },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 3,
+      "type": "image_kenburns",
+      "image_query": "Charlie Munger",
+      "narration": "Charlie Munger famously warned that the first hundred thousand is a real grind.",
+      "headline": "Charlie Munger",
+      "sublabel": "Berkshire Hathaway",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 4,
+      "type": "motion_card",
+      "style_id": "d01_braun_swiss_orange",
+      "narration": "But once you cross it, the math flips in your favor.",
+      "headline": "The Flip Point",
+      "cutaway": { "from": "$0 -> $100K: 7.2 Yrs", "to": "$900K -> $1M: 1.0 Yr" },
+      "sfx": "c05_payoff_chimes__03_emerald_success_spark.wav",
+      "pause_after_sec": 0.08
+    },
+
+    {
+      "scene": 5,
+      "type": "motion_card",
+      "style_id": "d03_warm_editorial_paper",
+      "narration": "In year one, you put in ten thousand dollars of hard work.",
+      "headline": "Year 1 Reality",
+      "bars": [
+        { "label": "Your Savings", "value": 10000, "display": "$10,000", "highlight": true },
+        { "label": "Market Return (10%)", "value": 1000, "display": "$1,000" }
+      ],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 6,
+      "type": "broll",
+      "broll_query": "hands_typing_computer_keyboard",
+      "narration": "Ninety-one percent of your net worth growth comes purely from your paycheck.",
+      "sfx": "c02_tactile_clicks__01_ceramic_keycap_thock.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 7,
+      "type": "motion_card",
+      "style_id": "d03_warm_editorial_paper",
+      "narration": "Year two feels the same. Compounding barely moves the needle.",
+      "headline": "Early Drag",
+      "terminal": [
+        "Year 1: $11,000",
+        "Year 2: $23,100",
+        "Year 3: $36,410"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 8,
+      "type": "image_kenburns",
+      "image_query": "New York Stock Exchange",
+      "narration": "That is why most investors quit around year three or four.",
+      "headline": "The Quit Zone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 9,
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Compound_interest",
+      "narration": "Because exponential math hides all its magic at the end of the curve.",
+      "pause_after_sec": 0.08
+    },
+
+    {
+      "scene": 10,
+      "type": "motion_card",
+      "style_id": "d07_emerald_quant_telemetry",
+      "narration": "Then you hit one hundred thousand dollars, and something changes.",
+      "headline": "Milestone Reached",
+      "odometer": { "target": 100000, "suffix": " USD", "decimals": 0, "label": "PORTFOLIO BASE" },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 11,
+      "type": "motion_card",
+      "style_id": "d07_emerald_quant_telemetry",
+      "narration": "At ten percent, your portfolio now earns ten thousand dollars by itself.",
+      "headline": "Equal Partners",
+      "bars": [
+        { "label": "Your Savings", "value": 10000, "display": "$10,000/yr" },
+        { "label": "Portfolio Gains", "value": 10000, "display": "$10,000/yr", "highlight": true }
+      ],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 12,
+      "type": "broll",
+      "broll_query": "stock_market_candlestick",
+      "narration": "You just cloned yourself as a full-time earner inside the market.",
+      "sfx": "c03_ui_pops__03_double_bubble_stagger.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 13,
+      "type": "motion_card",
+      "style_id": "d07_emerald_quant_telemetry",
+      "narration": "So your second hundred thousand drops from seven years down to four.",
+      "headline": "Time Per $100K",
+      "sublabel": "Years Required ($10K/yr @ 10%)",
+      "chart": [
+        { "x": "1st $100K", "y": 7.2 },
+        { "x": "2nd $100K", "y": 4.2 },
+        { "x": "3rd $100K", "y": 3.1 },
+        { "x": "4th $100K", "y": 2.5 }
+      ],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 14,
+      "type": "image_kenburns",
+      "image_query": "Nasdaq",
+      "narration": "Every new hundred thousand takes less time than the one before it.",
+      "headline": "Compounding Speeds Up",
+      "pause_after_sec": 0.08
+    },
+
+    {
+      "scene": 15,
+      "type": "motion_card",
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "narration": "Look at what happens when your portfolio reaches three hundred thousand.",
+      "headline": "3x Your Effort",
+      "bars": [
+        { "label": "Your Savings", "value": 10000, "display": "$10,000/yr" },
+        { "label": "Portfolio Gains", "value": 30000, "display": "$30,000/yr", "highlight": true }
+      ],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 16,
+      "type": "motion_card",
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "narration": "At five hundred thousand, your money makes fifty thousand a year passively.",
+      "headline": "Half Million Base",
+      "odometer": { "target": 50000, "suffix": " /yr", "decimals": 0, "label": "PASSIVE GROWTH" },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 17,
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Rule_of_72",
+      "narration": "The Rule of 72 shows your money doubles every seven point two years.",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 18,
+      "type": "motion_card",
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "narration": "By nine hundred thousand, jumping to a full million takes just one year.",
+      "headline": "The $1M Sprint",
+      "cutaway": { "from": "$0 -> $100K: 7.2 Yrs", "to": "$900K -> $1M: 1.0 Yr" },
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 19,
+      "type": "broll",
+      "broll_query": "hands_scrolling_typing_on_smartphone",
+      "narration": "Wait—what if you only invest five hundred dollars a month instead?",
+      "sfx": "c01_transitions__04_clean_whip_cut.wav",
+      "pause_after_sec": 0.08
+    },
+
+    {
+      "scene": 20,
+      "type": "motion_card",
+      "style_id": "d07_emerald_quant_telemetry",
+      "narration": "At five hundred a month, the first hundred thousand takes ten years.",
+      "headline": "$500/mo Path",
+      "odometer": { "target": 10.1, "suffix": " Yrs", "decimals": 1, "label": "TIME TO $100K" },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 21,
+      "type": "motion_card",
+      "style_id": "d07_emerald_quant_telemetry",
+      "narration": "Over thirty years, that same habit still grows past one million dollars.",
+      "headline": "30-Year Curve",
+      "sublabel": "$500/mo @ 10% Return",
+      "chart": [
+        { "x": "Yr 10", "y": 103000 },
+        { "x": "Yr 20", "y": 379000 },
+        { "x": "Yr 30", "y": 1130000 }
+      ],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 22,
+      "type": "image_kenburns",
+      "image_query": "Warren Buffett",
+      "narration": "Warren Buffett made ninety-nine percent of his wealth after age fifty.",
+      "headline": "Time Over Timing",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 23,
+      "type": "motion_card",
+      "style_id": "d07_emerald_quant_telemetry",
+      "narration": "Starting ten years earlier beats doubling your monthly contribution later.",
+      "headline": "Start Early Advantage",
+      "bars": [
+        { "label": "Age 22 ($300/mo)", "value": 1680000, "display": "$1.68M", "highlight": true },
+        { "label": "Age 32 ($600/mo)", "value": 1240000, "display": "$1.24M" }
+      ],
+      "pause_after_sec": 0.08
+    },
+
+    {
+      "scene": 24,
+      "type": "broll",
+      "broll_query": "stressed_frustrated_developer",
+      "narration": "So how do you actually reach that first hundred thousand faster?",
+      "sfx": "c01_transitions__01_silk_air_whoosh_fast.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 25,
+      "type": "motion_card",
+      "style_id": "d08_swiss_kinetic_limestone",
+      "narration": "Three levers matter most: savings rate, income growth, and low fees.",
+      "headline": "Three Growth Levers",
+      "layers": ["Savings Rate", "Income Growth", "Low Fees"],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 26,
+      "type": "motion_card",
+      "style_id": "d08_swiss_kinetic_limestone",
+      "narration": "Early on, boosting your savings rate beats chasing an extra two percent return.",
+      "headline": "Savings Beats Yield",
+      "bars": [
+        { "label": "$10K/yr @ 12%", "value": 6.6, "display": "6.6 Yrs" },
+        { "label": "$15K/yr @ 10%", "value": 5.3, "display": "5.3 Yrs", "highlight": true }
+      ],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 27,
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Index_fund",
+      "narration": "And avoid high one-percent advisor fees that silently drain compound growth.",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 28,
+      "type": "motion_card",
+      "style_id": "d08_swiss_kinetic_limestone",
+      "narration": "A one percent fee over thirty years eats roughly twenty-five percent of your wealth.",
+      "headline": "The 1% Fee Trap",
+      "cutaway": { "from": "0.03% Index Fee", "to": "-25% Lost Wealth" },
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 29,
+      "type": "broll",
+      "broll_query": "tech_team_collaborating",
+      "narration": "Automate every transfer on payday so you never rely on willpower.",
+      "sfx": "c05_payoff_chimes__03_emerald_success_spark.wav",
+      "pause_after_sec": 0.05
+    },
+
+    {
+      "scene": 30,
+      "type": "motion_card",
+      "style_id": "d01_braun_swiss_orange",
+      "narration": "Here is the full roadmap from zero to one million.",
+      "headline": "The Wealth Flywheel",
+      "nodes": ["Save Fast", "Hit $100K", "Stay Invested", "$1M+"],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 31,
+      "type": "image_kenburns",
+      "image_query": "Gold bullion",
+      "narration": "Remember: the first hundred thousand is built with your shovel.",
+      "headline": "Phase 1: Your Shovel",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 32,
+      "type": "motion_card",
+      "style_id": "d01_braun_swiss_orange",
+      "narration": "Everything after that is built by the snowball rolling downhill.",
+      "headline": "Phase 2: The Snowball",
+      "chart": [
+        { "x": "Yr 5", "y": 61000 },
+        { "x": "Yr 10", "y": 159000 },
+        { "x": "Yr 15", "y": 317000 },
+        { "x": "Yr 20", "y": 572000 },
+        { "x": "Yr 25", "y": 983000 }
+      ],
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 33,
+      "type": "broll",
+      "broll_query": "us_hundred_dollar_cash_bills",
+      "narration": "Stay patient through the slow years, because the math is working even when it feels invisible.",
+      "sfx": "c05_payoff_chimes__01_warm_glass_fifth.wav",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 34,
+      "type": "motion_card",
+      "style_id": "d08_swiss_kinetic_limestone",
+      "narration": "What monthly amount are you investing right now? Drop it in the comments.",
+      "headline": "Your Turn",
+      "terminal": [
+        "$ monthly_invest = ?",
+        "Subscribe for more wealth math."
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "pause_after_sec": 0.25
+    }
+  ]
+}
