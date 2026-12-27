@@ -13,7 +13,7 @@ Use this prompt with any free AI (`agy`, Gemini, Claude, etc.) to turn **ANY top
 3. **Balanced Visual Mix (Never 85% `motion_card`s!)**:
    - **~45% Data & Diagrams (`motion_card`)**: Use only for real numbers, charts, terminal commands, or bespoke diagrams (`odometer`, `chart` with X/Y axes, `terminal`, `bars`, `cutaway`, `layers`, `nodes`, or `"diagram": "pyramid" | "dram_cell" | "clock_ddr" | "ram_notch" | "hbm_stack"`).
    - **~25% Real Photos (`image_kenburns`)**: Auto-fetched high-res Wikipedia/Wikimedia photos with Ken Burns motion (`{"type": "image_kenburns", "image_query": "Charlie Munger", "headline": "Charlie Munger"}`). **Never** combine `image_kenburns` with `layers`, `nodes`, or `bars`.
-   - **~20% B-Roll & Tactile 3D (`broll` / `tactile_3d`)**: Full-screen clips from `Styles folder used in the video/B rolls/` (match topic domain—never put server racks on a finance line) or `d10_tactile_3d` renders only when their baked-in text matches the topic.
+   - **~20% B-Roll & Tactile 3D (`broll` / `tactile_3d`)**: Full-screen clips from `Styles folder used in the video/B rolls/` (match topic domain—never put server racks on a finance line, and **NEVER use the same B-roll clip twice in the same video**) or `d10_tactile_3d` renders only when their baked-in text matches the topic.
    - **~10% Live Website/Docs Scrolls (`web_scroll`)**: Real Playwright scrolls (`{"type": "web_scroll", "url": "https://..."}`).
    - **Never** use the same archetype twice in a row.
 4. **Rotate Design Styles Per Chapter**:

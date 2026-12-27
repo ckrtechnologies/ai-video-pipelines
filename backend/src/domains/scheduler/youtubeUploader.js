@@ -18,9 +18,9 @@ export async function uploadVideoToYouTube(videoId) {
   const { rows } = await query(
     `SELECT v.*, c.oauth_refresh_token_enc, c.youtube_privacy,
             a.video_path, a.thumbnail_path, a.yt_title, a.yt_description, a.yt_tags
-     FROM video_studio.videos v
-     JOIN video_studio.channels c ON c.id = v.channel_id
-     LEFT JOIN video_studio.video_assets a ON a.video_id = v.id
+     FROM public.videos v
+     JOIN public.channels c ON c.id = v.channel_id
+     LEFT JOIN public.video_assets a ON a.video_id = v.id
      WHERE v.id = $1`,
     [videoId],
   );
@@ -41,7 +41,7 @@ export async function uploadVideoToYouTube(videoId) {
   oauth2.setCredentials({ refresh_token: row.oauth_refresh_token_enc });
   const youtube = google.youtube({ version: 'v3', auth: oauth2 });
 
-  await query("UPDATE video_studio.videos SET status = 'uploading_youtube', updated_at = NOW() WHERE id = $1", [videoId]);
+  await query("UPDATE public.videos SET status = 'uploading_youtube', updated_at = NOW() WHERE id = $1", [videoId]);
 
   try {
     const privacy = row.youtube_privacy === 'unlisted' ? 'unlisted' : 'private';
@@ -64,24 +64,29 @@ export async function uploadVideoToYouTube(videoId) {
 
     const ytId = insertRes.data.id;
     const ytUrl = `https://studio.youtube.com/video/${ytId}/edit`;
+    let thumbWarn = null;
 
     if (ytId && row.thumbnail_path && fs.existsSync(row.thumbnail_path)) {
-      await youtube.thumbnails.set({
-        videoId: ytId,
-        media: { body: fs.createReadStream(row.thumbnail_path) },
-      });
+      try {
+        await youtube.thumbnails.set({
+          videoId: ytId,
+          media: { body: fs.createReadStream(row.thumbnail_path) },
+        });
+      } catch (thumbErr) {
+        thumbWarn = `Video uploaded, but custom thumbnail was skipped (${thumbErr.message}). Verify phone in YouTube Studio -> Settings -> Channel -> Feature eligibility -> Intermediate features.`;
+      }
     }
 
     const { rows: updated } = await query(
-      `UPDATE video_studio.videos
-       SET status = 'uploaded_private', youtube_video_id = $2, youtube_url = $3, error_message = NULL, updated_at = NOW()
+      `UPDATE public.videos
+       SET status = 'uploaded_private', youtube_video_id = $2, youtube_url = $3, error_message = $4, updated_at = NOW()
        WHERE id = $1 RETURNING *`,
-      [videoId, ytId, ytUrl],
+      [videoId, ytId, ytUrl, thumbWarn],
     );
     return updated[0];
   } catch (err) {
     await query(
-      "UPDATE video_studio.videos SET status = 'failed', error_message = $2, updated_at = NOW() WHERE id = $1",
+      "UPDATE public.videos SET status = 'failed', error_message = $2, updated_at = NOW() WHERE id = $1",
       [videoId, `YouTube upload failed: ${err.message}`],
     );
     throw err;
@@ -94,8 +99,8 @@ export async function runDailyUploadTick() {
 
   const { rows: ready } = await query(
     `SELECT v.id, v.scheduled_post_at, c.daily_post_time_ist::text AS post_time
-     FROM video_studio.videos v
-     JOIN video_studio.channels c ON c.id = v.channel_id
+     FROM public.videos v
+     JOIN public.channels c ON c.id = v.channel_id
      WHERE v.status = 'rendered_ready'
        AND c.auto_upload_enabled = TRUE
        AND c.oauth_refresh_token_enc IS NOT NULL

@@ -225,4 +225,13 @@ def validate_canvas_beats(data: dict[str, Any]) -> tuple[list[str], list[str]]:
                 f"Visual variety: {canvas_pct:.0f}% of beats are 'canvas' (target <=45%; mix in broll, motion_card, tactile_3d, web_scroll)"
             )
 
+    seen_broll: dict[str, int] = {}
+    for snap in snapshots:
+        if snap.scene_type == "broll":
+            q = str(snap.raw_beat.get("broll_query", "")).strip().lower()
+            if q and q in seen_broll:
+                warnings.append(f"Beat {snap.beat_index}: duplicate broll_query '{q}' (already used at Beat {seen_broll[q]})")
+            elif q:
+                seen_broll[q] = snap.beat_index
+
     return errors, warnings

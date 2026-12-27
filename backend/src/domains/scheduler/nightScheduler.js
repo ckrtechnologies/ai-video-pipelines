@@ -26,14 +26,14 @@ export async function runNightRenderTick() {
 
   // Never overlap renders on 1 GB RAM / 1 vCPU VM
   const { rows: active } = await query(
-    "SELECT COUNT(*)::int AS cnt FROM video_studio.videos WHERE status = 'rendering'",
+    "SELECT COUNT(*)::int AS cnt FROM public.videos WHERE status = 'rendering'",
   );
   if ((active[0]?.cnt || 0) > 0) return;
 
   const { rows: candidates } = await query(
     `SELECT v.id, v.pipeline, c.render_window_start_ist::text AS win_start, c.render_window_end_ist::text AS win_end
-     FROM video_studio.videos v
-     JOIN video_studio.channels c ON c.id = v.channel_id
+     FROM public.videos v
+     JOIN public.channels c ON c.id = v.channel_id
      WHERE v.status = 'approved_for_night'
      ORDER BY v.approved_at ASC NULLS LAST, v.created_at ASC
      LIMIT 10`,

@@ -9,7 +9,7 @@ Use this prompt to generate `beats.json` for **high-retention 10–15 minute exp
 2. **Target Visual Mix (10–15 min = ~75–95 beats, ~1,550–1,900 words):**
    * **~30% `canvas`** (persistent evolving Home Canvas)
    * **~30% `motion_card` / `fullscreen`** (bars, X/Y charts, terminals, odometers, cutaways, checklists)
-   * **~20% `broll` / `tactile_3d`** (real datacenter racks, fiber cables, coding desks, tactile 3D renders)
+   * **~20% `broll` / `tactile_3d`** (real datacenter racks, fiber cables, coding desks — **NEVER use the same B-roll clip twice in the same video**)
    * **~20% `image_kenburns` / `web_scroll`** (hardware photos, live Wikipedia/RFC/spec scrolling)
 3. **Break -> Fix Arc:** Show the failure/bottleneck (`status: "failed"`, `fail_at: 0.78`) before adding the fix.
 4. **12–26 Words Per Beat** (`en-US-AndrewNeural`, `+6%` rate). Keep canvas nodes `>= 240px` apart horizontally and `>= 180px` vertically.

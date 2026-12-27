@@ -1,13 +1,10 @@
--- Baseline Schema for AI Video Automation Platform (Supabase Cloud Postgres)
+-- Baseline Schema for AI Video Automation Platform (Supabase Cloud Postgres - public schema)
 -- Run manually in Supabase SQL Editor or psql before starting backend/.
-
-CREATE SCHEMA IF NOT EXISTS video_studio;
-SET search_path TO video_studio, public;
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 -- 1. Admin users (single or multi-operator cockpit access)
-CREATE TABLE IF NOT EXISTS video_studio.users (
+CREATE TABLE IF NOT EXISTS public.users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   email TEXT NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
@@ -17,7 +14,7 @@ CREATE TABLE IF NOT EXISTS video_studio.users (
 );
 
 -- 2. Channels & Nightly/Daily Automation Settings
-CREATE TABLE IF NOT EXISTS video_studio.channels (
+CREATE TABLE IF NOT EXISTS public.channels (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL,
   youtube_channel_id TEXT,
@@ -36,9 +33,9 @@ CREATE TABLE IF NOT EXISTS video_studio.channels (
 );
 
 -- 3. Videos & Beat Approval Gate
-CREATE TABLE IF NOT EXISTS video_studio.videos (
+CREATE TABLE IF NOT EXISTS public.videos (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  channel_id UUID NOT NULL REFERENCES video_studio.channels(id) ON DELETE CASCADE,
+  channel_id UUID NOT NULL REFERENCES public.channels(id) ON DELETE CASCADE,
   topic TEXT NOT NULL,
   pipeline TEXT NOT NULL,
   beat_provider TEXT NOT NULL DEFAULT 'gemini' CHECK (beat_provider IN ('gemini', 'openai', 'claude', 'manual')),
@@ -69,13 +66,13 @@ CREATE TABLE IF NOT EXISTS video_studio.videos (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_videos_status_sched ON video_studio.videos(status, scheduled_post_at);
-CREATE INDEX IF NOT EXISTS idx_videos_channel ON video_studio.videos(channel_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_videos_status_sched ON public.videos(status, scheduled_post_at);
+CREATE INDEX IF NOT EXISTS idx_videos_channel ON public.videos(channel_id, created_at DESC);
 
 -- 4. Generated Video & YouTube Upload Assets
-CREATE TABLE IF NOT EXISTS video_studio.video_assets (
+CREATE TABLE IF NOT EXISTS public.video_assets (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  video_id UUID NOT NULL UNIQUE REFERENCES video_studio.videos(id) ON DELETE CASCADE,
+  video_id UUID NOT NULL UNIQUE REFERENCES public.videos(id) ON DELETE CASCADE,
   video_path TEXT,
   thumbnail_path TEXT,
   shorts_paths JSONB NOT NULL DEFAULT '[]'::jsonb,
@@ -92,9 +89,9 @@ CREATE TABLE IF NOT EXISTS video_studio.video_assets (
 );
 
 -- 5. Render Job Telemetry
-CREATE TABLE IF NOT EXISTS video_studio.render_jobs (
+CREATE TABLE IF NOT EXISTS public.render_jobs (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  video_id UUID NOT NULL REFERENCES video_studio.videos(id) ON DELETE CASCADE,
+  video_id UUID NOT NULL REFERENCES public.videos(id) ON DELETE CASCADE,
   bullmq_job_id TEXT,
   trigger_type TEXT NOT NULL DEFAULT 'night_cron' CHECK (trigger_type IN ('night_cron', 'manual_override')),
   status TEXT NOT NULL DEFAULT 'queued' CHECK (status IN ('queued', 'running', 'completed', 'failed')),
@@ -106,4 +103,4 @@ CREATE TABLE IF NOT EXISTS video_studio.render_jobs (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_render_jobs_video ON video_studio.render_jobs(video_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_render_jobs_video ON public.render_jobs(video_id, created_at DESC);

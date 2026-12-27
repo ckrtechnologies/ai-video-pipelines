@@ -18,6 +18,10 @@ export async function patchVideoBeats(req, res) {
   return ok(res, await service.saveBeats(req.params.id, req.validatedBody.beats_json));
 }
 
+export async function postRegenerateBeats(req, res) {
+  return ok(res, await service.regenerateBeats(req.params.id, req.body?.provider));
+}
+
 export async function postApproveVideo(req, res) {
   return ok(res, await service.approveForNight(req.params.id));
 }

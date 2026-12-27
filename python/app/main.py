@@ -60,6 +60,10 @@ def post_validate_beats(req: ValidateBeatsRequest) -> dict[str, Any]:
 @app.post("/beats/generate", dependencies=[Depends(verify_internal_key)])
 async def post_generate_beats(req: GenerateBeatsRequest) -> dict[str, Any]:
     try:
+        load_pipeline_adapter(req.pipeline)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    try:
         beats_json, audit = await generate_beats(
             topic=req.topic,
             pipeline=req.pipeline,
@@ -67,8 +71,6 @@ async def post_generate_beats(req: GenerateBeatsRequest) -> dict[str, Any]:
             target_duration_min=req.target_duration_min,
             style_id=req.style_id,
         )
-    except KeyError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:

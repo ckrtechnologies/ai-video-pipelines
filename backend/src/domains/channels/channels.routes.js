@@ -23,9 +23,11 @@ registry.registerPath({
 });
 
 const router = Router();
+router.get('/youtube/callback', controller.getYouTubeCallback);
 router.use(requireAuth);
 router.get('/', controller.getChannels);
 router.post('/', validateBody(createChannelSchema), controller.postChannel);
 router.patch('/:id', validateBody(updateChannelSchema), controller.patchChannel);
+router.get('/:id/youtube/connect', controller.getYouTubeAuthUrl);
 
 export default router;

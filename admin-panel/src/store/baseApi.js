@@ -51,6 +51,10 @@ export const baseApi = createApi({
       query: ({ id, beats_json }) => ({ url: `/videos/${id}/beats`, method: 'PATCH', body: { beats_json } }),
       invalidatesTags: (_res, _err, { id }) => ['Videos', { type: 'Video', id }],
     }),
+    regenerateBeats: builder.mutation({
+      query: ({ id, provider }) => ({ url: `/videos/${id}/regenerate-beats`, method: 'POST', body: { provider } }),
+      invalidatesTags: (_res, _err, { id }) => ['Videos', { type: 'Video', id }],
+    }),
     approveVideo: builder.mutation({
       query: (id) => ({ url: `/videos/${id}/approve`, method: 'POST' }),
       invalidatesTags: (_res, _err, id) => ['Videos', { type: 'Video', id }],
@@ -58,6 +62,13 @@ export const baseApi = createApi({
     renderVideoNow: builder.mutation({
       query: (id) => ({ url: `/videos/${id}/render-now`, method: 'POST' }),
       invalidatesTags: (_res, _err, id) => ['Videos', { type: 'Video', id }],
+    }),
+    uploadYouTube: builder.mutation({
+      query: (id) => ({ url: `/videos/${id}/upload-youtube`, method: 'POST' }),
+      invalidatesTags: (_res, _err, id) => ['Videos', { type: 'Video', id }],
+    }),
+    getYouTubeConnectUrl: builder.mutation({
+      query: (channelId) => ({ url: `/channels/${channelId}/youtube/connect`, method: 'GET' }),
     }),
   }),
 });
@@ -72,6 +83,9 @@ export const {
   useGetVideoQuery,
   useCreateVideoMutation,
   useUpdateVideoBeatsMutation,
+  useRegenerateBeatsMutation,
   useApproveVideoMutation,
   useRenderVideoNowMutation,
+  useUploadYouTubeMutation,
+  useGetYouTubeConnectUrlMutation,
 } = baseApi;

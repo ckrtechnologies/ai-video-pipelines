@@ -71,6 +71,20 @@ def analyze_project(project_dir: Path) -> dict:
     long_beats = [b.get("scene", i + 1) for i, b in enumerate(beats) if len(b.get("narration", "").split()) > 16]
     if long_beats:
         warnings.append(f"Scenes >16 words (risk of slow hold): {long_beats}")
+    broll_queries = [
+        (b.get("scene", i + 1), str(b.get("broll_query", "")).strip().lower())
+        for i, b in enumerate(beats)
+        if b.get("type") == "broll" and b.get("broll_query")
+    ]
+    seen_broll: dict[str, int] = {}
+    dup_brolls = []
+    for sc, q in broll_queries:
+        if q in seen_broll:
+            dup_brolls.append((seen_broll[q], sc, q))
+        else:
+            seen_broll[q] = sc
+    if dup_brolls:
+        warnings.append(f"Duplicate broll_query used in same video (never repeat B-roll): {dup_brolls}")
 
     return {
         "total_scenes": len(beats),

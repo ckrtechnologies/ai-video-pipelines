@@ -227,7 +227,15 @@ def _build_motion_html(
     nodes = beat.get("nodes", [])
     layers = beat.get("layers", [])
     cutaway = beat.get("cutaway", {})
-    chart_points = beat.get("chart", [])
+    raw_chart = beat.get("chart", [])
+    if isinstance(raw_chart, dict) and isinstance(raw_chart.get("x"), list) and isinstance(raw_chart.get("y"), list):
+        chart_points = [{"x": xv, "y": yv} for xv, yv in zip(raw_chart["x"], raw_chart["y"])]
+    elif isinstance(raw_chart, dict) and isinstance(raw_chart.get("points"), list):
+        chart_points = [pt for pt in raw_chart["points"] if isinstance(pt, dict)]
+    elif isinstance(raw_chart, list):
+        chart_points = [pt for pt in raw_chart if isinstance(pt, dict)]
+    else:
+        chart_points = []
     odometer = beat.get("odometer", {})
     terminal_lines = beat.get("terminal", [])
     diagram_name = beat.get("diagram", "")
@@ -934,8 +942,20 @@ def _render_web_scroll(
 
     with sync_playwright() as p:
         browser = _launch_browser(p)
-        page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
-        page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        context = browser.new_context(
+            viewport={"width": width, "height": height},
+            device_scale_factor=1,
+            user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        )
+        page = context.new_page()
+        resp = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        if resp is not None and resp.status >= 400:
+            browser.close()
+            raise RuntimeError(f"HTTP {resp.status} loading {url}")
+        body_txt = (page.inner_text("body") or "").lower()[:1200]
+        if any(err in body_txt for err in ("permission denied", "access denied", "403 forbidden", "too many requests", "wikimedia foundation error")):
+            browser.close()
+            raise RuntimeError(f"Blocked/error page detected on {url}")
         for f_idx in range(total_frames):
             y = int((f_idx / fps) * px_per_sec)
             page.evaluate("(y) => window.scrollTo(0, y)", y)
@@ -949,15 +969,22 @@ def _render_web_scroll(
         raise RuntimeError(f"ffmpeg failed rendering web scroll {out_mp4.name}")
 
 
-def _find_broll(query: str) -> Path:
+def _find_broll(query: str, used_files: set[Path] | None = None) -> Path:
     files = sorted(BROLL_DIR.glob("*.mp4"))
     if not files:
         raise FileNotFoundError(f"No B-roll mp4 files found in {BROLL_DIR}")
-    q = query.lower().strip()
-    for f in files:
-        if q in f.name.lower():
-            return f
-    return files[0]
+    used = used_files or set()
+    pool = [f for f in files if f not in used] or files
+    tokens = [t for t in re.split(r"[\s_\-]+", query.lower().strip()) if len(t) > 1]
+    if tokens:
+        scored = sorted(
+            pool,
+            key=lambda f: sum(1 for t in tokens if t in f.name.lower()),
+            reverse=True,
+        )
+        if sum(1 for t in tokens if t in scored[0].name.lower()) > 0:
+            return scored[0]
+    return pool[0]
 
 
 def _render_broll(
@@ -967,8 +994,11 @@ def _render_broll(
     fps: int = 30,
     width: int = 1920,
     height: int = 1080,
+    used_files: set[Path] | None = None,
 ) -> None:
-    src = _find_broll(query)
+    src = _find_broll(query, used_files=used_files)
+    if used_files is not None:
+        used_files.add(src)
     vf = (
         f"scale={width}:{height}:force_original_aspect_ratio=increase,"
         f"crop={width}:{height},fps={fps},setsar=1"
@@ -1003,6 +1033,7 @@ def render_all_scenes(
     beats = synced_beats["beats"]
 
     rendered: list[Path] = []
+    used_brolls: set[Path] = set()
     stage_label = f"Render {width}x{height}"
     tracker = ProgressTracker(stage_label, len(beats), progress_file=build_dir / "progress.json")
     for i, beat in enumerate(beats):
@@ -1015,7 +1046,7 @@ def render_all_scenes(
 
         tracker.update(i, f"Scene {idx:03d} ({scene_type}, {dur:.2f}s)")
         if scene_type == "broll":
-            _render_broll(beat.get("broll_query", ""), out_mp4, dur, fps=fps, width=width, height=height)
+            _render_broll(beat.get("broll_query", ""), out_mp4, dur, fps=fps, width=width, height=height, used_files=used_brolls)
         elif scene_type == "web_scroll" and beat.get("url"):
             try:
                 _render_web_scroll(beat["url"], out_mp4, dur, fps=fps, width=width, height=height)

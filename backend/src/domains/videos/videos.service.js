@@ -11,7 +11,7 @@ async function callPython(path, body) {
       'X-Internal-Key': secrets.internalApiKey,
     },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(60_000),
+    signal: AbortSignal.timeout(180_000),
   });
   const json = await resp.json().catch(() => ({}));
   if (!resp.ok) {
@@ -67,6 +67,23 @@ export async function create(payload) {
   } catch (err) {
     return repo.updateVideoStatus(video.id, 'draft', { error_message: `Beat generation pending: ${err.message}` });
   }
+}
+
+export async function regenerateBeats(id, providerOverride = null) {
+  const video = await getById(id);
+  const provider = providerOverride || video.beat_provider;
+  const generated = await callPython('/beats/generate', {
+    topic: video.topic,
+    pipeline: video.pipeline,
+    provider,
+    target_duration_min: video.target_duration_min,
+    style_id: video.style_id,
+  });
+  return repo.updateVideoBeats(id, {
+    beats_json: generated.beats_json,
+    audit_summary: generated.audit_summary || null,
+    status: 'awaiting_approval',
+  });
 }
 
 export async function saveBeats(id, beats_json) {

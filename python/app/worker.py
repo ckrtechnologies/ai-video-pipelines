@@ -15,9 +15,7 @@ from app.services.registry import load_pipeline_adapter
 def _db_connect() -> psycopg.Connection:
     if not settings.supabase_db_url:
         raise RuntimeError("SUPABASE_DB_URL is not configured in python/.env")
-    conn = psycopg.connect(settings.supabase_db_url)
-    conn.execute("SET search_path TO video_studio, public")
-    return conn
+    return psycopg.connect(settings.supabase_db_url)
 
 
 async def process_render_job(job: Any, _token: str) -> dict[str, Any]:
@@ -26,7 +24,7 @@ async def process_render_job(job: Any, _token: str) -> dict[str, Any]:
 
     with _db_connect() as conn:
         row = conn.execute(
-            "SELECT id, topic, pipeline, beats_json FROM video_studio.videos WHERE id = %s",
+            "SELECT id, topic, pipeline, beats_json FROM public.videos WHERE id = %s",
             (video_id,),
         ).fetchone()
         if not row:
@@ -36,20 +34,48 @@ async def process_render_job(job: Any, _token: str) -> dict[str, Any]:
             raise RuntimeError(f"Video {video_id} has no beats_json")
 
         conn.execute(
-            "UPDATE video_studio.render_jobs SET status = 'running', started_at = NOW(), current_stage = 'rendering' WHERE video_id = %s AND bullmq_job_id = %s",
+            "UPDATE public.render_jobs SET status = 'running', started_at = NOW(), current_stage = 'rendering' WHERE video_id = %s AND bullmq_job_id = %s",
             (video_id, str(job.id)),
         )
         conn.commit()
 
     work_dir = Path(settings.storage_root) / video_id
+    progress_file = work_dir / "build" / "progress.json"
+    stop_poll = asyncio.Event()
+
+    async def _poll_progress() -> None:
+        last_pct = -1
+        while not stop_poll.is_set():
+            try:
+                if progress_file.exists():
+                    pdata = json.loads(progress_file.read_text(encoding="utf-8"))
+                    pct = int(min(99, max(0, round(float(pdata.get("pct", 0))))))
+                    stage = str(pdata.get("stage", "rendering"))
+                    detail = str(pdata.get("detail", ""))
+                    label = f"{stage}: {detail}" if detail else stage
+                    if pct != last_pct:
+                        last_pct = pct
+                        with _db_connect() as conn:
+                            conn.execute(
+                                "UPDATE public.render_jobs SET progress_pct = %s, current_stage = %s WHERE video_id = %s AND bullmq_job_id = %s",
+                                (pct, label[:180], video_id, str(job.id)),
+                            )
+                            conn.commit()
+            except Exception:
+                pass
+            await asyncio.sleep(2.5)
+
+    poll_task = asyncio.create_task(_poll_progress())
     try:
         _, adapter = load_pipeline_adapter(pipeline_id)
         pack = await asyncio.to_thread(adapter.render, beats_json, work_dir, 30)
+        stop_poll.set()
+        await poll_task
 
         with _db_connect() as conn:
             conn.execute(
                 """
-                INSERT INTO video_studio.video_assets (
+                INSERT INTO public.video_assets (
                   video_id, video_path, thumbnail_path, qa_report_path, sync_report_path,
                   yt_title, yt_description, yt_tags, yt_chapters, duration_sec, file_size_bytes
                 ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
@@ -81,24 +107,26 @@ async def process_render_job(job: Any, _token: str) -> dict[str, Any]:
                 ),
             )
             conn.execute(
-                "UPDATE video_studio.videos SET status = 'rendered_ready', error_message = NULL, updated_at = NOW() WHERE id = %s",
+                "UPDATE public.videos SET status = 'rendered_ready', error_message = NULL, updated_at = NOW() WHERE id = %s",
                 (video_id,),
             )
             conn.execute(
-                "UPDATE video_studio.render_jobs SET status = 'completed', progress_pct = 100, current_stage = 'done', finished_at = NOW() WHERE video_id = %s AND bullmq_job_id = %s",
+                "UPDATE public.render_jobs SET status = 'completed', progress_pct = 100, current_stage = 'done', finished_at = NOW() WHERE video_id = %s AND bullmq_job_id = %s",
                 (video_id, str(job.id)),
             )
             conn.commit()
         return {"video_id": video_id, "video_path": pack.get("video_path")}
 
     except Exception as exc:
+        stop_poll.set()
+        await poll_task
         with _db_connect() as conn:
             conn.execute(
-                "UPDATE video_studio.videos SET status = 'failed', error_message = %s, updated_at = NOW() WHERE id = %s",
+                "UPDATE public.videos SET status = 'failed', error_message = %s, updated_at = NOW() WHERE id = %s",
                 (str(exc)[:1000], video_id),
             )
             conn.execute(
-                "UPDATE video_studio.render_jobs SET status = 'failed', current_stage = 'failed', logs_tail = %s, finished_at = NOW() WHERE video_id = %s AND bullmq_job_id = %s",
+                "UPDATE public.render_jobs SET status = 'failed', current_stage = 'failed', logs_tail = %s, finished_at = NOW() WHERE video_id = %s AND bullmq_job_id = %s",
                 (str(exc)[-2000:], video_id, str(job.id)),
             )
             conn.commit()
@@ -109,9 +137,9 @@ async def main() -> None:
     worker = Worker(
         "py-render",
         process_render_job,
-        {"connection": settings.redis_url, "concurrency": 1},
+        {"connection": settings.redis_url, "concurrency": max(1, settings.render_concurrency)},
     )
-    print("[python-worker] Listening on BullMQ queue 'py-render' (concurrency=1)...")
+    print(f"[python-worker] Listening on BullMQ queue 'py-render' (concurrency={max(1, settings.render_concurrency)})...")
     try:
         while True:
             await asyncio.sleep(3600)

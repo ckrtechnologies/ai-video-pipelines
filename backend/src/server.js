@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+import morgan from 'morgan';
 import swaggerUi from 'swagger-ui-express';
 import { dbHealthCheck } from './config/db.js';
 import { secrets } from './config/secrets.js';
@@ -15,9 +16,11 @@ import { buildOpenApiSpec } from './shared/openapi.js';
 
 const app = express();
 
-app.use(helmet());
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors({ origin: secrets.corsOrigin, credentials: true }));
+app.use(morgan(secrets.nodeEnv === 'production' ? 'combined' : 'dev'));
 app.use(express.json({ limit: '5mb' }));
+app.use('/cdn', express.static(secrets.storageRoot));
 
 app.get('/api/health', async (_req, res) => {
   const db = await dbHealthCheck();

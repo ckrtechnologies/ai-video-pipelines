@@ -60,21 +60,47 @@ async def _call_openai(prompt: str) -> str:
 async def _call_claude(prompt: str) -> str:
     if not settings.anthropic_api_key:
         raise ValueError("ANTHROPIC_API_KEY is not set in python/.env")
-    url = "https://api.anthropic.com/v1/messages"
     headers = {
         "x-api-key": settings.anthropic_api_key,
         "anthropic-version": "2023-06-01",
     }
-    payload = {
-        "model": "claude-3-7-sonnet-latest",
-        "max_tokens": 8192,
-        "messages": [{"role": "user", "content": prompt}],
-    }
-    async with httpx.AsyncClient(timeout=120.0) as client:
-        r = await client.post(url, headers=headers, json=payload)
-        r.raise_for_status()
+    async with httpx.AsyncClient(timeout=180.0) as client:
+        # Discover available Claude model for this API key (prefers newest Sonnet)
+        model_id = "claude-sonnet-4-20250514"
+        try:
+            mr = await client.get("https://api.anthropic.com/v1/models", headers=headers, timeout=15.0)
+            if mr.is_success:
+                ids = [m["id"] for m in mr.json().get("data", []) if "id" in m]
+                sonnets = [i for i in ids if "sonnet" in i]
+                if sonnets:
+                    model_id = sonnets[0]
+                elif ids:
+                    model_id = ids[0]
+        except Exception:
+            pass
+
+        payload = {
+            "model": model_id,
+            "max_tokens": 16384,
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        r = await client.post("https://api.anthropic.com/v1/messages", headers=headers, json=payload)
+        if not r.is_success:
+            raise RuntimeError(f"Anthropic {r.status_code} (model={model_id}): {r.text}")
         data = r.json()
-    return data["content"][0]["text"]
+    for block in data.get("content", []):
+        if block.get("type") == "text" and "text" in block:
+            return block["text"]
+    raise RuntimeError(f"Unexpected Claude response format: {data}")
+
+
+def _normalize_llm_beats(beats_json: dict[str, Any]) -> dict[str, Any]:
+    """Normalizes common LLM schema variations (e.g., chart: {x:[], y:[]})."""
+    for b in beats_json.get("beats", []):
+        ch = b.get("chart")
+        if isinstance(ch, dict) and isinstance(ch.get("x"), list) and isinstance(ch.get("y"), list):
+            b["chart"] = [{"x": xv, "y": yv} for xv, yv in zip(ch["x"], ch["y"])]
+    return beats_json
 
 
 async def generate_beats(
@@ -110,6 +136,6 @@ async def generate_beats(
     else:
         raise ValueError(f"Unsupported LLM provider '{provider}'")
 
-    beats_json = _extract_json_block(raw)
+    beats_json = _normalize_llm_beats(_extract_json_block(raw))
     audit_summary = adapter.validate(beats_json)
     return beats_json, audit_summary

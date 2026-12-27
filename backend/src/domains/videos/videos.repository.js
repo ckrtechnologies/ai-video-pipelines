@@ -20,9 +20,9 @@ export async function listVideos({ status, channel_id, limit = 50 }) {
             v.audit_summary, v.scheduled_post_at, v.youtube_video_id, v.youtube_url,
             v.error_message, v.approved_at, v.created_at, v.updated_at,
             a.video_path, a.thumbnail_path, a.yt_title, a.duration_sec
-     FROM video_studio.videos v
-     JOIN video_studio.channels c ON c.id = v.channel_id
-     LEFT JOIN video_studio.video_assets a ON a.video_id = v.id
+     FROM public.videos v
+     JOIN public.channels c ON c.id = v.channel_id
+     LEFT JOIN public.video_assets a ON a.video_id = v.id
      ${where}
      ORDER BY v.created_at DESC
      LIMIT $${params.length}`,
@@ -36,10 +36,19 @@ export async function getVideoById(id) {
     `SELECT v.*, c.name AS channel_name,
             a.video_path, a.thumbnail_path, a.shorts_paths, a.qa_report_path,
             a.sync_report_path, a.yt_title, a.yt_description, a.yt_tags, a.yt_chapters,
-            a.duration_sec, a.file_size_bytes
-     FROM video_studio.videos v
-     JOIN video_studio.channels c ON c.id = v.channel_id
-     LEFT JOIN video_studio.video_assets a ON a.video_id = v.id
+            a.duration_sec, a.file_size_bytes,
+            j.status AS job_status, j.progress_pct, j.current_stage,
+            j.started_at AS job_started_at, j.finished_at AS job_finished_at, j.logs_tail
+     FROM public.videos v
+     JOIN public.channels c ON c.id = v.channel_id
+     LEFT JOIN public.video_assets a ON a.video_id = v.id
+     LEFT JOIN LATERAL (
+       SELECT status, progress_pct, current_stage, started_at, finished_at, logs_tail
+       FROM public.render_jobs
+       WHERE video_id = v.id
+       ORDER BY created_at DESC
+       LIMIT 1
+     ) j ON TRUE
      WHERE v.id = $1`,
     [id],
   );
@@ -48,7 +57,7 @@ export async function getVideoById(id) {
 
 export async function createVideo(data) {
   const { rows } = await query(
-    `INSERT INTO video_studio.videos (
+    `INSERT INTO public.videos (
        channel_id, topic, pipeline, beat_provider, target_duration_min,
        style_id, status, beats_json, scheduled_post_at
      ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
@@ -70,8 +79,8 @@ export async function createVideo(data) {
 
 export async function updateVideoBeats(id, { beats_json, audit_summary, status }) {
   const { rows } = await query(
-    `UPDATE video_studio.videos
-     SET beats_json = $2, audit_summary = $3, status = $4, updated_at = NOW()
+    `UPDATE public.videos
+     SET beats_json = $2, audit_summary = $3, status = $4, error_message = NULL, updated_at = NOW()
      WHERE id = $1
      RETURNING *`,
     [id, JSON.stringify(beats_json), audit_summary ? JSON.stringify(audit_summary) : null, status],
@@ -81,7 +90,7 @@ export async function updateVideoBeats(id, { beats_json, audit_summary, status }
 
 export async function updateVideoStatus(id, status, { approved = false, error_message = null } = {}) {
   const { rows } = await query(
-    `UPDATE video_studio.videos
+    `UPDATE public.videos
      SET status = $2,
          approved_at = CASE WHEN $3 THEN NOW() ELSE approved_at END,
          error_message = $4,
@@ -95,7 +104,7 @@ export async function updateVideoStatus(id, status, { approved = false, error_me
 
 export async function createRenderJob({ video_id, bullmq_job_id, trigger_type }) {
   const { rows } = await query(
-    `INSERT INTO video_studio.render_jobs (video_id, bullmq_job_id, trigger_type, status, current_stage)
+    `INSERT INTO public.render_jobs (video_id, bullmq_job_id, trigger_type, status, current_stage)
      VALUES ($1, $2, $3, 'queued', 'queued')
      RETURNING *`,
     [video_id, bullmq_job_id, trigger_type],

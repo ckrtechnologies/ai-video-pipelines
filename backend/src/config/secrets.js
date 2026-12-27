@@ -1,4 +1,9 @@
-import 'dotenv/config';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 /**
  * Only module permitted to read process.env across the Express backend.
@@ -17,4 +22,5 @@ export const secrets = Object.freeze({
   youtubeClientId: process.env.YOUTUBE_CLIENT_ID || '',
   youtubeClientSecret: process.env.YOUTUBE_CLIENT_SECRET || '',
   youtubeRedirectUri: process.env.YOUTUBE_REDIRECT_URI || '',
+  storageRoot: process.env.STORAGE_ROOT || path.resolve(__dirname, '../../../storage/video-studio'),
 });

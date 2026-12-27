@@ -28,6 +28,7 @@ router.get('/', validateQuery(listVideosQuerySchema), controller.getVideos);
 router.post('/', validateBody(createVideoSchema), controller.postVideo);
 router.get('/:id', controller.getVideo);
 router.patch('/:id/beats', validateBody(updateBeatsSchema), controller.patchVideoBeats);
+router.post('/:id/regenerate-beats', controller.postRegenerateBeats);
 router.post('/:id/approve', controller.postApproveVideo);
 router.post('/:id/render-now', controller.postRenderNow);
 router.post('/:id/upload-youtube', controller.postUploadYouTube);

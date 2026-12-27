@@ -14,12 +14,6 @@ export const pool = secrets.supabaseDbUrl
     })
   : null;
 
-if (pool) {
-  pool.on('connect', (client) => {
-    client.query('SET search_path TO video_studio, public').catch(() => {});
-  });
-}
-
 export async function query(text, params = []) {
   if (!pool) {
     throw new Error('SUPABASE_DB_URL is not configured in backend/.env');

@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     supabase_db_url: str = ""
     redis_url: str = "redis://127.0.0.1:6379"
     storage_root: str = str(REPO_ROOT / "storage" / "video-studio")
+    render_concurrency: int = 1
 
     gemini_api_key: str = ""
     openai_api_key: str = ""

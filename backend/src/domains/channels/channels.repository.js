@@ -2,11 +2,13 @@ import { query } from '../../config/db.js';
 
 export async function listChannels() {
   const { rows } = await query(
-    `SELECT id, name, youtube_channel_id, default_pipeline, default_beat_provider,
+    `SELECT id, name, youtube_channel_id,
+            (oauth_refresh_token_enc IS NOT NULL AND oauth_refresh_token_enc <> '') AS youtube_connected,
+            default_pipeline, default_beat_provider,
             default_voice, default_style_id, daily_post_time_ist,
             render_window_start_ist, render_window_end_ist,
             youtube_privacy, auto_upload_enabled, created_at, updated_at
-     FROM video_studio.channels
+     FROM public.channels
      ORDER BY created_at ASC`,
   );
   return rows;
@@ -18,7 +20,7 @@ export async function getChannelById(id) {
             default_voice, default_style_id, daily_post_time_ist,
             render_window_start_ist, render_window_end_ist,
             youtube_privacy, auto_upload_enabled, created_at, updated_at
-     FROM video_studio.channels WHERE id = $1`,
+     FROM public.channels WHERE id = $1`,
     [id],
   );
   return rows[0] || null;
@@ -26,7 +28,7 @@ export async function getChannelById(id) {
 
 export async function createChannel(data) {
   const { rows } = await query(
-    `INSERT INTO video_studio.channels (
+    `INSERT INTO public.channels (
        name, youtube_channel_id, default_pipeline, default_beat_provider,
        default_voice, default_style_id, daily_post_time_ist,
        render_window_start_ist, render_window_end_ist,
@@ -62,13 +64,24 @@ export async function updateChannel(id, patch) {
   const values = [id, ...keys.map((k) => patch[k])];
 
   const { rows } = await query(
-    `UPDATE video_studio.channels SET ${sets.join(', ')}
+    `UPDATE public.channels SET ${sets.join(', ')}
      WHERE id = $1
      RETURNING id, name, youtube_channel_id, default_pipeline, default_beat_provider,
                default_voice, default_style_id, daily_post_time_ist,
                render_window_start_ist, render_window_end_ist,
                youtube_privacy, auto_upload_enabled, created_at, updated_at`,
     values,
+  );
+  return rows[0] || null;
+}
+
+export async function saveYouTubeRefreshToken(id, refreshToken) {
+  const { rows } = await query(
+    `UPDATE public.channels
+     SET oauth_refresh_token_enc = $2, updated_at = NOW()
+     WHERE id = $1
+     RETURNING id, name, youtube_channel_id, TRUE AS youtube_connected`,
+    [id, refreshToken],
   );
   return rows[0] || null;
 }

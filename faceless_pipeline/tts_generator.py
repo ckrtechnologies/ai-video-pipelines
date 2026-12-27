@@ -99,17 +99,26 @@ def generate_synced_voiceover(
         mp3_path = audio_dir / f"beat_{idx:03d}.mp3"
         wav_path = audio_dir / f"beat_{idx:03d}.wav"
         pad_sec = float(beat.get("pause_after_sec", 0.05))
+        # Add 300ms clean lead-in on Beat 1 so the very first spoken word is never clipped
+        lead_in_sec = 0.30 if idx == 1 else float(beat.get("lead_in_sec", 0.0))
 
-        raw_dur = probe_duration(mp3_path) + pad_sec
+        raw_dur = lead_in_sec + probe_duration(mp3_path) + pad_sec
         exact_frames = max(1, int(math.ceil(raw_dur * fps)))
         exact_dur = exact_frames / float(fps)
+
+        lead_ms = int(round(lead_in_sec * 1000))
+        af_chain = (
+            f"adelay={lead_ms}|{lead_ms},apad=whole_dur={exact_dur:.6f}"
+            if lead_ms > 0
+            else f"apad=whole_dur={exact_dur:.6f}"
+        )
 
         # Pad audio to exact frame-aligned duration (0.000s drift across 100+ beats)
         subprocess.run(
             [
                 "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
                 "-i", str(mp3_path),
-                "-af", f"apad=whole_dur={exact_dur:.6f}",
+                "-af", af_chain,
                 "-t", f"{exact_dur:.6f}",
                 "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le",
                 str(wav_path),
@@ -125,8 +134,8 @@ def generate_synced_voiceover(
         for w in raw_words:
             global_words.append({
                 "word": w["word"],
-                "start_sec": round(start_sec + w["start_sec"], 3),
-                "end_sec": round(start_sec + w["end_sec"], 3),
+                "start_sec": round(start_sec + lead_in_sec + w["start_sec"], 3),
+                "end_sec": round(start_sec + lead_in_sec + w["end_sec"], 3),
             })
 
         beat_copy = dict(beat)
