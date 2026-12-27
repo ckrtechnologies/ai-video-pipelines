@@ -1,0 +1,225 @@
+{
+  "title": "How 1 Server Scales to 100,000 Users",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+6%",
+  "music": false,
+  "burn_captions": true,
+  "beats": [
+    {
+      "chapter": "1. One Request",
+      "narration": "Every massive app starts brutally simple. Just one user sending a request to one server.",
+      "add_nodes": [
+        {"id": "client", "kind": "client", "label": "User Browser", "sublabel": "HTTPS Client", "x": 340, "y": 540},
+        {"id": "api1", "kind": "server", "label": "App Server", "sublabel": "1x VM (4 vCPU)", "x": 960, "y": 540}
+      ],
+      "add_edges": [
+        {"id": "client->api1", "from": "client", "to": "api1", "label": "GET /feed"}
+      ],
+      "packets": [
+        {"edge": "client->api1", "label": "REQ", "rate": 0.9, "count": 2, "color": "#2563EB"}
+      ],
+      "camera": {"cx": 690, "cy": 540, "zoom": 1.15},
+      "telemetry": {"RPS": 120, "Latency": "35 ms", "Errors": "0%"},
+      "callout": {"title": "Day One Architecture", "subtitle": "Simple, cheap, and easy to deploy", "tone": "info"},
+      "pause_after_sec": 0.08
+    },
+    {
+      "narration": "That server reads user data from a single database and returns the page.",
+      "add_nodes": [
+        {"id": "db", "kind": "db", "label": "Primary DB", "sublabel": "PostgreSQL", "x": 1460, "y": 540}
+      ],
+      "add_edges": [
+        {"id": "api1->db", "from": "api1", "to": "db", "label": "SQL SELECT"}
+      ],
+      "packets": [
+        {"edge": "client->api1", "rate": 0.9, "count": 2, "color": "#2563EB"},
+        {"edge": "api1->db", "label": "QUERY", "rate": 1.1, "count": 2, "color": "#10B981"}
+      ],
+      "camera": {"cx": 940, "cy": 540, "zoom": 1.0},
+      "telemetry": {"RPS": 250, "Latency": "42 ms", "Errors": "0%"},
+      "callout": {"title": "Three-Tier Baseline", "subtitle": "Client -> App Server -> Database", "tone": "success"},
+      "pause_after_sec": 0.1
+    },
+    {
+      "chapter": "2. First Bottleneck",
+      "narration": "Then your product goes viral. Traffic jumps to ten thousand requests every single second.",
+      "update_nodes": {
+        "api1": {"status": "stressed", "badge": "CPU 96%"}
+      },
+      "update_edges": {
+        "client->api1": {"status": "stressed", "label": "10,000 req/s"}
+      },
+      "packets": [
+        {"edge": "client->api1", "label": "SPIKE", "rate": 2.4, "count": 5, "color": "#F59E0B"},
+        {"edge": "api1->db", "rate": 1.8, "count": 3, "color": "#F59E0B"}
+      ],
+      "camera": {"cx": 820, "cy": 540, "zoom": 1.1},
+      "telemetry": {"RPS": 10000, "Latency": "1850 ms", "Errors": "12%"},
+      "callout": {"title": "Traffic Spike", "subtitle": "1 server CPU saturates at 96%", "tone": "warning"},
+      "pause_after_sec": 0.08
+    },
+    {
+      "narration": "One server cannot survive that flood. Requests time out, and users see five oh three errors.",
+      "update_nodes": {
+        "api1": {"status": "failed", "badge": "503 CRASH"}
+      },
+      "update_edges": {
+        "client->api1": {"status": "failed", "label": "503 Timeout"}
+      },
+      "packets": [
+        {"edge": "client->api1", "rate": 2.2, "count": 4, "fail_at": 0.72}
+      ],
+      "highlight_nodes": ["api1"],
+      "camera": {"cx": 760, "cy": 540, "zoom": 1.22},
+      "telemetry": {"RPS": 10000, "Latency": "TIMEOUT", "Errors": "68%"},
+      "callout": {"title": "Single Point of Failure", "subtitle": "One crashed server takes down everything", "tone": "danger"},
+      "pause_after_sec": 0.12
+    },
+    {
+      "chapter": "3. Load Balancing",
+      "narration": "The fix is horizontal scaling. Put a load balancer in front of three stateless app servers.",
+      "remove_edges": ["client->api1", "api1->db"],
+      "add_nodes": [
+        {"id": "lb", "kind": "lb", "label": "Load Balancer", "sublabel": "NGINX / Envoy", "x": 680, "y": 540},
+        {"id": "api2", "kind": "server", "label": "App Server 2", "sublabel": "Stateless", "x": 1060, "y": 320},
+        {"id": "api3", "kind": "server", "label": "App Server 3", "sublabel": "Stateless", "x": 1060, "y": 760}
+      ],
+      "update_nodes": {
+        "api1": {"status": "healthy", "label": "App Server 1", "sublabel": "Stateless", "badge": null, "x": 1060, "y": 540},
+        "db": {"x": 1520, "y": 540}
+      },
+      "add_edges": [
+        {"id": "client->lb", "from": "client", "to": "lb", "label": "HTTPS"},
+        {"id": "lb->api1", "from": "lb", "to": "api1"},
+        {"id": "lb->api2", "from": "lb", "to": "api2"},
+        {"id": "lb->api3", "from": "lb", "to": "api3"},
+        {"id": "api1->db", "from": "api1", "to": "db"},
+        {"id": "api2->db", "from": "api2", "to": "db"},
+        {"id": "api3->db", "from": "api3", "to": "db"}
+      ],
+      "packets": [
+        {"edge": "client->lb", "rate": 1.6, "count": 3, "color": "#2563EB"},
+        {"edge": "lb->api1", "rate": 1.4, "count": 2, "color": "#10B981"},
+        {"edge": "lb->api2", "rate": 1.4, "count": 2, "color": "#10B981"},
+        {"edge": "lb->api3", "rate": 1.4, "count": 2, "color": "#10B981"}
+      ],
+      "highlight_nodes": [],
+      "camera": {"cx": 960, "cy": 540, "zoom": 0.92},
+      "telemetry": {"RPS": 10000, "Latency": "48 ms", "Errors": "0%"},
+      "callout": {"title": "Horizontal Scaling", "subtitle": "Load balancer spreads traffic evenly", "tone": "success"},
+      "pause_after_sec": 0.1
+    },
+    {
+      "chapter": "4. Database Meltdown",
+      "narration": "Web servers are happy now. But every single request still hammers the same database.",
+      "update_nodes": {
+        "db": {"status": "failed", "badge": "LOCKED 99%"}
+      },
+      "update_edges": {
+        "api1->db": {"status": "stressed"},
+        "api2->db": {"status": "stressed"},
+        "api3->db": {"status": "stressed"}
+      },
+      "packets": [
+        {"edge": "api1->db", "rate": 2.0, "count": 3, "fail_at": 0.8},
+        {"edge": "api2->db", "rate": 2.0, "count": 3, "fail_at": 0.8},
+        {"edge": "api3->db", "rate": 2.0, "count": 3, "fail_at": 0.8}
+      ],
+      "highlight_nodes": ["db"],
+      "camera": {"cx": 1340, "cy": 540, "zoom": 1.15},
+      "telemetry": {"RPS": 25000, "Latency": "2400 ms", "Errors": "41%"},
+      "callout": {"title": "Database Bottleneck", "subtitle": "Disk reads cannot keep up with 25k RPS", "tone": "danger"},
+      "pause_after_sec": 0.1
+    },
+    {
+      "chapter": "5. Caching & Replicas",
+      "narration": "Add Redis in memory. Ninety percent of hot reads hit RAM in under one millisecond.",
+      "add_nodes": [
+        {"id": "redis", "kind": "cache", "label": "Redis Cache", "sublabel": "<1 ms RAM", "status": "success", "x": 1440, "y": 280}
+      ],
+      "add_edges": [
+        {"id": "api2->redis", "from": "api2", "to": "redis", "label": "90% HIT", "status": "success"},
+        {"id": "api1->redis", "from": "api1", "to": "redis", "status": "success"}
+      ],
+      "update_nodes": {
+        "db": {"status": "healthy", "badge": "10% MISSES"}
+      },
+      "update_edges": {
+        "api1->db": {"status": "healthy"},
+        "api2->db": {"status": "healthy"},
+        "api3->db": {"status": "healthy"}
+      },
+      "packets": [
+        {"edge": "api2->redis", "label": "HIT", "rate": 1.8, "count": 3, "color": "#10B981"},
+        {"edge": "api1->redis", "rate": 1.8, "count": 2, "color": "#10B981"},
+        {"edge": "api3->db", "rate": 0.6, "count": 1, "color": "#2563EB"}
+      ],
+      "highlight_nodes": ["redis"],
+      "camera": {"cx": 1280, "cy": 420, "zoom": 1.05},
+      "telemetry": {"RPS": 50000, "Latency": "18 ms", "Errors": "0%"},
+      "callout": {"title": "In-Memory Cache", "subtitle": "Protects Postgres from repeated reads", "tone": "success"},
+      "pause_after_sec": 0.1
+    },
+    {
+      "narration": "Pair that with a Read Replica so analytics queries never block live writes.",
+      "add_nodes": [
+        {"id": "replica", "kind": "db", "label": "Read Replica", "sublabel": "Async Sync", "x": 1520, "y": 800}
+      ],
+      "add_edges": [
+        {"id": "db->replica", "from": "db", "to": "replica", "label": "WAL Stream", "style": "dashed"},
+        {"id": "api3->replica", "from": "api3", "to": "replica"}
+      ],
+      "packets": [
+        {"edge": "db->replica", "rate": 0.9, "count": 2, "color": "#2563EB"},
+        {"edge": "api3->replica", "rate": 1.3, "count": 2, "color": "#10B981"}
+      ],
+      "highlight_nodes": ["replica"],
+      "camera": {"cx": 1350, "cy": 680, "zoom": 1.05},
+      "telemetry": {"RPS": 65000, "Latency": "21 ms", "Errors": "0%"},
+      "callout": {"title": "Read/Write Split", "subtitle": "Writes hit Primary, reads hit Replicas", "tone": "info"},
+      "pause_after_sec": 0.1
+    },
+    {
+      "chapter": "6. Async Queues",
+      "narration": "Slow jobs like emails or video encoding should never block the user's request.",
+      "add_nodes": [
+        {"id": "queue", "kind": "queue", "label": "Message Queue", "sublabel": "Kafka / Redis", "x": 1060, "y": 990},
+        {"id": "worker", "kind": "service", "label": "Async Workers", "sublabel": "Background Jobs", "x": 1520, "y": 1010}
+      ],
+      "add_edges": [
+        {"id": "api3->queue", "from": "api3", "to": "queue", "label": "Enqueue"},
+        {"id": "queue->worker", "from": "queue", "to": "worker", "label": "Consume", "style": "dashed"}
+      ],
+      "packets": [
+        {"edge": "api3->queue", "label": "JOB", "rate": 1.4, "count": 2, "color": "#2563EB"},
+        {"edge": "queue->worker", "rate": 1.4, "count": 2, "color": "#10B981"}
+      ],
+      "highlight_nodes": ["queue", "worker"],
+      "camera": {"cx": 1260, "cy": 920, "zoom": 1.08},
+      "telemetry": {"RPS": 85000, "Latency": "16 ms", "Errors": "0%"},
+      "callout": {"title": "Decouple Slow Work", "subtitle": "Return 202 Accepted immediately", "tone": "info"},
+      "pause_after_sec": 0.1
+    },
+    {
+      "chapter": "7. The Whole System",
+      "narration": "Zoom out, and every piece earns its place. One hundred thousand users, zero dropped requests.",
+      "update_nodes": {
+        "db": {"badge": null}
+      },
+      "packets": [
+        {"edge": "client->lb", "rate": 1.7, "count": 3, "color": "#2563EB"},
+        {"edge": "lb->api1", "rate": 1.5, "count": 2, "color": "#10B981"},
+        {"edge": "lb->api2", "rate": 1.5, "count": 2, "color": "#10B981"},
+        {"edge": "lb->api3", "rate": 1.5, "count": 2, "color": "#10B981"},
+        {"edge": "api2->redis", "rate": 1.7, "count": 2, "color": "#10B981"},
+        {"edge": "db->replica", "rate": 1.0, "count": 2, "color": "#2563EB"},
+        {"edge": "queue->worker", "rate": 1.3, "count": 2, "color": "#10B981"}
+      ],
+      "highlight_nodes": [],
+      "camera": {"cx": 980, "cy": 620, "zoom": 0.78},
+      "telemetry": {"RPS": 100000, "Latency": "16 ms", "Errors": "0%"},
+      "callout": {"title": "100k+ RPS Architecture", "subtitle": "Built step-by-step from real bottlenecks", "tone": "success"},
+      "pause_after_sec": 0.25
+    }
+  ]
+}

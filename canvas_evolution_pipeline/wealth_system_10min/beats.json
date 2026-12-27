@@ -1,0 +1,963 @@
+{
+  "title": "The Complete Automated Wealth System: Every Dollar Mapped",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+6%",
+  "music": false,
+  "burn_captions": true,
+  "chapters": [
+    {
+      "title": "1. The Broken Paycheck Loop",
+      "beats": [
+        {
+          "narration": "Most people earn decent money for forty years, yet still feel broke three days before every single payday.",
+          "add_nodes": [
+            {"id": "job", "kind": "wallet", "label": "Paycheck", "sublabel": "$6,000 / mo Net", "x": 320, "y": 540},
+            {"id": "checking", "kind": "bank", "label": "Checking", "sublabel": "0.01% APY", "x": 820, "y": 540}
+          ],
+          "add_edges": [
+            {"id": "job->checking", "from": "job", "to": "checking", "label": "$6,000"}
+          ],
+          "packets": [
+            {"edge": "job->checking", "label": "$6K", "rate": 0.9, "count": 2, "color": "#2563EB"}
+          ],
+          "camera": {"cx": 570, "cy": 540, "zoom": 1.15},
+          "telemetry": {"Invested": "$0 / mo", "Net Worth": "$0", "Leakage": "HIGH"},
+          "callout": {"title": "The Default Money Setup", "subtitle": "One paycheck drops into one checking bucket", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "It usually isn't an income problem. People making six figures still live paycheck to paycheck with this exact setup.",
+          "packets": [
+            {"edge": "job->checking", "rate": 1.1, "count": 3, "color": "#2563EB"}
+          ],
+          "camera": {"cx": 640, "cy": 540, "zoom": 1.1},
+          "telemetry": {"Income": "$6,000 / mo", "Saved": "$0 / mo", "Leakage": "HIGH"},
+          "callout": {"title": "The Income Myth", "subtitle": "Higher paychecks fail when the routing is broken", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "The real bug is that your rent, groceries, subscriptions, and weekend spending all share one checking balance.",
+          "add_nodes": [
+            {"id": "rent", "kind": "wallet", "label": "Fixed Bills", "sublabel": "$3,200 / mo", "x": 1340, "y": 300},
+            {"id": "lifestyle", "kind": "wallet", "label": "Lifestyle", "sublabel": "Dining & Apps", "x": 1340, "y": 540}
+          ],
+          "add_edges": [
+            {"id": "checking->rent", "from": "checking", "to": "rent", "label": "$3,200"},
+            {"id": "checking->lifestyle", "from": "checking", "to": "lifestyle", "label": "$2,000"}
+          ],
+          "packets": [
+            {"edge": "job->checking", "rate": 0.9, "count": 2, "color": "#2563EB"},
+            {"edge": "checking->rent", "rate": 1.0, "count": 2, "color": "#2563EB"},
+            {"edge": "checking->lifestyle", "rate": 1.2, "count": 2, "color": "#F59E0B"}
+          ],
+          "camera": {"cx": 840, "cy": 480, "zoom": 0.98},
+          "telemetry": {"Invested": "$0 / mo", "Net Worth": "$0", "Leakage": "HIGH"},
+          "callout": {"title": "Zero Separation", "subtitle": "Rent, groceries, and impulse buys share one pool", "tone": "warning"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "On the first of the month, your account says six thousand dollars, so your brain feels rich.",
+          "update_nodes": {
+            "checking": {"status": "healthy", "badge": "$6,000 DAY 1"}
+          },
+          "highlight_nodes": ["checking"],
+          "camera": {"cx": 820, "cy": 540, "zoom": 1.2},
+          "telemetry": {"Day 1 Cash": "$6,000", "Invested": "$0 / mo", "Risk": "HIDDEN"},
+          "callout": {"title": "The Day-One Illusion", "subtitle": "Upcoming bills haven't cleared yet", "tone": "warning"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "So you say yes to dinners, upgrades, and one-click deliveries before rent and utilities even leave the account.",
+          "update_nodes": {
+            "checking": {"status": "stressed", "badge": "DRAINING"},
+            "lifestyle": {"status": "stressed", "badge": "CREEP"}
+          },
+          "packets": [
+            {"edge": "checking->lifestyle", "label": "SPEND", "rate": 1.8, "count": 4, "color": "#F59E0B"}
+          ],
+          "highlight_nodes": ["checking", "lifestyle"],
+          "camera": {"cx": 1080, "cy": 540, "zoom": 1.15},
+          "telemetry": {"Day 18 Cash": "$420", "Invested": "$0 / mo", "Leakage": "HIGH"},
+          "callout": {"title": "Lifestyle Creep", "subtitle": "Spending expands to match visible cash", "tone": "warning"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Meanwhile, that checking account pays point zero one percent interest, so inflation quietly shrinks whatever sits there.",
+          "fullscreen": {
+            "type": "big_bars",
+            "eyebrow": "CASH EROSION",
+            "headline": "Checking vs Inflation",
+            "sublabel": "Annual Purchasing Power",
+            "items": [
+              {"label": "Traditional Checking", "value": 0.01, "display": "0.01% APY"},
+              {"label": "US Inflation", "value": 3.2, "display": "-3.2% / yr", "danger": true},
+              {"label": "High Yield Savings", "value": 4.5, "display": "+4.5% APY", "highlight": true}
+            ]
+          },
+          "highlight_nodes": ["checking"],
+          "camera": {"cx": 820, "cy": 540, "zoom": 1.22},
+          "telemetry": {"Checking APY": "0.01%", "Inflation": "-3.2%", "Real Return": "-3.19%"},
+          "callout": {"title": "Dead Cash", "subtitle": "Traditional banks keep almost all the yield", "tone": "warning"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Then one surprise four hundred dollar car repair hits on day twenty four, and checking drops to zero.",
+          "add_nodes": [
+            {"id": "cc", "kind": "wallet", "label": "Credit Card", "sublabel": "24% APR Debt", "status": "failed", "badge": "-$800/MO", "x": 1340, "y": 800}
+          ],
+          "add_edges": [
+            {"id": "checking->cc", "from": "checking", "to": "cc", "label": "24% APR", "status": "failed"}
+          ],
+          "update_nodes": {
+            "checking": {"status": "failed", "badge": "$0 LEFT"}
+          },
+          "packets": [
+            {"edge": "checking->cc", "rate": 2.0, "count": 4, "fail_at": 0.78}
+          ],
+          "highlight_nodes": ["cc"],
+          "camera": {"cx": 1060, "cy": 660, "zoom": 1.12},
+          "telemetry": {"Day 24 Cash": "$0", "Card APR": "24%", "Leakage": "CRITICAL"},
+          "callout": {"title": "The Debt Spiral", "subtitle": "No buffer forces emergencies onto 24% cards", "tone": "danger"},
+          "pause_after_sec": 0.1
+        },
+        {
+          "narration": "Now next month's paycheck arrives already minus an eight hundred dollar credit card bill plus interest.",
+          "packets": [
+            {"edge": "job->checking", "rate": 1.1, "count": 2, "color": "#2563EB"},
+            {"edge": "checking->cc", "label": "INTEREST", "rate": 2.1, "count": 4, "fail_at": 0.75}
+          ],
+          "camera": {"cx": 960, "cy": 620, "zoom": 1.02},
+          "telemetry": {"Debt Cost": "-$2,400/yr", "Invested": "$0 / mo", "Leakage": "CRITICAL"},
+          "callout": {"title": "Backward Compounding", "subtitle": "You pay interest instead of earning it", "tone": "danger"},
+          "pause_after_sec": 0.1
+        },
+        {
+          "narration": "You promise yourself you'll save whatever is left over at month end. In practice, nothing is ever left.",
+          "highlight_nodes": [],
+          "packets": [
+            {"edge": "checking->rent", "rate": 1.0, "count": 2, "color": "#2563EB"},
+            {"edge": "checking->lifestyle", "rate": 1.7, "count": 3, "color": "#F59E0B"},
+            {"edge": "checking->cc", "rate": 1.8, "count": 3, "fail_at": 0.78}
+          ],
+          "camera": {"cx": 860, "cy": 540, "zoom": 0.95},
+          "telemetry": {"Invested": "$0 / mo", "10-Yr Wealth": "$0", "Leakage": "CRITICAL"},
+          "callout": {"title": "Save What's Left = $0", "subtitle": "Human willpower loses to automated billing", "tone": "danger"},
+          "pause_after_sec": 0.1
+        },
+        {
+          "narration": "Over the next nine minutes, we'll refactor this broken loop step by step into a self-driving wealth system.",
+          "update_nodes": {
+            "checking": {"status": "healthy", "badge": null},
+            "lifestyle": {"status": "healthy", "badge": null}
+          },
+          "camera": {"cx": 860, "cy": 540, "zoom": 0.92},
+          "telemetry": {"Invested": "$0 / mo", "Target": "$3.3M+", "Leakage": "FIXING"},
+          "callout": {"title": "The 5-Bucket Architecture", "subtitle": "Route every dollar automatically on payday", "tone": "info"},
+          "pause_after_sec": 0.12
+        }
+      ]
+    },
+    {
+      "title": "2. Bucket 1: Free Money First",
+      "beats": [
+        {
+          "narration": "Rule number one of automated wealth: intercept money before it ever reaches your checking account.",
+          "add_nodes": [
+            {"id": "match", "kind": "chart", "label": "401(k) Match", "sublabel": "100% Instant Gain", "status": "success", "x": 820, "y": 240}
+          ],
+          "add_edges": [
+            {"id": "job->match", "from": "job", "to": "match", "label": "Priority 1 (4%)", "status": "success"}
+          ],
+          "packets": [
+            {"edge": "job->match", "label": "2X", "rate": 1.5, "count": 3, "color": "#10B981"},
+            {"edge": "job->checking", "rate": 0.9, "count": 2, "color": "#2563EB"}
+          ],
+          "highlight_nodes": ["match"],
+          "camera": {"cx": 660, "cy": 400, "zoom": 1.1},
+          "telemetry": {"Invested": "$480 / mo", "Match ROI": "+100%", "Leakage": "MEDIUM"},
+          "callout": {"title": "Bucket 1: Employer Match", "subtitle": "Contribute the exact % needed for full match", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Suppose your employer matches up to four percent of your gross pay, dollar for dollar.",
+          "packets": [
+            {"edge": "job->match", "label": "+100%", "rate": 1.6, "count": 3, "color": "#10B981"}
+          ],
+          "camera": {"cx": 820, "cy": 260, "zoom": 1.24},
+          "telemetry": {"You Put": "$240 / mo", "Employer": "$240 / mo", "Total": "$480 / mo"},
+          "callout": {"title": "Instant 100% Return", "subtitle": "You double your money before buying any fund", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "No index fund, crypto trade, or rental property gives you a guaranteed hundred percent gain on day one.",
+          "fullscreen": {
+            "type": "big_odometer",
+            "eyebrow": "BUCKET 1 MATH",
+            "headline": "Unbeatable Day-One Gain",
+            "sublabel": "Employer 401(k) Dollar-for-Dollar Match",
+            "metric_label": "INSTANT RETURN",
+            "target": 100,
+            "suffix": "%",
+            "decimals": 0
+          },
+          "packets": [
+            {"edge": "job->match", "rate": 1.7, "count": 4, "color": "#10B981"}
+          ],
+          "camera": {"cx": 820, "cy": 240, "zoom": 1.28},
+          "telemetry": {"Day 1 Gain": "+100%", "Tax Drag": "$0", "Total": "$480 / mo"},
+          "callout": {"title": "Unbeatable Math", "subtitle": "Free employer match always comes before extra debt paydown", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Even better, pre-tax four oh one k contributions reduce your taxable income right now, softening the paycheck drop.",
+          "packets": [
+            {"edge": "job->match", "rate": 1.4, "count": 3, "color": "#10B981"},
+            {"edge": "job->checking", "rate": 1.0, "count": 2, "color": "#2563EB"}
+          ],
+          "camera": {"cx": 640, "cy": 400, "zoom": 1.08},
+          "telemetry": {"Invested": "$480 / mo", "Tax Saved": "~$55 / mo", "Net Cost": "$185 / mo"},
+          "callout": {"title": "Pre-Tax Shield", "subtitle": "$480 invested only shrinks take-home pay by ~$185", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Wait—what if your company doesn't offer a match, or you're self employed? Then you skip straight to bucket two.",
+          "update_nodes": {
+            "match": {"sublabel": "Match or Solo 401k"}
+          },
+          "camera": {"cx": 760, "cy": 420, "zoom": 1.04},
+          "telemetry": {"Invested": "$480 / mo", "Automation": "100%", "Leakage": "MEDIUM"},
+          "callout": {"title": "No Match? No Problem", "subtitle": "Move immediately to Emergency Buffer + Roth IRA", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "What if you're worried your money is locked until retirement? Keep watching—bucket four fixes that liquidity problem too.",
+          "highlight_nodes": [],
+          "camera": {"cx": 760, "cy": 460, "zoom": 1.0},
+          "telemetry": {"Invested": "$480 / mo", "5-Yr Value": "$37,000", "Leakage": "MEDIUM"},
+          "callout": {"title": "Pay Yourself First", "subtitle": "Payroll deduction beats monthly motivation", "tone": "success"},
+          "pause_after_sec": 0.1
+        },
+        {
+          "narration": "Just remember: don't overfund your unmatched four oh one k yet while high-interest debt or zero cash buffer remains.",
+          "camera": {"cx": 820, "cy": 480, "zoom": 0.98},
+          "telemetry": {"Invested": "$480 / mo", "Rule": "Match Only", "Next": "Safety Net"},
+          "callout": {"title": "Stop at the Match Cap", "subtitle": "Only contribute enough to capture 100% of free money", "tone": "info"},
+          "pause_after_sec": 0.12
+        }
+      ]
+    },
+    {
+      "title": "3. Bucket 2: The Fireproof Buffer",
+      "beats": [
+        {
+          "narration": "Now let's fix why people keep relapsing into credit card debt every time life throws an unexpected expense.",
+          "highlight_nodes": ["cc"],
+          "packets": [
+            {"edge": "checking->cc", "rate": 1.9, "count": 3, "fail_at": 0.78}
+          ],
+          "camera": {"cx": 1080, "cy": 680, "zoom": 1.15},
+          "telemetry": {"Invested": "$480 / mo", "Buffer": "$0", "Risk": "HIGH"},
+          "callout": {"title": "Why Budgets Break", "subtitle": "Flat tires, dental bills, and flight emergencies", "tone": "danger"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Without cash reserves, even a minor five hundred dollar setback forces you to swipe a twenty four percent card.",
+          "packets": [
+            {"edge": "checking->cc", "label": "EMERGENCY", "rate": 2.1, "count": 4, "fail_at": 0.75}
+          ],
+          "camera": {"cx": 1160, "cy": 720, "zoom": 1.18},
+          "telemetry": {"Buffer": "$0", "Card APR": "24%", "Stress": "MAX"},
+          "callout": {"title": "Zero Shock Absorption", "subtitle": "Every surprise instantly becomes expensive debt", "tone": "danger"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "The fix is bucket two: an automated split straight from payroll into a High Yield Savings Account.",
+          "add_nodes": [
+            {"id": "hysa", "kind": "bank", "label": "Emergency Fund", "sublabel": "4.5% APY HYSA", "status": "healthy", "x": 820, "y": 860}
+          ],
+          "add_edges": [
+            {"id": "job->hysa", "from": "job", "to": "hysa", "label": "Priority 2 ($500)"}
+          ],
+          "packets": [
+            {"edge": "job->hysa", "label": "BUFFER", "rate": 1.3, "count": 3, "color": "#2563EB"}
+          ],
+          "highlight_nodes": ["hysa"],
+          "camera": {"cx": 640, "cy": 720, "zoom": 1.12},
+          "telemetry": {"Invested": "$480 / mo", "Buffer Flow": "$500 / mo", "HYSA Yield": "4.5%"},
+          "callout": {"title": "Bucket 2: Emergency Fund", "subtitle": "Separate bank, earning 450x more than checking", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Crucial design rule: open this savings account at a completely different bank from your everyday checking.",
+          "fullscreen": {
+            "type": "big_cutaway",
+            "eyebrow": "BEHAVIORAL DESIGN",
+            "headline": "Physical Bank Separation",
+            "sublabel": "2-Day Transfer Friction Stops Impulse Buys",
+            "from_title": "SAME BANK (0.01%)",
+            "from_val": "1-Tap Spend",
+            "to_title": "SEPARATE HYSA (4.5%)",
+            "to_val": "2-Day Buffer"
+          },
+          "camera": {"cx": 820, "cy": 760, "zoom": 1.18},
+          "telemetry": {"Checking": "Bank A", "HYSA": "Bank B", "Transfer": "2 Days"},
+          "callout": {"title": "Physical Separation", "subtitle": "If it's one tap away, it becomes weekend spending", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "That two day transfer delay is a feature, not a bug. It stops impulse buys while staying liquid for real emergencies.",
+          "packets": [
+            {"edge": "job->hysa", "rate": 1.2, "count": 2, "color": "#2563EB"}
+          ],
+          "camera": {"cx": 820, "cy": 840, "zoom": 1.2},
+          "telemetry": {"Impulse Buys": "0", "Liquidity": "100%", "HYSA Yield": "4.5%"},
+          "callout": {"title": "Intentional Friction", "subtitle": "Fast enough for emergencies, slow enough for discipline", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Start with a quick one thousand dollar starter buffer so small surprises stop hitting your credit card immediately.",
+          "update_nodes": {
+            "hysa": {"badge": "STEP 1: $1,000"}
+          },
+          "camera": {"cx": 820, "cy": 860, "zoom": 1.24},
+          "telemetry": {"Starter Goal": "$1,000", "Time": "2 Months", "Risk": "DROPPING"},
+          "callout": {"title": "Phase 1 Starter Buffer", "subtitle": "Build $1K-$2K fast before attacking debt", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Then once toxic debt is gone, grow this bucket to three to six months of bare-bones survival expenses.",
+          "update_nodes": {
+            "hysa": {"status": "success", "badge": "3-6 MO FUNDED"}
+          },
+          "packets": [
+            {"edge": "job->hysa", "rate": 1.3, "count": 2, "color": "#10B981"}
+          ],
+          "camera": {"cx": 820, "cy": 840, "zoom": 1.15},
+          "telemetry": {"Full Buffer": "$15,000", "Interest Earned": "+$675/yr", "Risk": "LOW"},
+          "callout": {"title": "Shock Absorber Active", "subtitle": "Even a layoff won't force you to sell investments", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Notice the cap: once your emergency fund hits six months, shut off this pipe and redirect cash toward growth.",
+          "update_edges": {
+            "job->hysa": {"style": "dashed", "label": "Capped @ 6 Mo"}
+          },
+          "highlight_nodes": [],
+          "camera": {"cx": 760, "cy": 720, "zoom": 1.04},
+          "telemetry": {"Buffer": "$15,000 (Full)", "Idle Cash": "Capped", "Next": "Kill Debt"},
+          "callout": {"title": "Don't Over-Hoard Cash", "subtitle": "Too much cash loses purchasing power to inflation", "tone": "info"},
+          "pause_after_sec": 0.12
+        }
+      ]
+    },
+    {
+      "title": "4. Bucket 3: Kill Toxic Debt",
+      "beats": [
+        {
+          "narration": "With a starter buffer protecting you, turn your full focus onto toxic debt—anything above eight percent interest.",
+          "update_nodes": {
+            "cc": {"status": "failed", "badge": "24% APR"}
+          },
+          "highlight_nodes": ["cc"],
+          "packets": [
+            {"edge": "checking->cc", "rate": 2.0, "count": 4, "fail_at": 0.78}
+          ],
+          "camera": {"cx": 1200, "cy": 760, "zoom": 1.2},
+          "telemetry": {"Index Avg": "~10%/yr", "Card APR": "-24%/yr", "Net": "-14%/yr"},
+          "callout": {"title": "The 24% Math Problem", "subtitle": "Investing while carrying card debt loses ground", "tone": "danger"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Every dollar you put toward a twenty four percent balance gives you a guaranteed, risk-free twenty four percent return.",
+          "add_edges": [
+            {"id": "hysa->cc", "from": "hysa", "to": "cc", "label": "Avalanche Attack", "style": "dashed"}
+          ],
+          "update_nodes": {
+            "cc": {"status": "stressed", "badge": "ATTACKING"}
+          },
+          "packets": [
+            {"edge": "hysa->cc", "label": "EXTRA $", "rate": 1.7, "count": 3, "color": "#10B981"}
+          ],
+          "camera": {"cx": 1080, "cy": 820, "zoom": 1.15},
+          "telemetry": {"Card Balance": "$4,800", "Guaranteed ROI": "24%", "Method": "Avalanche"},
+          "callout": {"title": "Guaranteed Tax-Free Return", "subtitle": "Wall Street can't promise 24% risk-free—debt payoff does", "tone": "warning"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Use the Debt Avalanche: pay minimums on every loan, and throw every spare dollar at the highest interest rate.",
+          "fullscreen": {
+            "type": "big_bars",
+            "eyebrow": "DEBT MATH",
+            "headline": "Guaranteed 24% Return",
+            "sublabel": "Return on Every Extra $100",
+            "items": [
+              {"label": "Credit Card Payoff", "value": 24, "display": "+24% Guaranteed", "highlight": true},
+              {"label": "S&P 500 Average", "value": 10, "display": "~10% Long-Term"},
+              {"label": "HYSA Cash", "value": 4.5, "display": "4.5% APY"}
+            ]
+          },
+          "packets": [
+            {"edge": "hysa->cc", "label": "MAX PAY", "rate": 1.9, "count": 4, "color": "#10B981"}
+          ],
+          "camera": {"cx": 1140, "cy": 800, "zoom": 1.18},
+          "telemetry": {"Extra Pay": "$650 / mo", "Months Left": "7 Months", "Saved": "$1,400+"},
+          "callout": {"title": "Avalanche vs Snowball", "subtitle": "Avalanche saves the most cash mathematically", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Now, if seeing small balances disappear keeps you motivated, paying the smallest balance first—the Snowball—also works.",
+          "camera": {"cx": 1240, "cy": 800, "zoom": 1.18},
+          "telemetry": {"Best Math": "Avalanche", "Best Habits": "Snowball", "Goal": "$0 Toxic Debt"},
+          "callout": {"title": "Psychology Matters", "subtitle": "The best debt plan is the one you actually finish", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Trim three unused subscriptions and redirect that extra five hundred a month here, and that card hits zero fast.",
+          "update_nodes": {
+            "cc": {"status": "disabled", "label": "Debt Cleared", "sublabel": "$0 Balance", "badge": "PAID OFF"}
+          },
+          "update_edges": {
+            "checking->cc": {"status": "disabled", "label": "Closed", "style": "dashed"},
+            "hysa->cc": {"status": "disabled", "label": "Complete", "style": "dashed"}
+          },
+          "packets": [],
+          "highlight_nodes": ["cc"],
+          "camera": {"cx": 1180, "cy": 780, "zoom": 1.18},
+          "telemetry": {"Card Balance": "$0", "Freed Cash": "+$800/mo", "Leakage": "ZERO"},
+          "callout": {"title": "Bucket 3 Complete", "subtitle": "$800/mo of cashflow permanently unlocked", "tone": "success"},
+          "pause_after_sec": 0.1
+        },
+        {
+          "narration": "And remember: never close your oldest zero-fee credit card—just set it to autopay in full so your credit score stays high.",
+          "camera": {"cx": 1280, "cy": 780, "zoom": 1.2},
+          "telemetry": {"Card Balance": "$0", "Autopay": "100% Full", "Leakage": "ZERO"},
+          "callout": {"title": "Credit Score Hack", "subtitle": "Zero interest paid + long credit history kept intact", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "What about low-interest debt like a three percent mortgage or four percent student loan? Don't rush to pay those off early.",
+          "highlight_nodes": [],
+          "packets": [
+            {"edge": "job->match", "rate": 1.4, "count": 2, "color": "#10B981"},
+            {"edge": "job->checking", "rate": 1.1, "count": 2, "color": "#2563EB"}
+          ],
+          "camera": {"cx": 900, "cy": 560, "zoom": 0.96},
+          "telemetry": {"Mortgage APR": "3.5%", "Index Avg": "~10%/yr", "Spread": "+6.5%/yr"},
+          "callout": {"title": "Good Debt vs Toxic Debt", "subtitle": "Keep paying <5% minimums; invest the difference instead", "tone": "info"},
+          "pause_after_sec": 0.12
+        }
+      ]
+    },
+    {
+      "title": "5. Bucket 4: Tax-Free & Index Growth",
+      "beats": [
+        {
+          "narration": "Now the fun part begins. All that freed-up cashflow flows into bucket four: your long-term compounding engine.",
+          "add_nodes": [
+            {"id": "roth", "kind": "chart", "label": "Roth IRA", "sublabel": "Tax-Free Growth", "status": "success", "x": 1340, "y": 40}
+          ],
+          "add_edges": [
+            {"id": "checking->roth", "from": "checking", "to": "roth", "label": "$580 / mo", "status": "success"}
+          ],
+          "packets": [
+            {"edge": "checking->roth", "label": "TAX FREE", "rate": 1.6, "count": 3, "color": "#10B981"}
+          ],
+          "highlight_nodes": ["roth"],
+          "camera": {"cx": 1060, "cy": 280, "zoom": 1.0},
+          "telemetry": {"Invested": "$1,060 / mo", "Exit Tax": "$0", "Leakage": "ZERO"},
+          "callout": {"title": "Bucket 4A: Roth IRA", "subtitle": "Post-tax money grows and withdraws 100% tax-free", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Why a Roth IRA? Because every dollar of profit inside this box belongs to you—zero capital gains tax ever.",
+          "packets": [
+            {"edge": "checking->roth", "rate": 1.7, "count": 3, "color": "#10B981"}
+          ],
+          "camera": {"cx": 1300, "cy": 120, "zoom": 1.22},
+          "telemetry": {"Annual Cap": "$7,000", "Monthly": "$583 / mo", "Exit Tax": "0%"},
+          "callout": {"title": "Tax-Free Forever", "subtitle": "If $100K grows to $1M, you keep all $1M", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Bonus perk: your original Roth contributions can be withdrawn anytime penalty-free if a true crisis ever hits.",
+          "camera": {"cx": 1340, "cy": 80, "zoom": 1.24},
+          "telemetry": {"Contributions": "Liquid", "Gains": "Tax-Free", "Exit Tax": "0%"},
+          "callout": {"title": "Built-In Flexibility", "subtitle": "Not as locked up as people think", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Just don't forget step two inside the account: you must actually invest the cash instead of leaving it in settlement.",
+          "add_nodes": [
+            {"id": "index", "kind": "chart", "label": "Index Funds", "sublabel": "0.03% Fee S&P 500", "status": "success", "x": 1760, "y": 240}
+          ],
+          "add_edges": [
+            {"id": "match->index", "from": "match", "to": "index", "label": "Auto-Buy", "status": "success"},
+            {"id": "roth->index", "from": "roth", "to": "index", "label": "Auto-Buy", "status": "success"}
+          ],
+          "packets": [
+            {"edge": "match->index", "rate": 1.5, "count": 2, "color": "#10B981"},
+            {"edge": "roth->index", "rate": 1.5, "count": 2, "color": "#10B981"}
+          ],
+          "highlight_nodes": ["index"],
+          "camera": {"cx": 1340, "cy": 220, "zoom": 1.02},
+          "telemetry": {"Invested": "$1,060 / mo", "Expense Ratio": "0.03%", "Avg Return": "~10%/yr"},
+          "callout": {"title": "Own the Whole Market", "subtitle": "Automated recurring buys into S&P 500 / Total Market", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Why boring index funds instead of stock picking? Over fifteen years, ninety percent of active fund managers lose to the index.",
+          "packets": [
+            {"edge": "match->index", "rate": 1.7, "count": 3, "color": "#10B981"},
+            {"edge": "roth->index", "rate": 1.7, "count": 3, "color": "#10B981"}
+          ],
+          "camera": {"cx": 1680, "cy": 240, "zoom": 1.2},
+          "telemetry": {"Index Fee": "0.03%", "Active Fee": "1.00%+", "Beat Rate": "90%"},
+          "callout": {"title": "Fees Eat Returns", "subtitle": "A 1% fee quietly steals ~25% of your final nest egg", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Once your Roth IRA is maxed, route extra cash into a standard taxable brokerage account as your early-retirement bridge.",
+          "add_nodes": [
+            {"id": "brokerage", "kind": "chart", "label": "Brokerage", "sublabel": "Unlimited Overflow", "status": "success", "x": 1760, "y": 540}
+          ],
+          "add_edges": [
+            {"id": "checking->brokerage", "from": "checking", "to": "brokerage", "label": "$420 / mo", "status": "success"}
+          ],
+          "packets": [
+            {"edge": "checking->brokerage", "label": "$420", "rate": 1.4, "count": 2, "color": "#10B981"},
+            {"edge": "checking->roth", "rate": 1.5, "count": 2, "color": "#10B981"}
+          ],
+          "highlight_nodes": ["brokerage"],
+          "camera": {"cx": 1360, "cy": 420, "zoom": 0.96},
+          "telemetry": {"Invested": "$1,480 / mo", "10-Yr Value": "$303,000", "20-Yr Value": "$1.12M"},
+          "callout": {"title": "Bucket 4B: Taxable Bridge", "subtitle": "Zero age limits—spend this if you retire at 45", "tone": "info"},
+          "pause_after_sec": 0.1
+        },
+        {
+          "narration": "Let's check the compounding math. At fourteen hundred eighty dollars a month earning ten percent, year ten hits three hundred thousand.",
+          "fullscreen": {
+            "type": "big_curve",
+            "eyebrow": "COMPOUNDING ENGINE",
+            "headline": "$1,480 / mo @ 10%",
+            "sublabel": "30-Year Exponential Growth Curve",
+            "points": [
+              {"x": "Yr 0", "y": 0, "label": "$0"},
+              {"x": "Yr 10", "y": 303, "label": "$303K"},
+              {"x": "Yr 20", "y": 1123, "label": "$1.12M"},
+              {"x": "Yr 30", "y": 3345, "label": "$3.34M"}
+            ]
+          },
+          "highlight_nodes": ["index", "brokerage"],
+          "packets": [
+            {"edge": "match->index", "rate": 1.8, "count": 3, "color": "#10B981"},
+            {"edge": "roth->index", "rate": 1.8, "count": 3, "color": "#10B981"},
+            {"edge": "checking->brokerage", "rate": 1.8, "count": 3, "color": "#10B981"}
+          ],
+          "camera": {"cx": 1540, "cy": 380, "zoom": 1.06},
+          "telemetry": {"Year 10": "$303,000", "Year 20": "$1,123,000", "Year 30": "$3,345,000"},
+          "callout": {"title": "The Hockey-Stick Curve", "subtitle": "Years 20-30 generate more growth than your entire career", "tone": "success"},
+          "pause_after_sec": 0.12
+        }
+      ]
+    },
+    {
+      "title": "6. Bucket 5: Guilt-Free Spending",
+      "beats": [
+        {
+          "narration": "Most finance plans fail because they feel like a crash diet. That's why bucket five is guilt-free spending.",
+          "update_nodes": {
+            "lifestyle": {"status": "success", "label": "Guilt-Free Fun", "sublabel": "Travel & Dining", "badge": "100% YOURS"}
+          },
+          "highlight_nodes": ["lifestyle"],
+          "packets": [
+            {"edge": "checking->lifestyle", "label": "ENJOY", "rate": 1.3, "count": 2, "color": "#10B981"},
+            {"edge": "checking->rent", "rate": 1.0, "count": 2, "color": "#2563EB"}
+          ],
+          "camera": {"cx": 1120, "cy": 460, "zoom": 1.05},
+          "telemetry": {"Invested": "$1,480 / mo", "Fun Money": "$600 / mo", "Guilt": "ZERO"},
+          "callout": {"title": "Bucket 5: Guilt-Free Spending", "subtitle": "Spend every dollar here without tracking coffees", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Because your bills are covered, your safety buffer is full, and your investments fired automatically on payday morning.",
+          "highlight_nodes": [],
+          "packets": [
+            {"edge": "job->match", "rate": 1.5, "count": 2, "color": "#10B981"},
+            {"edge": "job->checking", "rate": 1.3, "count": 2, "color": "#2563EB"},
+            {"edge": "job->hysa", "rate": 1.2, "count": 2, "color": "#2563EB"},
+            {"edge": "checking->rent", "rate": 1.0, "count": 2, "color": "#2563EB"},
+            {"edge": "checking->roth", "rate": 1.5, "count": 2, "color": "#10B981"},
+            {"edge": "checking->brokerage", "rate": 1.5, "count": 2, "color": "#10B981"}
+          ],
+          "camera": {"cx": 1020, "cy": 460, "zoom": 0.72},
+          "telemetry": {"Invested": "$1,480 / mo", "30-Yr Value": "$3.34M", "Leakage": "ZERO"},
+          "callout": {"title": "Automation Over Willpower", "subtitle": "Set all transfers for the 2nd & 16th of every month", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Even better: every time you get a raise, split half into bucket four investments and half into bucket five lifestyle.",
+          "camera": {"cx": 1160, "cy": 440, "zoom": 0.8},
+          "telemetry": {"Raise Split": "50% / 50%", "30-Yr Value": "$4.1M+", "Stress": "ZERO"},
+          "callout": {"title": "The Raise Formula", "subtitle": "Enjoy your raises today while accelerating freedom", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Zoom all the way out. Six simple pipes, zero leaks, and a wealth system that runs while you live your life.",
+          "packets": [
+            {"edge": "job->match", "rate": 1.5, "count": 2, "color": "#10B981"},
+            {"edge": "job->checking", "rate": 1.3, "count": 2, "color": "#2563EB"},
+            {"edge": "job->hysa", "rate": 1.2, "count": 2, "color": "#2563EB"},
+            {"edge": "checking->rent", "rate": 1.0, "count": 2, "color": "#2563EB"},
+            {"edge": "checking->lifestyle", "rate": 1.2, "count": 2, "color": "#10B981"},
+            {"edge": "checking->roth", "rate": 1.5, "count": 2, "color": "#10B981"},
+            {"edge": "checking->brokerage", "rate": 1.5, "count": 2, "color": "#10B981"},
+            {"edge": "match->index", "rate": 1.5, "count": 2, "color": "#10B981"},
+            {"edge": "roth->index", "rate": 1.5, "count": 2, "color": "#10B981"}
+          ],
+          "camera": {"cx": 1020, "cy": 460, "zoom": 0.7},
+          "telemetry": {"Invested": "$1,480 / mo", "30-Yr Value": "$3.34M", "Leakage": "ZERO"},
+          "callout": {"title": "The Complete Wealth Machine", "subtitle": "Set up the 5 buckets once—let it run for decades", "tone": "success"},
+          "pause_after_sec": 0.1
+        }
+      ]
+    },
+    {
+      "title": "7. Scaling to Any Income",
+      "beats": [
+        {
+          "narration": "Now you might be thinking: six thousand a month sounds great, but what if I earn three thousand—or ten thousand?",
+          "camera": {"cx": 600, "cy": 540, "zoom": 1.1},
+          "telemetry": {"Model": "Percentage", "Rule": "50 / 25 / 25", "Flexible": "100%"},
+          "callout": {"title": "Income-Agnostic System", "subtitle": "The pipes stay identical—only the percentages shift", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "The architecture never changes. Only the flow rates inside each pipe adjust to match your stage of life.",
+          "packets": [
+            {"edge": "job->match", "rate": 1.3, "count": 2, "color": "#10B981"},
+            {"edge": "job->checking", "rate": 1.2, "count": 2, "color": "#2563EB"},
+            {"edge": "job->hysa", "rate": 1.1, "count": 2, "color": "#2563EB"}
+          ],
+          "camera": {"cx": 700, "cy": 520, "zoom": 1.0},
+          "telemetry": {"Needs": "50%-60%", "Invest": "15%-25%", "Fun": "15%-25%"},
+          "callout": {"title": "Percentage-Based Routing", "subtitle": "Set percentage splits once, scale forever", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "At three thousand dollars a month, fixed bills might take sixty five percent, leaving less room for investing today.",
+          "update_nodes": {
+            "job": {"sublabel": "$3,000 / mo Net"},
+            "rent": {"sublabel": "$1,950 / mo"}
+          },
+          "packets": [
+            {"edge": "job->checking", "label": "$3K", "rate": 1.1, "count": 2, "color": "#2563EB"},
+            {"edge": "checking->rent", "label": "65%", "rate": 1.2, "count": 3, "color": "#2563EB"}
+          ],
+          "camera": {"cx": 860, "cy": 460, "zoom": 1.02},
+          "telemetry": {"Income": "$3,000 / mo", "Invested": "$300 / mo", "Habit": "BUILT"},
+          "callout": {"title": "Starting at $3K / Month", "subtitle": "Build the automated habit now, even at $300/mo", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Don't wait until you earn more to build the pipes. Someone saving three hundred a month builds the exact habit.",
+          "fullscreen": {
+            "type": "big_odometer",
+            "eyebrow": "$3K/MO EXAMPLE",
+            "headline": "Small Pipes Still Compound",
+            "sublabel": "$300/mo @ 10% Over 30 Years",
+            "metric_label": "30-YEAR VALUE",
+            "prefix": "$",
+            "target": 678000,
+            "decimals": 0
+          },
+          "packets": [
+            {"edge": "job->match", "rate": 1.3, "count": 2, "color": "#10B981"},
+            {"edge": "checking->roth", "rate": 1.3, "count": 2, "color": "#10B981"}
+          ],
+          "camera": {"cx": 1020, "cy": 340, "zoom": 1.0},
+          "telemetry": {"$300/mo @ 10%": "$678,000", "Time": "30 Years", "Habit": "LOCKED"},
+          "callout": {"title": "Small Pipes Still Compound", "subtitle": "$300/mo becomes $678K over 30 years", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Then when your income jumps to ten thousand a month, your fixed bills stay flat while your investment pipes double.",
+          "update_nodes": {
+            "job": {"sublabel": "$10,000 / mo Net"},
+            "rent": {"sublabel": "$3,200 / mo"}
+          },
+          "packets": [
+            {"edge": "job->checking", "label": "$10K", "rate": 1.8, "count": 3, "color": "#2563EB"},
+            {"edge": "checking->roth", "rate": 1.9, "count": 3, "color": "#10B981"},
+            {"edge": "checking->brokerage", "rate": 2.0, "count": 4, "color": "#10B981"}
+          ],
+          "camera": {"cx": 1100, "cy": 420, "zoom": 0.9},
+          "telemetry": {"Income": "$10,000 / mo", "Invested": "$3,500 / mo", "20-Yr Value": "$2.65M"},
+          "callout": {"title": "Operating Leverage", "subtitle": "Keep fixed costs steady as income grows", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Back at our six thousand dollar baseline, let's stress-test what happens when the stock market drops thirty percent.",
+          "update_nodes": {
+            "job": {"sublabel": "$6,000 / mo Net"},
+            "rent": {"sublabel": "$3,200 / mo"}
+          },
+          "camera": {"cx": 1020, "cy": 460, "zoom": 0.85},
+          "telemetry": {"Baseline": "$6,000 / mo", "Next Test": "Crash", "Buffer": "3-6 Mo"},
+          "callout": {"title": "Crash Stress Test", "subtitle": "How this system survives a 30% market drop", "tone": "warning"},
+          "pause_after_sec": 0.1
+        }
+      ]
+    },
+    {
+      "title": "8. Surviving Crashes & 5 Traps",
+      "beats": [
+        {
+          "narration": "Every ten years or so, the stock market drops twenty to forty percent, and financial headlines scream panic.",
+          "update_nodes": {
+            "index": {"status": "stressed", "badge": "-30% DIP"},
+            "brokerage": {"status": "stressed", "badge": "-30% DIP"}
+          },
+          "highlight_nodes": ["index", "brokerage"],
+          "camera": {"cx": 1600, "cy": 380, "zoom": 1.15},
+          "telemetry": {"Market": "-30%", "Panic News": "100%", "System": "STABLE"},
+          "callout": {"title": "Bear Market Hits", "subtitle": "Your portfolio temporarily drops on paper", "tone": "warning"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Amateurs panic and sell at the bottom because they need cash for rent, locking in permanent losses.",
+          "highlight_nodes": ["hysa"],
+          "camera": {"cx": 1100, "cy": 620, "zoom": 0.96},
+          "telemetry": {"Buffer": "$15,000", "Forced Sales": "$0", "Shares": "KEPT"},
+          "callout": {"title": "Why Bucket 2 Saves You", "subtitle": "Your HYSA pays bills so you never sell stocks low", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Meanwhile, your automated payday transfers keep buying those exact same index funds at a thirty percent discount.",
+          "update_nodes": {
+            "index": {"status": "success", "badge": "30% SALE"},
+            "brokerage": {"status": "success", "badge": "BUYING DIP"}
+          },
+          "packets": [
+            {"edge": "match->index", "label": "SALE", "rate": 1.8, "count": 3, "color": "#10B981"},
+            {"edge": "roth->index", "label": "SALE", "rate": 1.8, "count": 3, "color": "#10B981"},
+            {"edge": "checking->brokerage", "label": "SALE", "rate": 1.8, "count": 3, "color": "#10B981"}
+          ],
+          "highlight_nodes": ["index", "brokerage"],
+          "camera": {"cx": 1540, "cy": 380, "zoom": 1.08},
+          "telemetry": {"Share Price": "-30%", "Shares Bought": "+43%", "Future Gain": "HUGE"},
+          "callout": {"title": "Dollar-Cost Averaging", "subtitle": "Automated buying turns crashes into discounts", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Even with crashes, watch out for five silent traps that can still break a healthy financial system.",
+          "update_nodes": {
+            "index": {"badge": null},
+            "brokerage": {"badge": null}
+          },
+          "highlight_nodes": [],
+          "camera": {"cx": 1020, "cy": 460, "zoom": 0.8},
+          "telemetry": {"Traps": "5 Common", "Impact": "HIGH", "Fix": "EASY"},
+          "callout": {"title": "5 Wealth-Killing Traps", "subtitle": "Avoid these leaks as your net worth grows", "tone": "warning"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Trap one: financing a shiny forty thousand dollar car on a seven year loan just because you got a raise.",
+          "update_nodes": {
+            "rent": {"status": "failed", "badge": "+$800 CAR"}
+          },
+          "highlight_nodes": ["rent"],
+          "packets": [
+            {"edge": "checking->rent", "label": "CAR LOAN", "rate": 1.8, "count": 3, "fail_at": 0.8}
+          ],
+          "camera": {"cx": 1200, "cy": 360, "zoom": 1.15},
+          "telemetry": {"Car Payment": "$800 / mo", "5-Yr Loss": "-$24,000", "Opportunity": "-$1.8M"},
+          "callout": {"title": "Trap 1: Expensive Car Loans", "subtitle": "An $800/mo payment costs $1.8M over 30 years", "tone": "danger"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Follow the twenty three eight rule: twenty percent down, three year loan max, payment under eight percent of income.",
+          "fullscreen": {
+            "type": "big_cutaway",
+            "eyebrow": "TRAP 1 FIX",
+            "headline": "The 20 / 3 / 8 Car Rule",
+            "sublabel": "Protect Bucket 4 From Depreciating Loans",
+            "from_title": "7-YR $800/MO LOAN",
+            "from_val": "-$1.8M Lost",
+            "to_title": "20 / 3 / 8 RULE",
+            "to_val": "<8% Income"
+          },
+          "update_nodes": {
+            "rent": {"status": "healthy", "badge": null}
+          },
+          "packets": [
+            {"edge": "checking->rent", "rate": 1.0, "count": 2, "color": "#2563EB"}
+          ],
+          "camera": {"cx": 1200, "cy": 360, "zoom": 1.12},
+          "telemetry": {"Rule": "20 / 3 / 8", "Max Pay": "<8% Income", "Wealth": "SAFE"},
+          "callout": {"title": "The 20 / 3 / 8 Car Rule", "subtitle": "Buy reliable cars without wrecking bucket four", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Trap two: leaving cash inside your Roth IRA or brokerage uninvested—you must turn on automatic fund purchases.",
+          "update_nodes": {
+            "roth": {"status": "stressed", "badge": "UNINVESTED"}
+          },
+          "highlight_nodes": ["roth"],
+          "camera": {"cx": 1340, "cy": 140, "zoom": 1.22},
+          "telemetry": {"Cash Yield": "0.1%", "Index Avg": "10%", "Lost": "9.9%/yr"},
+          "callout": {"title": "Trap 2: Cash Sitting Idle", "subtitle": "Transferring money isn't enough—auto-buy the index", "tone": "warning"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Trap three: paying a one percent financial advisor fee when a simple three-fund or target-date index costs point zero three.",
+          "fullscreen": {
+            "type": "big_bars",
+            "eyebrow": "TRAP 3: FEE DRAG",
+            "headline": "30-Year Cost of Fees",
+            "sublabel": "On $1,480 / mo @ 10% Return",
+            "items": [
+              {"label": "Index Fund (0.03% Fee)", "value": 25, "display": "-$25,000", "highlight": true},
+              {"label": "1% Advisor Fee", "value": 780, "display": "-$780,000", "danger": true}
+            ]
+          },
+          "update_nodes": {
+            "roth": {"status": "success", "badge": null},
+            "index": {"status": "stressed", "badge": "1% FEE?"}
+          },
+          "highlight_nodes": ["index"],
+          "camera": {"cx": 1640, "cy": 240, "zoom": 1.22},
+          "telemetry": {"1% Fee Cost": "-$780,000", "0.03% Cost": "-$25,000", "Saved": "$755,000"},
+          "callout": {"title": "Trap 3: Compounding Fees", "subtitle": "A tiny 1% annual fee compounds against you too", "tone": "danger"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Trap four: chasing hot options, meme coins, or timing the market with money meant for bucket four.",
+          "update_nodes": {
+            "index": {"status": "success", "badge": null},
+            "brokerage": {"status": "failed", "badge": "SPECULATION"}
+          },
+          "highlight_nodes": ["brokerage"],
+          "camera": {"cx": 1640, "cy": 520, "zoom": 1.2},
+          "telemetry": {"Day Traders": "90% Lose", "Index Hold": "90% Win", "Rule": "Keep 95% Core"},
+          "callout": {"title": "Trap 4: Gambling Your Core", "subtitle": "Keep fun bets under 5% of bucket 5, never bucket 4", "tone": "danger"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "And trap five: upgrading your apartment every time you get a raise, locking yourself into high fixed bills forever.",
+          "update_nodes": {
+            "brokerage": {"status": "success", "badge": null}
+          },
+          "highlight_nodes": ["rent"],
+          "camera": {"cx": 1240, "cy": 380, "zoom": 1.08},
+          "telemetry": {"Fixed Bills": "Keep <50%", "Flexibility": "HIGH", "Freedom": "FASTER"},
+          "callout": {"title": "Trap 5: Fixed-Cost Bloat", "subtitle": "High rent kills flexibility when you want a break", "tone": "warning"},
+          "pause_after_sec": 0.12
+        }
+      ]
+    },
+    {
+      "title": "9. Your 15-Minute Setup Plan",
+      "beats": [
+        {
+          "narration": "So how do you actually build this entire machine tonight in fifteen minutes? Follow these four steps in order.",
+          "fullscreen": {
+            "type": "big_checklist",
+            "eyebrow": "ACTION PLAN",
+            "headline": "15-Minute Setup Tonight",
+            "sublabel": "Build Once, Automate for Decades",
+            "items": [
+              "Payroll -> 401(k) Match (Min 1-5)",
+              "Payroll -> Separate HYSA (Min 6-10)",
+              "Checking -> Roth + Index (Min 11-13)",
+              "Autopay Bills & Credit Cards (Min 14-15)"
+            ]
+          },
+          "highlight_nodes": [],
+          "camera": {"cx": 960, "cy": 460, "zoom": 0.78},
+          "telemetry": {"Setup Time": "15 Min", "Steps": "4 Actions", "Impact": "LIFETIME"},
+          "callout": {"title": "15-Minute Action Plan", "subtitle": "Build it once tonight and never manually budget again", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Minute one to five: log into your employer payroll portal and set your four oh one k to capture the full match.",
+          "highlight_nodes": ["match"],
+          "packets": [
+            {"edge": "job->match", "label": "STEP 1", "rate": 1.5, "count": 3, "color": "#10B981"}
+          ],
+          "camera": {"cx": 680, "cy": 360, "zoom": 1.1},
+          "telemetry": {"Step": "1 of 4", "Time": "5 Min", "Action": "401(k) Match"},
+          "callout": {"title": "Step 1: Capture Free Match", "subtitle": "Do this in your HR payroll portal right away", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Minute six to ten: open a separate High Yield Savings Account and route ten percent of every paycheck there automatically.",
+          "highlight_nodes": ["hysa"],
+          "packets": [
+            {"edge": "job->hysa", "label": "STEP 2", "rate": 1.4, "count": 3, "color": "#2563EB"}
+          ],
+          "camera": {"cx": 680, "cy": 720, "zoom": 1.1},
+          "telemetry": {"Step": "2 of 4", "Time": "5 Min", "Action": "Split Payroll"},
+          "callout": {"title": "Step 2: Direct Deposit Split", "subtitle": "Send emergency cash straight from payroll to Bank B", "tone": "info"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Minute eleven to thirteen: open a Roth IRA, set an automatic transfer after payday, and turn on recurring index fund buys.",
+          "highlight_nodes": ["roth", "index"],
+          "packets": [
+            {"edge": "checking->roth", "label": "STEP 3", "rate": 1.5, "count": 3, "color": "#10B981"},
+            {"edge": "roth->index", "rate": 1.5, "count": 2, "color": "#10B981"}
+          ],
+          "camera": {"cx": 1440, "cy": 220, "zoom": 1.05},
+          "telemetry": {"Step": "3 of 4", "Time": "3 Min", "Action": "Auto-Invest"},
+          "callout": {"title": "Step 3: Automate Index Buys", "subtitle": "Transfer + Auto-Invest S&P 500 / Total Market", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Minute fourteen to fifteen: put fixed bills and credit cards on full autopay, and enjoy every dollar left in checking.",
+          "highlight_nodes": ["rent", "lifestyle"],
+          "packets": [
+            {"edge": "checking->rent", "label": "AUTOPAY", "rate": 1.2, "count": 2, "color": "#2563EB"},
+            {"edge": "checking->lifestyle", "label": "ENJOY", "rate": 1.3, "count": 2, "color": "#10B981"}
+          ],
+          "camera": {"cx": 1140, "cy": 440, "zoom": 1.05},
+          "telemetry": {"Step": "4 of 4", "Time": "2 Min", "Action": "Autopay Bills"},
+          "callout": {"title": "Step 4: Autopay & Relax", "subtitle": "Zero spreadsheets, zero guilt, zero missed payments", "tone": "success"},
+          "pause_after_sec": 0.08
+        },
+        {
+          "narration": "Every month, check your accounts for just five minutes to verify transfers cleared—and let compounding do the heavy lifting.",
+          "highlight_nodes": [],
+          "packets": [
+            {"edge": "job->match", "rate": 1.5, "count": 2, "color": "#10B981"},
+            {"edge": "job->checking", "rate": 1.3, "count": 2, "color": "#2563EB"},
+            {"edge": "job->hysa", "rate": 1.2, "count": 2, "color": "#2563EB"},
+            {"edge": "checking->rent", "rate": 1.0, "count": 2, "color": "#2563EB"},
+            {"edge": "checking->lifestyle", "rate": 1.2, "count": 2, "color": "#10B981"},
+            {"edge": "checking->roth", "rate": 1.5, "count": 2, "color": "#10B981"},
+            {"edge": "checking->brokerage", "rate": 1.5, "count": 2, "color": "#10B981"},
+            {"edge": "match->index", "rate": 1.5, "count": 2, "color": "#10B981"},
+            {"edge": "roth->index", "rate": 1.5, "count": 2, "color": "#10B981"}
+          ],
+          "camera": {"cx": 1020, "cy": 460, "zoom": 0.7},
+          "telemetry": {"Invested": "$1,480 / mo", "30-Yr Value": "$3.34M", "Leakage": "ZERO"},
+          "callout": {"title": "The Complete Wealth Machine", "subtitle": "5 Buckets · 15-Min Setup · Decades of Compounding", "tone": "success"},
+          "pause_after_sec": 0.1
+        },
+        {
+          "narration": "Which bucket are you fixing first—emergency fund, credit card debt, or your Roth IRA? Drop it in the comments.",
+          "camera": {"cx": 1020, "cy": 460, "zoom": 0.72},
+          "telemetry": {"Invested": "$1,480 / mo", "30-Yr Value": "$3.34M", "Leakage": "ZERO"},
+          "callout": {"title": "Your Turn", "subtitle": "Comment which bucket you're setting up tonight", "tone": "info"},
+          "pause_after_sec": 0.1
+        },
+        {
+          "narration": "Subscribe for more visual deep dives on money and systems. See you in the next one.",
+          "camera": {"cx": 1020, "cy": 460, "zoom": 0.68},
+          "telemetry": {"Invested": "$1,480 / mo", "30-Yr Value": "$3.34M", "Leakage": "ZERO"},
+          "callout": {"title": "Subscribe for More", "subtitle": "Visual Systems · Real Numbers · Zero Fluff", "tone": "success"},
+          "pause_after_sec": 0.35
+        }
+      ]
+    }
+  ]
+}

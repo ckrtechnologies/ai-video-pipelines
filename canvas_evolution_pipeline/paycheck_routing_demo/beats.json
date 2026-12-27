@@ -1,0 +1,147 @@
+{
+  "title": "Where Every Dollar of Your Paycheck Should Go",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+6%",
+  "music": false,
+  "burn_captions": true,
+  "beats": [
+    {
+      "chapter": "1. The Broken Loop",
+      "narration": "Most people route their entire paycheck straight into one checking account, then spend whatever is there.",
+      "add_nodes": [
+        {"id": "paycheck", "kind": "wallet", "label": "Paycheck", "sublabel": "$5,000 / mo Net", "x": 340, "y": 540},
+        {"id": "checking", "kind": "bank", "label": "Checking", "sublabel": "0.01% APY", "x": 800, "y": 540},
+        {"id": "bills", "kind": "wallet", "label": "Bills & Rent", "sublabel": "Fixed Costs", "x": 1300, "y": 380}
+      ],
+      "add_edges": [
+        {"id": "paycheck->checking", "from": "paycheck", "to": "checking", "label": "$5,000"},
+        {"id": "checking->bills", "from": "checking", "to": "bills", "label": "$3,000"}
+      ],
+      "packets": [
+        {"edge": "paycheck->checking", "label": "$5K", "rate": 1.0, "count": 2, "color": "#2563EB"},
+        {"edge": "checking->bills", "rate": 1.0, "count": 2, "color": "#2563EB"}
+      ],
+      "camera": {"cx": 820, "cy": 510, "zoom": 1.02},
+      "telemetry": {"Invested": "$0 / mo", "Net Worth": "$0", "Leakage": "HIGH"},
+      "callout": {"title": "The Default Setup", "subtitle": "Everything sits in one spending bucket", "tone": "info"},
+      "pause_after_sec": 0.08
+    },
+    {
+      "narration": "By day twenty five, lifestyle creep and twenty four percent credit card interest eat the rest.",
+      "add_nodes": [
+        {"id": "debt", "kind": "wallet", "label": "Credit Card", "sublabel": "24% APR Drain", "status": "failed", "badge": "-$800/MO", "x": 1300, "y": 720}
+      ],
+      "add_edges": [
+        {"id": "checking->debt", "from": "checking", "to": "debt", "label": "24% APR", "status": "failed"}
+      ],
+      "update_nodes": {
+        "checking": {"status": "stressed", "badge": "EMPTY"}
+      },
+      "packets": [
+        {"edge": "checking->debt", "rate": 1.9, "count": 4, "fail_at": 0.78}
+      ],
+      "highlight_nodes": ["debt"],
+      "camera": {"cx": 980, "cy": 580, "zoom": 1.08},
+      "telemetry": {"Invested": "$0 / mo", "Interest Paid": "$2,400/yr", "Leakage": "CRITICAL"},
+      "callout": {"title": "The Silent Wealth Leak", "subtitle": "High-interest debt compounds against you", "tone": "danger"},
+      "pause_after_sec": 0.1
+    },
+    {
+      "chapter": "2. Automated Routing",
+      "narration": "Fix it by splitting your paycheck automatically the moment it lands. First, grab your employer four oh one k match.",
+      "update_nodes": {
+        "checking": {"status": "healthy", "badge": null},
+        "debt": {"status": "stressed", "badge": "PAYING OFF"}
+      },
+      "add_nodes": [
+        {"id": "match401k", "kind": "chart", "label": "401(k) Match", "sublabel": "100% Instant Gain", "status": "success", "x": 760, "y": 240}
+      ],
+      "add_edges": [
+        {"id": "paycheck->match401k", "from": "paycheck", "to": "match401k", "label": "Priority 1", "status": "success"}
+      ],
+      "packets": [
+        {"edge": "paycheck->match401k", "label": "2x", "rate": 1.5, "count": 3, "color": "#10B981"},
+        {"edge": "paycheck->checking", "rate": 1.0, "count": 2, "color": "#2563EB"}
+      ],
+      "highlight_nodes": ["match401k"],
+      "camera": {"cx": 680, "cy": 420, "zoom": 1.05},
+      "telemetry": {"Invested": "$400 / mo", "Match Gain": "+100%", "Leakage": "LOW"},
+      "callout": {"title": "Bucket 1: Free Money", "subtitle": "Never leave an employer match behind", "tone": "success"},
+      "pause_after_sec": 0.1
+    },
+    {
+      "narration": "Second, route cash into a high yield savings account until you hold three months of expenses.",
+      "add_nodes": [
+        {"id": "hysa", "kind": "bank", "label": "Emergency Fund", "sublabel": "4.5% HYSA", "status": "healthy", "x": 800, "y": 860}
+      ],
+      "add_edges": [
+        {"id": "paycheck->hysa", "from": "paycheck", "to": "hysa", "label": "Priority 2"}
+      ],
+      "packets": [
+        {"edge": "paycheck->hysa", "label": "SAVE", "rate": 1.3, "count": 2, "color": "#2563EB"}
+      ],
+      "highlight_nodes": ["hysa"],
+      "camera": {"cx": 660, "cy": 690, "zoom": 1.05},
+      "telemetry": {"Invested": "$400 / mo", "Safety Buffer": "3 Months", "Leakage": "LOW"},
+      "callout": {"title": "Bucket 2: Safety Net", "subtitle": "Stops emergencies from becoming card debt", "tone": "info"},
+      "pause_after_sec": 0.1
+    },
+    {
+      "chapter": "3. Kill Debt & Compound",
+      "narration": "Third, wipe out that twenty four percent credit card. Every dollar paid saves twenty four cents guaranteed.",
+      "update_nodes": {
+        "debt": {"status": "disabled", "label": "Debt Cleared", "sublabel": "$0 Balance", "badge": "PAID OFF"}
+      },
+      "update_edges": {
+        "checking->debt": {"status": "disabled", "label": "Closed", "style": "dashed"}
+      },
+      "packets": [
+        {"edge": "paycheck->match401k", "rate": 1.4, "count": 2, "color": "#10B981"},
+        {"edge": "paycheck->hysa", "rate": 1.2, "count": 2, "color": "#2563EB"}
+      ],
+      "highlight_nodes": ["debt"],
+      "camera": {"cx": 980, "cy": 600, "zoom": 1.05},
+      "telemetry": {"Invested": "$400 / mo", "Interest Paid": "$0/yr", "Leakage": "ZERO"},
+      "callout": {"title": "Bucket 3: Guaranteed 24% Return", "subtitle": "High-interest debt eliminated permanently", "tone": "success"},
+      "pause_after_sec": 0.1
+    },
+    {
+      "narration": "Finally, automate monthly transfers into low cost index funds, and let compounding build your wealth.",
+      "add_nodes": [
+        {"id": "index", "kind": "chart", "label": "Index Funds", "sublabel": "S&P 500 Auto-Invest", "status": "success", "x": 1340, "y": 240}
+      ],
+      "add_edges": [
+        {"id": "match401k->index", "from": "match401k", "to": "index", "label": "Compounding", "status": "success"},
+        {"id": "checking->index", "from": "checking", "to": "index", "label": "$800 / mo", "status": "success"}
+      ],
+      "packets": [
+        {"edge": "paycheck->match401k", "rate": 1.5, "count": 2, "color": "#10B981"},
+        {"edge": "checking->index", "label": "$800", "rate": 1.6, "count": 3, "color": "#10B981"},
+        {"edge": "match401k->index", "rate": 1.6, "count": 3, "color": "#10B981"},
+        {"edge": "checking->bills", "rate": 1.0, "count": 2, "color": "#2563EB"}
+      ],
+      "highlight_nodes": ["index"],
+      "camera": {"cx": 940, "cy": 460, "zoom": 0.92},
+      "telemetry": {"Invested": "$1,200 / mo", "20-Yr Value": "$911,000", "Leakage": "ZERO"},
+      "callout": {"title": "Bucket 4: Wealth Engine", "subtitle": "$1,200/mo @ 10% grows to ~$911K in 20 yrs", "tone": "success"},
+      "pause_after_sec": 0.15
+    },
+    {
+      "chapter": "4. The Whole Machine",
+      "narration": "Zoom out, and you never rely on willpower again. Your money routes itself every payday.",
+      "highlight_nodes": [],
+      "packets": [
+        {"edge": "paycheck->match401k", "rate": 1.5, "count": 2, "color": "#10B981"},
+        {"edge": "paycheck->checking", "rate": 1.3, "count": 2, "color": "#2563EB"},
+        {"edge": "paycheck->hysa", "rate": 1.2, "count": 2, "color": "#2563EB"},
+        {"edge": "checking->bills", "rate": 1.0, "count": 2, "color": "#2563EB"},
+        {"edge": "checking->index", "rate": 1.6, "count": 3, "color": "#10B981"},
+        {"edge": "match401k->index", "rate": 1.6, "count": 2, "color": "#10B981"}
+      ],
+      "camera": {"cx": 860, "cy": 540, "zoom": 0.84},
+      "telemetry": {"Invested": "$1,200 / mo", "20-Yr Value": "$911,000", "Leakage": "ZERO"},
+      "callout": {"title": "Automated Cashflow System", "subtitle": "One paycheck -> four intentional buckets", "tone": "success"},
+      "pause_after_sec": 0.25
+    }
+  ]
+}
