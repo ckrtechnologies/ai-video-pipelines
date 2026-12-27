@@ -1,0 +1,8 @@
+{
+  "id": "hyperframe",
+  "name": "HyperFrames Renderer",
+  "description": "Parallel headless Chrome + GSAP composition renderer",
+  "supports_1gb_vm": false,
+  "prompt_file": "faceless_pipeline/FACELESS_PROMPT.md",
+  "default_style": "d01_braun_swiss_orange"
+}

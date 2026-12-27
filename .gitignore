@@ -9,6 +9,12 @@ venv/
 
 # Node / HyperFrames cache
 node_modules/
+backend/node_modules/
+backend/.env
+python/.env
+storage/
+admin-panel/node_modules/
+admin-panel/dist/
 .hyperframes/
 
 # Pipeline generated build & heavy video outputs (keep beats.json, reports, source code)

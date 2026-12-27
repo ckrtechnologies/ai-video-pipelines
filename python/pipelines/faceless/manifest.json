@@ -1,0 +1,8 @@
+{
+  "id": "faceless",
+  "name": "Faceless Pipeline",
+  "description": "Playwright 10-style motion cards, B-roll, Wikipedia Ken Burns, web scroll & auto-heal QA",
+  "supports_1gb_vm": false,
+  "prompt_file": "faceless_pipeline/FACELESS_PROMPT.md",
+  "default_style": "d01_braun_swiss_orange"
+}

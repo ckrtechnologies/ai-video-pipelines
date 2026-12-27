@@ -1,0 +1,1367 @@
+{
+  "title": "How VLANs Actually Work: Complete 10-Minute Engineering Guide",
+  "total_scenes": 120,
+  "style_id": "d02_vercel_blueprint_cobalt",
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+8%",
+  "music": false,
+  "music_db": -26.0,
+  "burn_captions": true,
+  "transition_sec": 0.22,
+  "thumbnail_metric": "4,096 VLANs",
+  "thumbnail_text": "One Switch, Many Networks",
+  "beats": [
+    {
+      "type": "motion_card",
+      "narration": "One office switch, four cables, and zero walls between your guest Wi-Fi and payroll.",
+      "headline": "Flat Layer-2 Network",
+      "sublabel": "One Shared Broadcast Domain",
+      "odometer": {
+        "target": 100,
+        "suffix": "%",
+        "decimals": 0,
+        "label": "EXPOSED SURFACE"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "scene": 1,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "server_rack_ethernet_network_cables_blinking_leds",
+      "narration": "In an unsegmented office, every desk, printer, and access point plugs into one switch.",
+      "scene": 2,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "headline": "Layer-2 Switch",
+      "narration": "On day one, plug-and-play switching feels fast, simple, and completely effortless.",
+      "scene": 3,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Under the hood, that switch learns MAC addresses and stores them in a table.",
+      "headline": "Switch CAM Table",
+      "terminal": [
+        "MAC 00:1A:2B:3C  -> Gi0/1 (HR)",
+        "MAC 00:1A:2B:4D  -> Gi0/2 (Printer)",
+        "MAC 00:1A:2B:9F  -> Gi0/4 (Finance)"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 4,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Broadcast_domain",
+      "narration": "Every port on that switch shares the exact same Layer-two broadcast domain.",
+      "scene": 5,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "glowing_fiber_optic_data_network_cables",
+      "narration": "When any laptop sends an ARP request, the switch floods every single port.",
+      "scene": 6,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "With five hundred devices, broadcast chatter saturates links and wastes CPU cycles everywhere.",
+      "headline": "Broadcast Noise",
+      "bars": [
+        {
+          "label": "20 Devices",
+          "value": 20,
+          "display": "20 Peers"
+        },
+        {
+          "label": "500 Devices (Flat)",
+          "value": 500,
+          "display": "500 Peers",
+          "highlight": true
+        }
+      ],
+      "scene": 7,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Ethernet",
+      "headline": "Ethernet Flooding",
+      "narration": "Every network card must interrupt its processor just to inspect and drop irrelevant broadcasts.",
+      "scene": 8,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Worse, a visitor on guest Wi-Fi can scan your finance server directly at Layer two.",
+      "headline": "Lateral Exposure",
+      "nodes": [
+        "Guest Phone",
+        "Core Switch",
+        "Finance Server",
+        "No Firewall"
+      ],
+      "scene": 9,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "cybersecurity_hacker_hoodie_coding_dark_room",
+      "narration": "Your internet router never even sees same-subnet traffic crossing inside the local switch.",
+      "pause_after_sec": 0.08,
+      "scene": 10,
+      "style_id": "d01_braun_swiss_orange"
+    },
+    {
+      "type": "motion_card",
+      "narration": "Years ago, the only fix was buying completely separate physical switches per team.",
+      "headline": "Physical vs Virtual",
+      "cutaway": {
+        "from": "3 Physical Switches",
+        "to": "1 Managed Switch"
+      },
+      "scene": 11,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Patch panel",
+      "headline": "Hardware Duplication",
+      "narration": "Separate switches meant triple the rack space, triple the power, and triple the cabling.",
+      "scene": 12,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Virtual LANs solve this by slicing one physical switch into multiple isolated switches.",
+      "headline": "Virtual Partitioning",
+      "layers": [
+        "VLAN 10: Corporate & Finance",
+        "VLAN 20: Guest Wi-Fi",
+        "VLAN 30: Office Printers"
+      ],
+      "scene": 13,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "datacenter_server_racks_glowing_corridor",
+      "narration": "Inside software, each VLAN maintains its own completely separate MAC address forwarding table.",
+      "scene": 14,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Virtual_LAN",
+      "narration": "To attached devices, VLAN ten and VLAN twenty behave like disconnected physical switches.",
+      "scene": 15,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Segmenting five hundred devices into five VLANs cuts broadcast noise by eighty percent.",
+      "headline": "80% Less Noise",
+      "bars": [
+        {
+          "label": "Flat Network",
+          "value": 500,
+          "display": "500 Peers"
+        },
+        {
+          "label": "5 VLANs",
+          "value": 100,
+          "display": "100 Peers",
+          "highlight": true
+        }
+      ],
+      "scene": 16,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Data center",
+      "headline": "Clean Segmentation",
+      "narration": "ARP floods on Guest Wi-Fi now stay trapped inside Guest Wi-Fi forever.",
+      "scene": 17,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Rule one of clean network design: every VLAN maps one-to-one with one IP subnet.",
+      "headline": "1 VLAN = 1 Subnet",
+      "terminal": [
+        "VLAN 10 -> 10.0.10.0/24 (CORP)",
+        "VLAN 20 -> 10.0.20.0/24 (GUEST)",
+        "VLAN 30 -> 10.0.30.0/24 (PRINT)"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 18,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "tech_team_collaborating_in_modern_startup_office",
+      "narration": "Matching the VLAN number to the third IP octet makes troubleshooting instant.",
+      "scene": 19,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Dynamic Host Configuration Protocol",
+      "headline": "Per-VLAN DHCP",
+      "narration": "Each VLAN also gets its own DHCP scope, handing guests isolated guest addresses automatically.",
+      "pause_after_sec": 0.08,
+      "scene": 20,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "type": "motion_card",
+      "narration": "Managed switches use two main port modes: Access ports for devices, Trunks for switches.",
+      "headline": "Switch Port Modes",
+      "cutaway": {
+        "from": "Access: 1 VLAN",
+        "to": "Trunk: All VLANs"
+      },
+      "scene": 21,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Registered jack",
+      "headline": "Access Port Jack",
+      "narration": "Every laptop, printer, and camera plugs into an Access port assigned to one VLAN.",
+      "scene": 22,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Your laptop sends normal, untagged Ethernet frames\u2014it has zero idea VLANs even exist.",
+      "headline": "Access Port Flow",
+      "nodes": [
+        "HR Laptop",
+        "Untagged Frame",
+        "Gi0/1 Access",
+        "VLAN 10 Table"
+      ],
+      "scene": 23,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "server_rack_ethernet_network_cables_blinking_leds",
+      "narration": "But what happens when you add a second switch on the floor upstairs?",
+      "scene": 24,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Running one uplink cable per VLAN wastes switch ports and turns racks into spaghetti.",
+      "headline": "The Uplink Problem",
+      "bars": [
+        {
+          "label": "10 Separate Cables",
+          "value": 20,
+          "display": "20 Ports Wasted"
+        },
+        {
+          "label": "1 Trunk Cable",
+          "value": 2,
+          "display": "2 Ports Used",
+          "highlight": true
+        }
+      ],
+      "scene": 25,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Category 6 cable",
+      "headline": "Single Trunk Uplink",
+      "narration": "Instead, one single Trunk cable carries all ten VLANs between both switches simultaneously.",
+      "scene": 26,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "To keep frames separated on that wire, the switch stamps a four-byte tag.",
+      "headline": "802.1Q Tag Size",
+      "odometer": {
+        "target": 4,
+        "suffix": " Bytes",
+        "decimals": 0,
+        "label": "HEADER OVERHEAD"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "scene": 27,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/IEEE_802.1Q",
+      "narration": "IEEE eight oh two dot one Q defines that exact four-byte VLAN tag format.",
+      "scene": 28,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Inside those four bytes sit the EtherType, QoS priority, and a twelve-bit VLAN ID.",
+      "headline": "802.1Q Header",
+      "layers": [
+        "TPID: 0x8100 (16 bits)",
+        "PCP Priority: 3 bits",
+        "DEI: 1 bit",
+        "VID: 12 bits (1-4094)"
+      ],
+      "scene": 29,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "glowing_fiber_optic_data_network_cables",
+      "narration": "When the tagged frame reaches Switch Two, the switch strips the tag before delivery.",
+      "pause_after_sec": 0.08,
+      "scene": 30,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "type": "motion_card",
+      "narration": "Because the VLAN ID field is twelve bits wide, switches support four thousand ninety six IDs.",
+      "headline": "Max VLAN Capacity",
+      "odometer": {
+        "target": 4096,
+        "suffix": " IDs",
+        "decimals": 0,
+        "label": "12-BIT RANGE"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "scene": 31,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "headline": "Ethernet Frame MTU",
+      "narration": "Zero and four thousand ninety five are reserved, leaving one through four thousand ninety four usable.",
+      "scene": 32,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Adding those four bytes grows a standard Ethernet frame from fifteen eighteen to fifteen twenty two.",
+      "headline": "Frame Size Bump",
+      "bars": [
+        {
+          "label": "Standard Frame",
+          "value": 1518,
+          "display": "1,518 Bytes"
+        },
+        {
+          "label": "802.1Q Tagged",
+          "value": 1522,
+          "display": "1,522 Bytes",
+          "highlight": true
+        }
+      ],
+      "scene": 33,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "hands_typing_computer_keyboard_closeup",
+      "narration": "Every trunk port also defines a Native VLAN for any frame arriving without a tag.",
+      "scene": 34,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "If Switch One uses Native VLAN one and Switch Two uses ten, traffic leaks silently.",
+      "headline": "Native VLAN Mismatch",
+      "cutaway": {
+        "from": "Sw1 Native: 1",
+        "to": "Sw2 Native: 10 -> LEAK"
+      },
+      "scene": 35,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Optical fiber",
+      "headline": "Trunk Synchronization",
+      "narration": "Always configure the exact same unused Native VLAN like nine ninety nine on both ends.",
+      "scene": 36,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Watch out for trunk allowed lists: forgetting one VLAN ID causes mysterious cross-floor blackouts.",
+      "headline": "Allowed VLAN List",
+      "terminal": [
+        "Switch(config-if)# switchport mode trunk",
+        "Switch(config-if)# switchport trunk native vlan 999",
+        "Switch(config-if)# switchport trunk allowed vlan 10,20,30"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 37,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "software_developer_coding_multi_monitor_desk",
+      "narration": "Explicitly pruning unused VLANs from trunks also stops unnecessary broadcasts from crossing your uplinks.",
+      "scene": 38,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Remember: Access ports strip tags, while Trunk ports preserve tags across every inter-switch link.",
+      "headline": "Tagging Lifecycle",
+      "nodes": [
+        "PC (Untagged)",
+        "Access Port",
+        "Trunk (Tagged)",
+        "Access Port",
+        "Server (Untagged)"
+      ],
+      "scene": 39,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "SFP transceiver",
+      "headline": "Fiber Uplinks",
+      "narration": "In real buildings, ten-gigabit SFP fiber trunks carry dozens of VLANs between every floor.",
+      "pause_after_sec": 0.08,
+      "scene": 40,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "type": "motion_card",
+      "narration": "Now here is a common puzzle: HR in VLAN ten needs to print in VLAN thirty.",
+      "headline": "Cross-VLAN Block",
+      "cutaway": {
+        "from": "HR: 10.0.10.10",
+        "to": "Printer: 10.0.30.15"
+      },
+      "scene": 41,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "datacenter_server_racks_glowing_corridor",
+      "narration": "Because they sit in different broadcast domains and subnets, a Layer-two switch drops it.",
+      "scene": 42,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Router (computing)",
+      "headline": "Layer-3 Router",
+      "narration": "To bridge two different VLANs, packets must climb up to a Layer-three Router.",
+      "scene": 43,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Router_on_a_stick",
+      "narration": "The classic small-office pattern is called Router-on-a-Stick, using one trunk cable up to the router.",
+      "scene": 44,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "On that router port, you create virtual subinterfaces\u2014one gateway IP for each VLAN.",
+      "headline": "Router Subinterfaces",
+      "terminal": [
+        "interface Gi0/0.10 -> encapsulation dot1Q 10 -> 10.0.10.1",
+        "interface Gi0/0.20 -> encapsulation dot1Q 20 -> 10.0.20.1",
+        "interface Gi0/0.30 -> encapsulation dot1Q 30 -> 10.0.30.1"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 45,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "glowing_fiber_optic_data_network_cables",
+      "narration": "A packet goes up the trunk as VLAN ten, routes, and returns tagged VLAN thirty.",
+      "scene": 46,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "That hairpin path shares one physical wire, cutting available inter-VLAN throughput cleanly in half.",
+      "headline": "Hairpin Bottleneck",
+      "nodes": [
+        "VLAN 10",
+        "Trunk Up",
+        "Router CPU",
+        "Trunk Down",
+        "VLAN 30"
+      ],
+      "scene": 47,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "headline": "Layer-3 Switch",
+      "narration": "Larger networks eliminate that bottleneck using a Layer-three switch with Switch Virtual Interfaces.",
+      "scene": 48,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "A Layer-three switch routes between VLANs inside hardware ASICs at full multi-gigabit wire speed.",
+      "headline": "Router vs L3 Switch",
+      "bars": [
+        {
+          "label": "Router-on-a-Stick",
+          "value": 1,
+          "display": "1 Gbps Hairpin"
+        },
+        {
+          "label": "Layer-3 Switch SVI",
+          "value": 40,
+          "display": "40+ Gbps Wire",
+          "highlight": true
+        }
+      ],
+      "scene": 49,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Multilayer_switch",
+      "narration": "You get full routing speed between trusted internal VLANs with zero external cable congestion.",
+      "pause_after_sec": 0.08,
+      "scene": 50,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "type": "motion_card",
+      "narration": "Wait\u2014if routing lets VLANs talk again, didn't we lose all our security isolation?",
+      "headline": "Open Routing Risk",
+      "cutaway": {
+        "from": "Default Router: Permit All",
+        "to": "Zero Trust: Deny All"
+      },
+      "scene": 51,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "cybersecurity_hacker_hoodie_coding_dark_room",
+      "narration": "By default, routers and Layer-three switches forward packets freely between every connected VLAN.",
+      "scene": 52,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "headline": "Stateful Firewall",
+      "narration": "To enforce real security boundaries, you attach Access Control Lists or stateful firewall rules.",
+      "scene": 53,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Access-control_list",
+      "narration": "An ACL inspects source IP, destination IP, and port before deciding to permit or drop.",
+      "scene": 54,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "HR can reach Finance and the printer, while Guest Wi-Fi gets internet access only.",
+      "headline": "Firewall Policy Rules",
+      "terminal": [
+        "PERMIT  VLAN 10 (Corp) -> Finance :443",
+        "PERMIT  VLAN 10 (Corp) -> Printer :9100",
+        "DENY    VLAN 20 (Guest) -> RFC1918 Internal",
+        "PERMIT  VLAN 20 (Guest) -> Internet :80,443"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 55,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "server_rack_ethernet_network_cables_blinking_leds",
+      "narration": "This matters hugely for smart TVs, security cameras, and badge readers on an IoT VLAN.",
+      "scene": 56,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Smart devices rarely receive security patches, so quarantine them inside their own IoT VLAN.",
+      "headline": "IoT Containment",
+      "layers": [
+        "VLAN 10: Laptops & Servers (Trusted)",
+        "VLAN 40: Cameras & Thermostats (Quarantined)",
+        "Firewall: Block IoT -> Corp"
+      ],
+      "scene": 57,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Internet of things",
+      "headline": "IoT Attack Surface",
+      "narration": "If an attacker hacks a lobby camera, firewall ACLs trap them inside VLAN forty.",
+      "scene": 58,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "And public-facing web servers belong in a dedicated DMZ VLAN, never next to internal databases.",
+      "headline": "DMZ Zone Pattern",
+      "nodes": [
+        "Internet",
+        "Firewall",
+        "DMZ VLAN 50",
+        "Blocked -> Finance"
+      ],
+      "scene": 59,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "datacenter_server_racks_glowing_corridor",
+      "narration": "Segmentation shrinks your blast radius from the entire company down to one isolated subnet.",
+      "pause_after_sec": 0.08,
+      "scene": 60,
+      "style_id": "d09_macos_ide_indigo"
+    },
+    {
+      "type": "motion_card",
+      "narration": "Here is a clever trick: an IP desk phone and PC sharing one wall jack.",
+      "headline": "1 Jack, 2 VLANs",
+      "cutaway": {
+        "from": "PC: VLAN 10 Data",
+        "to": "Phone: VLAN 60 Voice"
+      },
+      "scene": 61,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "VoIP phone",
+      "headline": "IP Desk Phone",
+      "narration": "Most office phones contain a built-in tiny switch port on the back for your desktop.",
+      "scene": 62,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Using LLDP-MED, the switch tells the phone to tag voice packets on VLAN sixty.",
+      "headline": "LLDP-MED Voice Tag",
+      "nodes": [
+        "PC (Untagged V10)",
+        "Desk Phone Switch",
+        "Wall Jack (V10 + V60)",
+        "Core Switch"
+      ],
+      "scene": 63,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "tech_team_collaborating_in_modern_startup_office",
+      "narration": "Meanwhile, your PC traffic passes through the exact same cable untagged on VLAN ten.",
+      "scene": 64,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Better yet, the switch marks Voice VLAN packets with strict QoS priority over downloads.",
+      "headline": "Voice QoS Priority",
+      "bars": [
+        {
+          "label": "PC Downloads (V10)",
+          "value": 35,
+          "display": "Best Effort"
+        },
+        {
+          "label": "Voice Calls (V60)",
+          "value": 100,
+          "display": "EF Priority",
+          "highlight": true
+        }
+      ],
+      "scene": 65,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Wireless access point",
+      "headline": "Multi-SSID Wi-Fi AP",
+      "narration": "Enterprise Wi-Fi access points use the exact same trunking trick over one PoE cable.",
+      "scene": 66,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "One ceiling access point broadcasts Corporate, Guest, and IoT networks\u2014each mapped to a VLAN.",
+      "headline": "SSID-to-VLAN Map",
+      "layers": [
+        "SSID: Office-Corp  -> VLAN 10",
+        "SSID: Office-Guest -> VLAN 20",
+        "SSID: Office-IoT   -> VLAN 40"
+      ],
+      "scene": 67,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "server_rack_ethernet_network_cables_blinking_leds",
+      "narration": "That means wireless users get the exact same firewall isolation as wired switch ports.",
+      "scene": 68,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Even better: Enterprise RADIUS servers can assign a user's VLAN dynamically at login.",
+      "headline": "Dynamic VLANs (802.1X)",
+      "nodes": [
+        "User Login",
+        "RADIUS Server",
+        "Verify Identity",
+        "Assign VLAN 10"
+      ],
+      "scene": 69,
+      "style_id": "d01_braun_swiss_orange",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Power over Ethernet",
+      "headline": "PoE Switch Power",
+      "narration": "One Power-over-Ethernet switch powers every access point and tags every wireless packet cleanly.",
+      "pause_after_sec": 0.08,
+      "scene": 70,
+      "style_id": "d01_braun_swiss_orange"
+    },
+    {
+      "type": "motion_card",
+      "narration": "Wait\u2014what if you need to block devices inside the exact same VLAN from talking?",
+      "headline": "Same-VLAN Risk",
+      "cutaway": {
+        "from": "Normal VLAN: Peer Talk",
+        "to": "Private VLAN: Isolated"
+      },
+      "scene": 71,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "tech_team_collaborating_in_modern_startup_office",
+      "narration": "In hotels or coffee shops, two strangers on Guest Wi-Fi shouldn't scan each other's laptops.",
+      "scene": 72,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Private_VLAN",
+      "narration": "Private VLANs solve this without wasting hundreds of separate IP subnets per guest room.",
+      "scene": 73,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "A Private VLAN splits ports into Promiscuous gateway ports and Isolated guest host ports.",
+      "headline": "PVLAN Port Roles",
+      "layers": [
+        "Promiscuous Port: Default Gateway Router",
+        "Isolated Port: Guest Laptops (No Peer Talk)",
+        "Community Port: Shared Printer Group"
+      ],
+      "scene": 74,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Wi-Fi",
+      "headline": "Client Isolation",
+      "narration": "Isolated ports can only talk upstream to the gateway router\u2014never sideways to another guest.",
+      "scene": 75,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Notice how that eliminates peer-to-peer attacks inside shared networks using one single subnet.",
+      "headline": "Guest Blast Radius",
+      "bars": [
+        {
+          "label": "Standard Guest VLAN",
+          "value": 100,
+          "display": "All Peers Visible"
+        },
+        {
+          "label": "Private VLAN",
+          "value": 1,
+          "display": "Gateway Only",
+          "highlight": true
+        }
+      ],
+      "scene": 76,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "cybersecurity_hacker_hoodie_coding_dark_room",
+      "narration": "Even if malware infects one guest laptop, it cannot discover neighbors on the same Wi-Fi.",
+      "scene": 77,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "For large apartments or co-working spaces, port isolation protects every tenant on shared switches.",
+      "headline": "Co-Working Blueprint",
+      "nodes": [
+        "Tenant A (Isolated)",
+        "Core Switch",
+        "Router Gateway",
+        "Tenant B (Blocked)"
+      ],
+      "scene": 78,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Subnet",
+      "headline": "Subnet Efficiency",
+      "narration": "You save IP addresses while enforcing strict zero-trust boundaries between untrusted endpoints.",
+      "scene": 79,
+      "style_id": "d02_vercel_blueprint_cobalt",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "software_developer_coding_multi_monitor_desk",
+      "narration": "Combine Private VLANs on guest ports with stateful firewall rules at your gateway.",
+      "pause_after_sec": 0.08,
+      "scene": 80,
+      "style_id": "d02_vercel_blueprint_cobalt"
+    },
+    {
+      "type": "motion_card",
+      "narration": "Now think like an attacker: can someone break out of an Access port?",
+      "headline": "VLAN Hopping",
+      "cutaway": {
+        "from": "Vector 1: DTP Spoof",
+        "to": "Vector 2: Double-Tag"
+      },
+      "scene": 81,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "cybersecurity_hacker_hoodie_coding_dark_room",
+      "narration": "Misconfigured switches expose two classic Layer-two attacks: DTP spoofing and double-tagging.",
+      "scene": 82,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Dynamic_Trunking_Protocol",
+      "narration": "Dynamic Trunking Protocol lets two switch ports automatically negotiate becoming an all-VLAN trunk.",
+      "scene": 83,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "If left enabled on user jacks, an attacker sends DTP frames and becomes a trunk.",
+      "headline": "Disable DTP Now",
+      "terminal": [
+        "interface range Gi0/1 - 24",
+        "  switchport mode access",
+        "  switchport access vlan 20",
+        "  switchport nonegotiate"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 84,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "headline": "Hardened Access Ports",
+      "narration": "Setting switchport mode access plus nonegotiate locks every user port permanently.",
+      "scene": 85,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Attack two\u2014double tagging\u2014wraps a frame in two tags matching the trunk's Native VLAN.",
+      "headline": "Double-Tagging Attack",
+      "layers": [
+        "Outer Tag: Native VLAN 1 (Stripped by Sw1)",
+        "Inner Tag: Target VLAN 10 (Forwarded!)",
+        "Defense: Unused Native VLAN 999"
+      ],
+      "scene": 86,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "server_rack_ethernet_network_cables_blinking_leds",
+      "narration": "When you move the Native VLAN to an unused ID like nine ninety nine, double-tagging dies.",
+      "scene": 87,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Also shutdown every unused switch port and park it inside a blackhole VLAN.",
+      "headline": "Unused Port Policy",
+      "terminal": [
+        "interface range Gi0/15 - 23",
+        "  shutdown",
+        "  switchport mode access",
+        "  switchport access vlan 999"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 88,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Server room",
+      "headline": "Physical Port Locks",
+      "narration": "And never leave user ports or switch management consoles sitting on default VLAN one.",
+      "scene": 89,
+      "style_id": "d06_cad_cyanotype_light",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Put switch SSH and HTTPS management inside a dedicated Management VLAN reachable only by admins.",
+      "headline": "Management VLAN 99",
+      "nodes": [
+        "Admin Laptop",
+        "Firewall ACL",
+        "Switch Mgmt (V99)",
+        "All Others: DENY"
+      ],
+      "pause_after_sec": 0.08,
+      "scene": 90,
+      "style_id": "d06_cad_cyanotype_light"
+    },
+    {
+      "type": "motion_card",
+      "narration": "What happens when you add a second backup trunk cable between two switches?",
+      "headline": "The L2 Loop Trap",
+      "cutaway": {
+        "from": "1 Link: Single Failure",
+        "to": "2 Links: Broadcast Storm"
+      },
+      "scene": 91,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "glowing_fiber_optic_data_network_cables",
+      "narration": "Ethernet frames have no time-to-live counter, so any loop amplifies broadcasts until switches crash.",
+      "scene": 92,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/Spanning_Tree_Protocol",
+      "narration": "Spanning Tree Protocol detects circular paths and automatically blocks one redundant port.",
+      "scene": 93,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "If the primary trunk cable gets cut, Rapid Spanning Tree unblocks the backup in milliseconds.",
+      "headline": "Rapid STP Failover",
+      "nodes": [
+        "Switch 1 (Root)",
+        "Primary (Forwarding)",
+        "Backup (Blocked)",
+        "Auto-Failover"
+      ],
+      "scene": 94,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Link aggregation",
+      "headline": "LACP Link Bundling",
+      "narration": "Even better, bundle both trunks with LACP so both cables carry traffic simultaneously.",
+      "scene": 95,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Two ten-gigabit cables in an LACP bundle give twenty gigabits with instant failover.",
+      "headline": "LACP Bandwidth",
+      "bars": [
+        {
+          "label": "STP (1 Blocked)",
+          "value": 10,
+          "display": "10 Gbps"
+        },
+        {
+          "label": "LACP Bundle (Active)",
+          "value": 20,
+          "display": "20 Gbps",
+          "highlight": true
+        }
+      ],
+      "scene": 96,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "datacenter_server_racks_glowing_corridor",
+      "narration": "Switches treat that LACP bundle as one logical trunk with zero blocked ports.",
+      "scene": 97,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Now, what happens in huge cloud data centers when four thousand ninety four VLANs run out?",
+      "headline": "Cloud Scale Limit",
+      "odometer": {
+        "target": 16777216,
+        "suffix": " VNIs",
+        "decimals": 0,
+        "label": "VXLAN 24-BIT SEGMENTS"
+      },
+      "sfx": "c04_data_ticks__01_precision_odometer_roll.wav",
+      "scene": 98,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "web_scroll",
+      "url": "https://en.wikipedia.org/wiki/VXLAN",
+      "narration": "VXLAN wraps Layer-two VLAN frames inside UDP packets, scaling to sixteen million virtual networks.",
+      "scene": 99,
+      "style_id": "d07_emerald_quant_telemetry",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Cloud computing",
+      "headline": "VXLAN Overlay",
+      "narration": "Master eight oh two dot one Q VLANs, and cloud VPCs make instant sense.",
+      "pause_after_sec": 0.08,
+      "scene": 100,
+      "style_id": "d07_emerald_quant_telemetry"
+    },
+    {
+      "type": "motion_card",
+      "narration": "Let's walk through a clean, real-world numbering blueprint you can deploy in any office.",
+      "headline": "Office VLAN Blueprint",
+      "layers": [
+        "VLAN 10: Corp (10.0.10.0/24)",
+        "VLAN 20: Guest (10.0.20.0/24)",
+        "VLAN 40: IoT (10.0.40.0/24)",
+        "VLAN 99: Mgmt (10.0.99.0/24)"
+      ],
+      "scene": 101,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "software_developer_coding_multi_monitor_desk",
+      "narration": "Step one on the switch CLI: create every VLAN globally and give it a clear name.",
+      "scene": 102,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Naming every VLAN CORP, GUEST, or IOT prevents mistakes during late-night maintenance.",
+      "headline": "Step 1: Global VLANs",
+      "terminal": [
+        "configure terminal",
+        "vlan 10",
+        "  name CORP",
+        "vlan 20",
+        "  name GUEST",
+        "vlan 40",
+        "  name IOT"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 103,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Command-line interface",
+      "headline": "Access Port Config",
+      "narration": "Step two: configure user-facing interfaces as static Access ports with DTP disabled.",
+      "scene": 104,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Step three: configure switch uplinks as trunks with explicit allowed VLANs and Native nine ninety nine.",
+      "headline": "Step 3: Trunk Uplink",
+      "terminal": [
+        "interface Gi0/24",
+        "  switchport trunk encapsulation dot1q",
+        "  switchport mode trunk",
+        "  switchport trunk native vlan 999",
+        "  switchport trunk allowed vlan 10,20,40,99"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 105,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "hands_typing_computer_keyboard_closeup",
+      "narration": "Step four: configure your Layer-three gateway interfaces and attach your deny-by-default firewall ACLs.",
+      "scene": 106,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Don't forget IP helper-address on each gateway if your DHCP server lives elsewhere.",
+      "headline": "Step 4: DHCP Relay",
+      "terminal": [
+        "interface Vlan20",
+        "  ip address 10.0.20.1 255.255.255.0",
+        "  ip helper-address 10.0.10.5",
+        "  ip access-group GUEST_IN in"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 107,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "headline": "Verify Before Cutover",
+      "narration": "Before moving users over, verify every port and trunk state directly from the CLI.",
+      "scene": 108,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Two commands catch ninety percent of mistakes: show vlan brief and show interfaces trunk.",
+      "headline": "Verification Commands",
+      "terminal": [
+        "Switch# show vlan brief",
+        "10  CORP   active  Gi0/1, Gi0/4",
+        "20  GUEST  active  Gi0/3",
+        "Switch# show interfaces trunk"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 109,
+      "style_id": "d08_swiss_kinetic_limestone",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "server_rack_ethernet_network_cables_blinking_leds",
+      "narration": "Always test one live port in each VLAN before rolling changes out floor-wide.",
+      "pause_after_sec": 0.08,
+      "scene": 110,
+      "style_id": "d08_swiss_kinetic_limestone"
+    },
+    {
+      "type": "motion_card",
+      "narration": "When a VLAN breaks at two AM, troubleshoot bottom-up from Layer one to Layer three.",
+      "headline": "Debugging Order",
+      "nodes": [
+        "1. Link LED (L1)",
+        "2. Access/Trunk (L2)",
+        "3. DHCP IP",
+        "4. Gateway & ACL (L3)"
+      ],
+      "scene": 111,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "headline": "APIPA 169.254.x.x",
+      "narration": "Symptom one: a laptop gets a one sixty nine dot two fifty four IP.",
+      "scene": 112,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "That means DHCP failed\u2014check the port's Access VLAN and your IP helper-address relay.",
+      "headline": "Fix Missing DHCP",
+      "cutaway": {
+        "from": "169.254.x.x (No DHCP)",
+        "to": "Check VLAN + Helper"
+      },
+      "scene": 113,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "glowing_fiber_optic_data_network_cables",
+      "narration": "Symptom two: devices on Switch One talk fine, but Floor Two fails completely.",
+      "scene": 114,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "That almost always means the VLAN is missing from the switch-to-switch trunk allowed list.",
+      "headline": "Fix Cross-Switch Drop",
+      "terminal": [
+        "Switch# show interfaces trunk",
+        "Port  Mode  Status    Native vlan",
+        "Gi24  on    trunking  999",
+        "Port  Vlans allowed -> 10,20 (MISSING 40!)"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 115,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "image_kenburns",
+      "image_query": "Ping (networking utility)",
+      "headline": "Gateway Ping Check",
+      "narration": "Symptom three: a laptop pings its gateway, but fails to reach another VLAN.",
+      "scene": 116,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "When the gateway responds, Layer two is healthy\u2014check your firewall ACL logs next.",
+      "headline": "Recap: 3 Core Layers",
+      "layers": [
+        "Access Ports: Tagless hosts in 1 VLAN",
+        "802.1Q Trunks: 4-byte tags across switches",
+        "L3 + ACLs: Controlled cross-VLAN routing"
+      ],
+      "scene": 117,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "datacenter_server_racks_glowing_corridor",
+      "narration": "One managed switch gives you cleaner performance, simpler cabling, and true zero-trust security.",
+      "scene": 118,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "motion_card",
+      "narration": "Which networking protocol should we break down next\u2014BGP, DNS, or WireGuard? Comment below.",
+      "headline": "Your Turn",
+      "terminal": [
+        "$ comment next topic",
+        "BGP, DNS, or WireGuard VPN?"
+      ],
+      "sfx": "c04_data_ticks__04_terminal_burst_type.wav",
+      "scene": 119,
+      "style_id": "d09_macos_ide_indigo",
+      "pause_after_sec": 0.05
+    },
+    {
+      "type": "broll",
+      "broll_query": "software_developer_coding_multi_monitor_desk",
+      "narration": "Subscribe for more deep dives on networking and systems. See you in the next one.",
+      "pause_after_sec": 0.3,
+      "scene": 120,
+      "style_id": "d09_macos_ide_indigo"
+    }
+  ]
+}
