@@ -360,6 +360,19 @@ def _build_motion_html(
             f'</div>'
         )
     elif cutaway:
+        if isinstance(cutaway, list):
+            if len(cutaway) == 1 and isinstance(cutaway[0], dict):
+                cutaway = cutaway[0]
+            elif len(cutaway) >= 2:
+                def _cut_txt(v: Any) -> str:
+                    if isinstance(v, dict):
+                        return str(v.get("label") or v.get("value") or v.get("title") or v)
+                    return str(v)
+                cutaway = {"from": _cut_txt(cutaway[0]), "to": _cut_txt(cutaway[-1])}
+            else:
+                cutaway = {"from": str(cutaway[0]) if cutaway else "Before", "to": "After"}
+        elif not isinstance(cutaway, dict):
+            cutaway = {"from": str(cutaway), "to": "After"}
         from_lbl = html.escape(str(cutaway.get("from", "1.2 GB")))
         to_lbl = html.escape(str(cutaway.get("to", "18 MB")))
         right_html = (

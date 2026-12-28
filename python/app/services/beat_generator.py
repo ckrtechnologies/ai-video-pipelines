@@ -151,6 +151,12 @@ def _normalize_llm_beats(beats_json: dict[str, Any]) -> dict[str, Any]:
         ch = b.get("chart")
         if isinstance(ch, dict) and isinstance(ch.get("x"), list) and isinstance(ch.get("y"), list):
             b["chart"] = [{"x": xv, "y": yv} for xv, yv in zip(ch["x"], ch["y"])]
+        cut = b.get("cutaway")
+        if isinstance(cut, list):
+            if len(cut) == 1 and isinstance(cut[0], dict):
+                b["cutaway"] = cut[0]
+            elif len(cut) >= 2:
+                b["cutaway"] = {"from": str(cut[0]), "to": str(cut[-1])}
         for key in ("nodes", "layers"):
             if isinstance(b.get(key), list):
                 norm = []
