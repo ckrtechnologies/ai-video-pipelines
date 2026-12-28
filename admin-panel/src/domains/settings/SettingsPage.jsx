@@ -66,6 +66,7 @@ export function SettingsPage() {
                 { value: 'gemini', label: 'Gemini' },
                 { value: 'openai', label: 'OpenAI' },
                 { value: 'claude', label: 'Claude' },
+                { value: 'agy', label: 'Antigravity CLI (agy)' },
                 { value: 'manual', label: 'Manual JSON' },
               ]}
               value={form.default_beat_provider}

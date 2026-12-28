@@ -17,7 +17,7 @@ function getIstTimeString() {
 export async function uploadVideoToYouTube(videoId) {
   const { rows } = await query(
     `SELECT v.*, c.oauth_refresh_token_enc, c.youtube_privacy,
-            a.video_path, a.thumbnail_path, a.yt_title, a.yt_description, a.yt_tags
+            a.video_path, a.thumbnail_path, a.shorts_paths, a.yt_title, a.yt_description, a.yt_tags
      FROM public.videos v
      JOIN public.channels c ON c.id = v.channel_id
      LEFT JOIN public.video_assets a ON a.video_id = v.id
@@ -75,6 +75,50 @@ export async function uploadVideoToYouTube(videoId) {
       } catch (thumbErr) {
         thumbWarn = `Video uploaded, but custom thumbnail was skipped (${thumbErr.message}). Verify phone in YouTube Studio -> Settings -> Channel -> Feature eligibility -> Intermediate features.`;
       }
+    }
+
+    // Also upload up to 3 generated 9:16 Shorts alongside the main video
+    const shortsList = Array.isArray(row.shorts_paths) ? row.shorts_paths.slice(0, 3) : [];
+    const updatedShorts = [];
+    for (const sh of shortsList) {
+      const shPath = typeof sh === 'string' ? sh : sh.path;
+      if (!shPath || !fs.existsSync(shPath)) {
+        updatedShorts.push(sh);
+        continue;
+      }
+      try {
+        const shTitle = (typeof sh === 'object' && sh.title ? sh.title : `${row.yt_title || row.topic} #Shorts`).slice(0, 100);
+        const shRes = await youtube.videos.insert({
+          part: ['snippet', 'status'],
+          requestBody: {
+            snippet: {
+              title: shTitle.includes('#Shorts') ? shTitle : `${shTitle.slice(0, 92)} #Shorts`,
+              description: `${row.yt_description || row.topic}\n\n#Shorts`,
+              tags: Array.isArray(row.yt_tags) ? [...row.yt_tags.slice(0, 12), 'Shorts'] : ['Shorts'],
+              categoryId: '28',
+            },
+            status: { privacyStatus: privacy, selfDeclaredMadeForKids: false },
+          },
+          media: { body: fs.createReadStream(shPath) },
+        });
+        const shYtId = shRes.data.id;
+        updatedShorts.push({
+          ...(typeof sh === 'object' ? sh : { path: shPath }),
+          youtube_video_id: shYtId,
+          youtube_url: shYtId ? `https://studio.youtube.com/video/${shYtId}/edit` : null,
+        });
+      } catch (shErr) {
+        updatedShorts.push({
+          ...(typeof sh === 'object' ? sh : { path: shPath }),
+          upload_error: shErr.message,
+        });
+      }
+    }
+    if (updatedShorts.length > 0) {
+      await query(
+        'UPDATE public.video_assets SET shorts_paths = $2, updated_at = NOW() WHERE video_id = $1',
+        [videoId, JSON.stringify(updatedShorts)],
+      );
     }
 
     const { rows: updated } = await query(

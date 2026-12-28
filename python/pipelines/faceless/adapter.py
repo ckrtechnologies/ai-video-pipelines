@@ -47,7 +47,7 @@ def render(beats_json: dict[str, Any], work_dir: Path, fps: int = 30) -> dict[st
         py_bin = Path(sys.executable)
 
     subprocess.run(
-        [str(py_bin), str(FACELESS_DIR / "build_video.py"), "--project", str(work_dir), "--fps", str(fps), "--auto-heal"],
+        [str(py_bin), str(FACELESS_DIR / "build_video.py"), "--project", str(work_dir), "--fps", str(fps), "--shorts", "--auto-heal"],
         check=True,
     )
 
@@ -61,4 +61,5 @@ def render(beats_json: dict[str, Any], work_dir: Path, fps: int = 30) -> dict[st
         qa_report_path=out_dir / "qa_audit_report.md",
         sync_report_path=out_dir / "sync_audit_report.md",
         out_dir=out_dir,
+        shorts_manifest_path=out_dir / "shorts" / "story_shorts" / "manifest.json",
     )

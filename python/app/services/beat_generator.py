@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import asyncio
 import json
 import re
+import shutil
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -15,7 +18,17 @@ def _extract_json_block(text: str) -> dict[str, Any]:
     m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", cleaned, re.DOTALL)
     if m:
         cleaned = m.group(1)
-    return json.loads(cleaned)
+    else:
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        if start != -1 and end > start:
+            cleaned = cleaned[start : end + 1]
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        # Strip trailing commas before } or ] that LLMs occasionally emit
+        fixed = re.sub(r",\s*([}\]])", r"\1", cleaned)
+        return json.loads(fixed)
 
 
 async def _call_gemini(prompt: str) -> str:
@@ -94,6 +107,33 @@ async def _call_claude(prompt: str) -> str:
     raise RuntimeError(f"Unexpected Claude response format: {data}")
 
 
+async def _call_agy(prompt: str) -> str:
+    agy_bin = shutil.which("agy") or "/Users/chandanmallik/.local/bin/agy"
+    if not Path(agy_bin).exists():
+        raise ValueError("agy CLI is not installed or not found on PATH")
+    proc = await asyncio.create_subprocess_exec(
+        agy_bin,
+        "-p",
+        prompt,
+        "--output-format",
+        "text",
+        "--disable-slash-commands",
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    try:
+        stdout_b, stderr_b = await asyncio.wait_for(proc.communicate(), timeout=240.0)
+    except asyncio.TimeoutError:
+        proc.kill()
+        await proc.wait()
+        raise RuntimeError("agy CLI timed out after 240s")
+    out = stdout_b.decode("utf-8", errors="replace").strip()
+    err = stderr_b.decode("utf-8", errors="replace").strip()
+    if proc.returncode != 0:
+        raise RuntimeError(f"agy CLI failed ({proc.returncode}): {err[-600:] or out[-600:]}")
+    return out
+
+
 def _normalize_llm_beats(beats_json: dict[str, Any]) -> dict[str, Any]:
     """Normalizes common LLM schema variations (e.g., chart: {x:[], y:[]})."""
     for b in beats_json.get("beats", []):
@@ -133,9 +173,40 @@ async def generate_beats(
         raw = await _call_openai(user_prompt)
     elif provider == "claude":
         raw = await _call_claude(user_prompt)
+    elif provider == "agy":
+        raw = await _call_agy(user_prompt)
     else:
         raise ValueError(f"Unsupported LLM provider '{provider}'")
 
     beats_json = _normalize_llm_beats(_extract_json_block(raw))
     audit_summary = adapter.validate(beats_json)
     return beats_json, audit_summary
+
+
+async def generate_topic_ideas(
+    niche: str,
+    count: int = 30,
+    provider: str = "claude",
+) -> list[str]:
+    """Generates `count` high-CTR YouTube video topics for a 30-day calendar."""
+    prompt = (
+        f"You are a YouTube strategist for a faceless educational channel.\n"
+        f"Niche / Theme: {niche}\n"
+        f"Generate exactly {count} distinct, high-retention, curiosity-driven YouTube video titles "
+        f"(no duplicates, concrete hooks/numbers).\n"
+        f'Return ONLY valid JSON: {{"topics": ["Title 1", "Title 2", ...]}}'
+    )
+    if provider == "gemini":
+        raw = await _call_gemini(prompt)
+    elif provider == "openai":
+        raw = await _call_openai(prompt)
+    elif provider == "claude":
+        raw = await _call_claude(prompt)
+    elif provider == "agy":
+        raw = await _call_agy(prompt)
+    else:
+        raise ValueError(f"Unsupported LLM provider '{provider}'")
+
+    parsed = _extract_json_block(raw)
+    topics = [str(t).strip() for t in parsed.get("topics", []) if str(t).strip()]
+    return topics[:count]

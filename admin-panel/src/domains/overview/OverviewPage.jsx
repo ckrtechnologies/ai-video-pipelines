@@ -1,14 +1,27 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useGetVideosQuery } from '../../store/baseApi.js';
+import { useGetVideosQuery, useStopRunningQueueMutation } from '../../store/baseApi.js';
 
 export function OverviewPage() {
   const navigate = useNavigate();
   const { data: videos = [] } = useGetVideosQuery({ limit: 100 });
+  const [stopRunningQueue, { isLoading: stoppingQueue }] = useStopRunningQueueMutation();
+  const [queueMsg, setQueueMsg] = useState('');
 
+  const runningCount = videos.filter((v) => v.status === 'rendering' || v.status === 'beats_generating').length;
   const awaiting = videos.filter((v) => v.status === 'awaiting_approval').length;
   const queuedNight = videos.filter((v) => v.status === 'approved_for_night' || v.status === 'rendering').length;
   const readyUpload = videos.filter((v) => v.status === 'rendered_ready').length;
   const uploaded = videos.filter((v) => ['uploaded_private', 'published'].includes(v.status)).length;
+
+  async function onStopQueue() {
+    if (!window.confirm('Stop all queued/running renders and background beat generation?')) return;
+    const res = await stopRunningQueue().unwrap();
+    const d = res?.data || {};
+    setQueueMsg(
+      `Stopped queue: drained ${d.drained_waiting ?? 0} waiting job(s), reset ${d.stopped_rendering_videos ?? 0} rendering + ${d.stopped_beats_videos ?? 0} beat-generating video(s).`,
+    );
+  }
 
   const kpis = [
     { label: 'Awaiting Beat Gate', val: awaiting, status: 'awaiting_approval' },
@@ -21,10 +34,29 @@ export function OverviewPage() {
     <div>
       <div className="card-header">
         <h1 className="h1">Overview</h1>
-        <button type="button" className="btn btn-primary" onClick={() => navigate('/videos')}>
-          + New Video
-        </button>
+        <div style={{ display: 'flex', gap: 10 }}>
+          {runningCount > 0 && (
+            <button
+              type="button"
+              className="btn"
+              style={{ color: '#b91c1c', borderColor: '#fca5a5', background: '#fef2f2' }}
+              onClick={onStopQueue}
+              disabled={stoppingQueue}
+            >
+              {stoppingQueue ? 'Stopping...' : `Stop Queue (${runningCount})`}
+            </button>
+          )}
+          <button type="button" className="btn btn-primary" onClick={() => navigate('/videos')}>
+            + New Video
+          </button>
+        </div>
       </div>
+
+      {queueMsg && (
+        <div className="card" style={{ background: '#eff6ff', borderColor: '#bfdbfe', padding: 12, fontSize: 13 }}>
+          {queueMsg}
+        </div>
+      )}
 
       <div className="kpi-grid">
         {kpis.map((k) => (

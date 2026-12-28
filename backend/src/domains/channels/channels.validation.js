@@ -6,7 +6,7 @@ export const createChannelSchema = z.object({
   name: z.string().min(2).max(120),
   youtube_channel_id: z.string().max(120).optional(),
   default_pipeline: z.string().min(2).default('canvas_evolution'),
-  default_beat_provider: z.enum(['gemini', 'openai', 'claude', 'manual']).default('gemini'),
+  default_beat_provider: z.enum(['gemini', 'openai', 'claude', 'agy', 'manual']).default('gemini'),
   default_voice: z.string().default('en-US-AndrewNeural'),
   default_style_id: z.string().default('d02_vercel_blueprint_cobalt'),
   daily_post_time_ist: timeStr.default('18:00:00'),

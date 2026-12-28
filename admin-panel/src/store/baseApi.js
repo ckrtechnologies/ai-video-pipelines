@@ -47,12 +47,42 @@ export const baseApi = createApi({
       query: (body) => ({ url: '/videos', method: 'POST', body }),
       invalidatesTags: ['Videos'],
     }),
+    updateVideo: builder.mutation({
+      query: ({ id, ...body }) => ({ url: `/videos/${id}`, method: 'PATCH', body }),
+      invalidatesTags: (_res, _err, { id }) => ['Videos', { type: 'Video', id }],
+    }),
+    deleteVideo: builder.mutation({
+      query: (id) => ({ url: `/videos/${id}`, method: 'DELETE' }),
+      invalidatesTags: ['Videos'],
+    }),
+    cleanupOrphans: builder.mutation({
+      query: () => ({ url: '/videos/cleanup-orphans', method: 'POST' }),
+    }),
+    stopRunningQueue: builder.mutation({
+      query: () => ({ url: '/videos/queue/stop', method: 'POST' }),
+      invalidatesTags: ['Videos'],
+    }),
+    bulkVideos: builder.mutation({
+      query: (body) => ({ url: '/videos/bulk', method: 'POST', body }),
+      invalidatesTags: ['Videos'],
+    }),
+    planTopics: builder.mutation({
+      query: (body) => ({ url: '/videos/plan-topics', method: 'POST', body }),
+    }),
+    planBatch: builder.mutation({
+      query: (body) => ({ url: '/videos/plan-batch', method: 'POST', body }),
+      invalidatesTags: ['Videos'],
+    }),
     updateVideoBeats: builder.mutation({
       query: ({ id, beats_json }) => ({ url: `/videos/${id}/beats`, method: 'PATCH', body: { beats_json } }),
       invalidatesTags: (_res, _err, { id }) => ['Videos', { type: 'Video', id }],
     }),
     regenerateBeats: builder.mutation({
       query: ({ id, provider }) => ({ url: `/videos/${id}/regenerate-beats`, method: 'POST', body: { provider } }),
+      invalidatesTags: (_res, _err, { id }) => ['Videos', { type: 'Video', id }],
+    }),
+    updateVideoSchedule: builder.mutation({
+      query: ({ id, scheduled_post_at }) => ({ url: `/videos/${id}/schedule`, method: 'PATCH', body: { scheduled_post_at } }),
       invalidatesTags: (_res, _err, { id }) => ['Videos', { type: 'Video', id }],
     }),
     approveVideo: builder.mutation({
@@ -82,7 +112,15 @@ export const {
   useGetVideosQuery,
   useGetVideoQuery,
   useCreateVideoMutation,
+  useUpdateVideoMutation,
+  useDeleteVideoMutation,
+  useCleanupOrphansMutation,
+  useStopRunningQueueMutation,
+  useBulkVideosMutation,
+  usePlanTopicsMutation,
+  usePlanBatchMutation,
   useUpdateVideoBeatsMutation,
+  useUpdateVideoScheduleMutation,
   useRegenerateBeatsMutation,
   useApproveVideoMutation,
   useRenderVideoNowMutation,

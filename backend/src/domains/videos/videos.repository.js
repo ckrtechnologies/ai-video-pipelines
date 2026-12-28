@@ -102,6 +102,37 @@ export async function updateVideoStatus(id, status, { approved = false, error_me
   return rows[0] || null;
 }
 
+export async function updateVideoDetails(id, patch) {
+  const keys = Object.keys(patch).filter((k) => patch[k] !== undefined);
+  if (keys.length === 0) return getVideoById(id);
+  const sets = keys.map((k, idx) => `${k} = $${idx + 2}`);
+  sets.push('updated_at = NOW()');
+  const values = [id, ...keys.map((k) => patch[k])];
+  const { rows } = await query(
+    `UPDATE public.videos SET ${sets.join(', ')} WHERE id = $1 RETURNING *`,
+    values,
+  );
+  return rows[0] || null;
+}
+
+export async function deleteVideo(id) {
+  const { rows } = await query('DELETE FROM public.videos WHERE id = $1 RETURNING id', [id]);
+  return rows[0] || null;
+}
+
+export async function listAllVideoIds() {
+  const { rows } = await query('SELECT id FROM public.videos');
+  return rows.map((r) => String(r.id));
+}
+
+export async function updateVideoSchedule(id, scheduledPostAt) {
+  const { rows } = await query(
+    `UPDATE public.videos SET scheduled_post_at = $2, updated_at = NOW() WHERE id = $1 RETURNING *`,
+    [id, scheduledPostAt],
+  );
+  return rows[0] || null;
+}
+
 export async function createRenderJob({ video_id, bullmq_job_id, trigger_type }) {
   const { rows } = await query(
     `INSERT INTO public.render_jobs (video_id, bullmq_job_id, trigger_type, status, current_stage)
@@ -110,4 +141,30 @@ export async function createRenderJob({ video_id, bullmq_job_id, trigger_type })
     [video_id, bullmq_job_id, trigger_type],
   );
   return rows[0];
+}
+
+export async function stopRunningJobs() {
+  const jobsRes = await query(
+    `UPDATE public.render_jobs
+     SET status = 'failed', finished_at = NOW(), current_stage = 'cancelled_by_user'
+     WHERE status IN ('queued', 'running')
+     RETURNING id, video_id`,
+  );
+  const renderVidRes = await query(
+    `UPDATE public.videos
+     SET status = 'awaiting_approval', error_message = NULL, updated_at = NOW()
+     WHERE status = 'rendering'
+     RETURNING id`,
+  );
+  const beatVidRes = await query(
+    `UPDATE public.videos
+     SET status = 'draft', error_message = NULL, updated_at = NOW()
+     WHERE status = 'beats_generating'
+     RETURNING id`,
+  );
+  return {
+    cancelled_jobs: jobsRes.rows.length,
+    stopped_rendering_videos: renderVidRes.rows.length,
+    stopped_beats_videos: beatVidRes.rows.length,
+  };
 }

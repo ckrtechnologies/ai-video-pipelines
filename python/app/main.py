@@ -6,7 +6,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
 from app.config import settings
-from app.services.beat_generator import generate_beats
+from app.services.beat_generator import generate_beats, generate_topic_ideas
 from app.services.registry import list_pipelines, load_pipeline_adapter
 
 app = FastAPI(title="AI Video Pipelines Internal Python API", version="1.0.0")
@@ -28,6 +28,12 @@ class GenerateBeatsRequest(BaseModel):
 class ValidateBeatsRequest(BaseModel):
     pipeline: str
     beats_json: dict[str, Any]
+
+
+class GenerateTopicsRequest(BaseModel):
+    niche: str
+    count: int = 30
+    provider: str = "claude"
 
 
 @app.get("/health")
@@ -72,7 +78,20 @@ async def post_generate_beats(req: GenerateBeatsRequest) -> dict[str, Any]:
             style_id=req.style_id,
         )
     except ValueError as exc:
+        print(f"[beats/generate 400] pipeline={req.pipeline} provider={req.provider} err={exc}", flush=True)
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
+        print(f"[beats/generate 502] pipeline={req.pipeline} provider={req.provider} err={exc}", flush=True)
         raise HTTPException(status_code=502, detail=f"Beat generation failed: {exc}") from exc
     return {"beats_json": beats_json, "audit_summary": audit}
+
+
+@app.post("/topics/generate", dependencies=[Depends(verify_internal_key)])
+async def post_generate_topics(req: GenerateTopicsRequest) -> dict[str, Any]:
+    try:
+        topics = await generate_topic_ideas(req.niche, count=req.count, provider=req.provider)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Topic generation failed: {exc}") from exc
+    return {"topics": topics}

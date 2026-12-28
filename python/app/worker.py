@@ -33,6 +33,13 @@ async def process_render_job(job: Any, _token: str) -> dict[str, Any]:
         if not beats_json:
             raise RuntimeError(f"Video {video_id} has no beats_json")
 
+        jrow = conn.execute(
+            "SELECT current_stage FROM public.render_jobs WHERE video_id = %s AND bullmq_job_id = %s",
+            (video_id, str(job.id)),
+        ).fetchone()
+        if jrow and jrow[0] == "cancelled_by_user":
+            return {"status": "cancelled", "video_id": video_id}
+
         conn.execute(
             "UPDATE public.render_jobs SET status = 'running', started_at = NOW(), current_stage = 'rendering' WHERE video_id = %s AND bullmq_job_id = %s",
             (video_id, str(job.id)),
@@ -73,15 +80,22 @@ async def process_render_job(job: Any, _token: str) -> dict[str, Any]:
         await poll_task
 
         with _db_connect() as conn:
+            jrow = conn.execute(
+                "SELECT current_stage FROM public.render_jobs WHERE video_id = %s AND bullmq_job_id = %s",
+                (video_id, str(job.id)),
+            ).fetchone()
+            if jrow and jrow[0] == "cancelled_by_user":
+                return {"status": "cancelled", "video_id": video_id}
             conn.execute(
                 """
                 INSERT INTO public.video_assets (
-                  video_id, video_path, thumbnail_path, qa_report_path, sync_report_path,
+                  video_id, video_path, thumbnail_path, shorts_paths, qa_report_path, sync_report_path,
                   yt_title, yt_description, yt_tags, yt_chapters, duration_sec, file_size_bytes
-                ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                 ON CONFLICT (video_id) DO UPDATE SET
                   video_path = EXCLUDED.video_path,
                   thumbnail_path = EXCLUDED.thumbnail_path,
+                  shorts_paths = EXCLUDED.shorts_paths,
                   qa_report_path = EXCLUDED.qa_report_path,
                   sync_report_path = EXCLUDED.sync_report_path,
                   yt_title = EXCLUDED.yt_title,
@@ -96,6 +110,7 @@ async def process_render_job(job: Any, _token: str) -> dict[str, Any]:
                     video_id,
                     pack.get("video_path"),
                     pack.get("thumbnail_path"),
+                    json.dumps(pack.get("shorts_paths", [])),
                     pack.get("qa_report_path"),
                     pack.get("sync_report_path"),
                     pack.get("yt_title"),
@@ -121,6 +136,12 @@ async def process_render_job(job: Any, _token: str) -> dict[str, Any]:
         stop_poll.set()
         await poll_task
         with _db_connect() as conn:
+            jrow = conn.execute(
+                "SELECT current_stage FROM public.render_jobs WHERE video_id = %s AND bullmq_job_id = %s",
+                (video_id, str(job.id)),
+            ).fetchone()
+            if jrow and jrow[0] == "cancelled_by_user":
+                return {"status": "cancelled", "video_id": video_id}
             conn.execute(
                 "UPDATE public.videos SET status = 'failed', error_message = %s, updated_at = NOW() WHERE id = %s",
                 (str(exc)[:1000], video_id),

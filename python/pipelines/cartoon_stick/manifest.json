@@ -1,0 +1,8 @@
+{
+  "id": "cartoon_stick",
+  "name": "Cartoon Stick Whiteboard",
+  "description": "Animated hand-drawn stick-figure & whiteboard sketch explainer (Casually Explained / Finance Sketched style), lightweight pure Python for 1GB RAM VMs",
+  "supports_1gb_vm": true,
+  "prompt_file": "cartoon_stick_pipeline/STICK_PROMPT.md",
+  "default_style": "stick_whiteboard"
+}
