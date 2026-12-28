@@ -146,11 +146,22 @@ async def _call_agy(prompt: str) -> str:
 
 
 def _normalize_llm_beats(beats_json: dict[str, Any]) -> dict[str, Any]:
-    """Normalizes common LLM schema variations (e.g., chart: {x:[], y:[]})."""
+    """Normalizes common LLM schema variations (e.g., chart: {x:[], y:[]}, dict nodes/layers)."""
     for b in beats_json.get("beats", []):
         ch = b.get("chart")
         if isinstance(ch, dict) and isinstance(ch.get("x"), list) and isinstance(ch.get("y"), list):
             b["chart"] = [{"x": xv, "y": yv} for xv, yv in zip(ch["x"], ch["y"])]
+        for key in ("nodes", "layers"):
+            if isinstance(b.get(key), list):
+                norm = []
+                for item in b[key]:
+                    if isinstance(item, dict):
+                        p = str(item.get("label") or item.get("title") or item.get("name") or item.get("text") or "").strip()
+                        s = str(item.get("detail") or item.get("sublabel") or item.get("value") or item.get("display") or "").strip()
+                        norm.append(f"{p} — {s}" if (p and s) else (p or s or str(item)))
+                    else:
+                        norm.append(item)
+                b[key] = norm
     return beats_json
 
 

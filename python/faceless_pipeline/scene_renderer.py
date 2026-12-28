@@ -370,9 +370,18 @@ def _build_motion_html(
             f'</div>'
         )
     elif nodes:
+        def _fmt_node(item: Any) -> str:
+            if isinstance(item, dict):
+                p = str(item.get("label") or item.get("title") or item.get("name") or item.get("text") or "").strip()
+                s = str(item.get("detail") or item.get("sublabel") or item.get("value") or item.get("display") or "").strip()
+                if p and s:
+                    return f"{p} — {s}"
+                return p or s or ", ".join(f"{k}: {v}" for k, v in item.items())
+            return str(item)
+
         node_els = []
         for idx, n in enumerate(nodes):
-            lbl = html.escape(str(n))
+            lbl = html.escape(_fmt_node(n))
             node_els.append(f'<div class="node-box" data-idx="{idx}" data-label="{lbl}">{lbl}</div>')
             if idx < len(nodes) - 1:
                 node_els.append(
@@ -383,9 +392,18 @@ def _build_motion_html(
                 )
         right_html = f'<div class="nodes-wrap">{"".join(node_els)}</div>'
     elif layers:
+        def _fmt_layer(item: Any) -> str:
+            if isinstance(item, dict):
+                p = str(item.get("label") or item.get("title") or item.get("name") or item.get("text") or "").strip()
+                s = str(item.get("detail") or item.get("sublabel") or item.get("value") or item.get("display") or "").strip()
+                if p and s:
+                    return f"{p} — {s}"
+                return p or s or ", ".join(f"{k}: {v}" for k, v in item.items())
+            return str(item)
+
         layer_els = []
         for idx, lyr in enumerate(layers):
-            lbl = html.escape(str(lyr))
+            lbl = html.escape(_fmt_layer(lyr))
             layer_els.append(f'<div class="layer-plate" data-idx="{idx}" data-label="{lbl}">{lbl}</div>')
         right_html = f'<div class="layers-wrap">{"".join(layer_els)}</div>'
     elif bars:
