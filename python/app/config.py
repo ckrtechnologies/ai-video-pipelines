@@ -3,7 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+PY_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = PY_ROOT.parent
 
 
 class Settings(BaseSettings):

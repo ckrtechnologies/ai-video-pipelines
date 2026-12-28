@@ -7,9 +7,9 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
-FACELESS_DIR = REPO_ROOT / "faceless_pipeline"
-HF_DIR = REPO_ROOT / "faceless-hyperframe"
+PY_ROOT = Path(__file__).resolve().parent.parent.parent
+FACELESS_DIR = PY_ROOT / "faceless_pipeline"
+HF_DIR = PY_ROOT / "faceless-hyperframe"
 PY_APP_DIR = Path(__file__).resolve().parent.parent.parent / "app"
 for p in (FACELESS_DIR, PY_APP_DIR):
     if str(p) not in sys.path:

@@ -9,7 +9,7 @@ from typing import Any
 
 import httpx
 
-from app.config import REPO_ROOT, settings
+from app.config import PY_ROOT, settings
 from app.services.registry import load_pipeline_adapter
 
 
@@ -152,7 +152,7 @@ async def generate_beats(
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Generates beats.json via Gemini, OpenAI, or Claude and validates with pipeline adapter."""
     manifest, adapter = load_pipeline_adapter(pipeline)
-    prompt_path = REPO_ROOT / manifest["prompt_file"]
+    prompt_path = PY_ROOT / manifest["prompt_file"]
     guide = prompt_path.read_text(encoding="utf-8") if prompt_path.exists() else ""
 
     target_words = max(250, target_duration_min * 155)

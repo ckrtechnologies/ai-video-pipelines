@@ -11,7 +11,7 @@ module.exports = {
     {
       name: 'video-python-api',
       cwd: './python',
-      script: '../faceless_pipeline/.venv/bin/uvicorn',
+      script: './venv/bin/uvicorn',
       args: 'app.main:app --host 127.0.0.1 --port 8001 --workers 1',
       interpreter: 'none',
       env: { PYTHONPATH: '.' },
@@ -19,7 +19,7 @@ module.exports = {
     {
       name: 'video-python-worker',
       cwd: './python',
-      script: '../faceless_pipeline/.venv/bin/python',
+      script: './venv/bin/python',
       args: '-m app.worker',
       interpreter: 'none',
       env: { PYTHONPATH: '.' },

@@ -5,9 +5,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+PY_ROOT = Path(__file__).resolve().parent.parent.parent
 PY_APP_DIR = Path(__file__).resolve().parent.parent.parent / "app"
-for p in (REPO_ROOT, PY_APP_DIR):
+for p in (PY_ROOT, PY_APP_DIR):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
