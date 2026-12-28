@@ -1,0 +1,4 @@
+cd /var/www/agy-yt && git pull
+cd backend && npm install --omit=dev
+cd ../python && ./venv/bin/pip install -r requirements.txt
+pm2 reload all
