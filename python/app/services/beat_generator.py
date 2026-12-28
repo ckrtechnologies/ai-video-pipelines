@@ -25,10 +25,13 @@ def _extract_json_block(text: str) -> dict[str, Any]:
             cleaned = cleaned[start : end + 1]
     try:
         return json.loads(cleaned)
-    except json.JSONDecodeError:
+    except json.JSONDecodeError as exc:
         # Strip trailing commas before } or ] that LLMs occasionally emit
         fixed = re.sub(r",\s*([}\]])", r"\1", cleaned)
-        return json.loads(fixed)
+        try:
+            return json.loads(fixed)
+        except json.JSONDecodeError:
+            raise ValueError(f"LLM did not return valid JSON ({exc}): {text[:260]!r}") from exc
 
 
 async def _call_gemini(prompt: str) -> str:
@@ -111,13 +114,19 @@ async def _call_agy(prompt: str) -> str:
     agy_bin = shutil.which("agy") or "/Users/chandanmallik/.local/bin/agy"
     if not Path(agy_bin).exists():
         raise ValueError("agy CLI is not installed or not found on PATH")
+    strict_prompt = (
+        "CRITICAL: Do NOT call any tools. Do NOT read or write any files. "
+        "Reply ONLY with a single raw JSON object starting with '{' and ending with '}'.\n\n"
+        + prompt
+    )
     proc = await asyncio.create_subprocess_exec(
         agy_bin,
         "-p",
-        prompt,
+        strict_prompt,
         "--output-format",
         "text",
         "--disable-slash-commands",
+        cwd="/tmp",
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,
     )
@@ -131,6 +140,8 @@ async def _call_agy(prompt: str) -> str:
     err = stderr_b.decode("utf-8", errors="replace").strip()
     if proc.returncode != 0:
         raise RuntimeError(f"agy CLI failed ({proc.returncode}): {err[-600:] or out[-600:]}")
+    if not out:
+        raise RuntimeError(f"agy CLI returned empty output (stderr: {err[-400:]})")
     return out
 
 
