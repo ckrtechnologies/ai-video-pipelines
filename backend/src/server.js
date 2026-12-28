@@ -16,9 +16,23 @@ import { buildOpenApiSpec } from './shared/openapi.js';
 
 const app = express();
 
+morgan.token('ist-time', () =>
+  new Date().toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true,
+  }),
+);
+morgan.token('user', (req) => req.user?.email || req.user?.sub || 'anon');
+
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors({ origin: secrets.corsOrigin, credentials: true }));
-app.use(morgan(secrets.nodeEnv === 'production' ? 'combined' : 'dev'));
+app.use(morgan('[:ist-time IST] user=:user :method :url :status :res[content-length] - :response-time ms'));
 app.use(express.json({ limit: '5mb' }));
 app.use('/cdn', express.static(secrets.storageRoot));
 

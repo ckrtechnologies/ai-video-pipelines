@@ -66,9 +66,10 @@ export function VideoDetailPage() {
   const [editDate, setEditDate] = useState('');
   const [editTime, setEditTime] = useState('18:00');
   const [msg, setMsg] = useState('');
+  const [beatGenSec, setBeatGenSec] = useState(0);
 
   useEffect(() => {
-    setPollMs(video?.status === 'rendering' ? 3000 : 0);
+    setPollMs(video?.status === 'rendering' || video?.status === 'beats_generating' ? 3000 : 0);
     if (video?.beats_json) {
       setBeatsText(JSON.stringify(video.beats_json, null, 2));
     }
@@ -83,6 +84,15 @@ export function VideoDetailPage() {
       setEditTime(toIstTimeKey(video.scheduled_post_at));
     }
   }, [video]);
+
+  useEffect(() => {
+    if (!regenerating && video?.status !== 'beats_generating') {
+      setBeatGenSec(0);
+      return;
+    }
+    const timer = setInterval(() => setBeatGenSec((s) => s + 1), 1000);
+    return () => clearInterval(timer);
+  }, [regenerating, video?.status]);
 
   if (isLoading || !video) return <div className="card">Loading video cockpit...</div>;
 
@@ -227,6 +237,18 @@ export function VideoDetailPage() {
 
       {msg && <div className="card" style={{ background: '#eff6ff', borderColor: '#bfdbfe', padding: 12, fontSize: 13 }}>{msg}</div>}
       {video.error_message && <div className="card" style={{ background: '#fef2f2', borderColor: '#fecaca', padding: 12, fontSize: 13, color: '#991b1b' }}>{video.error_message}</div>}
+
+      {(regenerating || video.status === 'beats_generating') && (
+        <div className="card" style={{ borderColor: '#93c5fd', background: '#eff6ff' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, fontWeight: 700, marginBottom: 8, color: '#1e40af' }}>
+            <span>Generating beats via {provider}... ({beatGenSec}s elapsed, typically 30–90s)</span>
+            <span>{Math.min(92, Math.max(8, beatGenSec * 2))}%</span>
+          </div>
+          <div style={{ height: 10, background: '#dbeafe', borderRadius: 999, overflow: 'hidden' }}>
+            <div style={{ width: `${Math.min(92, Math.max(8, beatGenSec * 2))}%`, height: '100%', background: '#2563eb', transition: 'width .8s ease' }} />
+          </div>
+        </div>
+      )}
 
       {video.status === 'rendering' && (
         <div className="card" style={{ borderColor: '#c4b5fd', background: '#f5f3ff' }}>
