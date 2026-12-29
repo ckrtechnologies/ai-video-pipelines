@@ -37,4 +37,6 @@ python/canvas_evolution_pipeline/*/build/
 python/canvas_evolution_pipeline/*/output/*.mp4
 python/cartoon_stick_pipeline/*/build/
 python/cartoon_stick_pipeline/*/output/*.mp4
+python/shorts_diorama_pipeline/*/build/
+python/shorts_diorama_pipeline/*/output/*.mp4
 *.mov
