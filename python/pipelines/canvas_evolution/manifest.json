@@ -3,6 +3,6 @@
   "name": "Canvas Evolution (Hybrid)",
   "description": "Pure-Python persistent diagram + pan/zoom + B-roll/charts/motion cards (1 GB RAM friendly)",
   "supports_1gb_vm": true,
-  "prompt_file": "canvas_evolution_pipeline/CANVAS_PROMPT.md",
+  "prompt_file": "pipelines/canvas_evolution/CANVAS_PROMPT.md",
   "default_style": "d02_vercel_blueprint_cobalt"
 }

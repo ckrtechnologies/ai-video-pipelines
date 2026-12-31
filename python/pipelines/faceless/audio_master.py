@@ -12,7 +12,7 @@ import re
 import subprocess
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 SFX_DIR = REPO_ROOT / "Styles folder used in the video" / "sound_effects"
 MUSIC_DIR = Path(__file__).resolve().parent / "music"
 

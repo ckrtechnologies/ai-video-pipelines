@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 from progress import ProgressTracker
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 STYLES_DIR = REPO_ROOT / "Styles folder used in the video"
 RECIPES_PATH = STYLES_DIR / "_design_recipes.json"
 BROLL_DIR = STYLES_DIR / "B rolls"

@@ -28,8 +28,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-FACELESS_DIR = REPO_ROOT / "faceless_pipeline"
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+FACELESS_DIR = REPO_ROOT / "pipelines" / "faceless"
 CANVAS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(CANVAS_DIR))
 sys.path.insert(0, str(FACELESS_DIR))

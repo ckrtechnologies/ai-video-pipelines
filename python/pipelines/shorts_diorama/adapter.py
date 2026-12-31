@@ -5,14 +5,15 @@ import sys
 from pathlib import Path
 from typing import Any
 
-PY_ROOT = Path(__file__).resolve().parent.parent.parent
+HERE = Path(__file__).resolve().parent
+PY_ROOT = HERE.parent.parent
 PY_APP_DIR = PY_ROOT / "app"
-for p in (PY_ROOT, PY_APP_DIR):
+for p in (HERE, PY_ROOT, PY_APP_DIR):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-from shorts_diorama_pipeline.build_diorama import build_diorama_video, validate_diorama_beats
-from shorts_diorama_pipeline.diorama_renderer import render_diorama_frame
+from build_diorama import build_diorama_video, validate_diorama_beats
+from diorama_renderer import render_diorama_frame
 from services.youtube_pack import build_youtube_pack
 
 

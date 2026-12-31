@@ -21,22 +21,16 @@ dist/
 .env.*
 !.env.example
 *.log
-logs/
+tlogs/
 
 # Runtime storage (rendered videos, thumbnails, shorts)
 storage/
 
 # Pipeline generated build & heavy video outputs (keep beats.json, reports, source code)
-python/faceless_pipeline/*/build/
-python/faceless_pipeline/*/output/*.mp4
-python/faceless_pipeline/*/output/shorts/
-python/faceless-hyperframe/*/output/
-python/faceless-hyperframe/*/assets/
-python/faceless-hyperframe/*/compositions/
-python/canvas_evolution_pipeline/*/build/
-python/canvas_evolution_pipeline/*/output/*.mp4
-python/cartoon_stick_pipeline/*/build/
-python/cartoon_stick_pipeline/*/output/*.mp4
-python/shorts_diorama_pipeline/*/build/
-python/shorts_diorama_pipeline/*/output/*.mp4
+python/pipelines/*/*/build/
+python/pipelines/*/*/output/*.mp4
+python/pipelines/*/*/output/shorts/
+python/pipelines/hyperframe/*/output/
+python/pipelines/hyperframe/*/assets/
+python/pipelines/hyperframe/*/compositions/
 *.mov

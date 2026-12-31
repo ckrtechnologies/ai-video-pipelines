@@ -20,8 +20,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-PIPELINE_DIR = REPO_ROOT / "faceless_pipeline"
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+PIPELINE_DIR = REPO_ROOT / "pipelines" / "faceless"
 sys.path.insert(0, str(PIPELINE_DIR))
 
 from audio_master import mix_and_master_audio

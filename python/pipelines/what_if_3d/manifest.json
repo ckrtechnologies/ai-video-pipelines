@@ -1,0 +1,8 @@
+{
+  "id": "what_if_3d",
+  "name": "3D What-If Story (Blender)",
+  "description": "3D stylized character & environment storytelling via headless Blender CLI + edge-tts + FFmpeg (requires Blender & 4GB+ RAM)",
+  "supports_1gb_vm": false,
+  "prompt_file": "pipelines/what_if_3d/WHAT_IF_PROMPT.md",
+  "default_style": "blender_eevee_3d"
+}

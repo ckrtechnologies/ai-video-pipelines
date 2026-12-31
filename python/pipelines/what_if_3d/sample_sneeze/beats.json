@@ -1,0 +1,38 @@
+{
+  "title": "What If You Grew Taller Every Time You Sneezed?",
+  "world": "bedroom_day",
+  "burn_captions": true,
+  "music": false,
+  "beats": [
+    {
+      "scene": 1,
+      "narration": "Your nose tickles and you let out one tiny sneeze.",
+      "pose": "sneeze_prep",
+      "expression": "curious",
+      "hero_scale": 1.0,
+      "camera": "medium_closeup",
+      "prop_action": "dust_puff",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 2,
+      "narration": "Achoo! Suddenly your head is taller than the bookshelf.",
+      "pose": "arms_wide",
+      "expression": "surprised",
+      "hero_scale": 1.65,
+      "camera": "wide_low_angle",
+      "prop_action": "sneeze_cloud",
+      "pause_after_sec": 0.06
+    },
+    {
+      "scene": 3,
+      "narration": "One more sneeze and your entire bedroom fits like a shoebox.",
+      "pose": "crouched_ceiling",
+      "expression": "panicked",
+      "hero_scale": 2.35,
+      "camera": "wide_room",
+      "prop_action": "sneeze_cloud",
+      "pause_after_sec": 0.08
+    }
+  ]
+}

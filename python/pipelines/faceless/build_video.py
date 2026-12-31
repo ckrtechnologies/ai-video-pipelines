@@ -25,7 +25,7 @@ from scene_renderer import render_all_scenes, render_thumbnail
 from story_shorts import extract_story_shorts
 from tts_generator import generate_synced_voiceover
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 CUT_SHORTS = REPO_ROOT / "vps_folder" / "cut_shorts.py"
 
 

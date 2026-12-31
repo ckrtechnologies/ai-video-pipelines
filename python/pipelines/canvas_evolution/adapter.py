@@ -5,9 +5,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-PY_ROOT = Path(__file__).resolve().parent.parent.parent
-CANVAS_DIR = PY_ROOT / "canvas_evolution_pipeline"
-FACELESS_DIR = PY_ROOT / "faceless_pipeline"
+CANVAS_DIR = Path(__file__).resolve().parent
+PY_ROOT = CANVAS_DIR.parent.parent
+FACELESS_DIR = PY_ROOT / "pipelines" / "faceless"
 PY_APP_DIR = Path(__file__).resolve().parent.parent.parent / "app"
 for p in (CANVAS_DIR, FACELESS_DIR, PY_APP_DIR):
     if str(p) not in sys.path:

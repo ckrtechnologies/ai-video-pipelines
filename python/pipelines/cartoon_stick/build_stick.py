@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-shorts_diorama_pipeline: Pure-Python 9:16 Dark Diorama Motion-Graphics Builder.
+cartoon_stick_pipeline: Pure-Python Cartoon Stick-Figure / Whiteboard Builder.
 """
 
 from __future__ import annotations
@@ -15,34 +15,17 @@ import time
 from pathlib import Path
 from typing import Any
 
-from PIL import Image
-
-PY_ROOT = Path(__file__).resolve().parent.parent
-FACELESS_DIR = PY_ROOT / "faceless_pipeline"
-DIORAMA_DIR = Path(__file__).resolve().parent
-for p in (DIORAMA_DIR, FACELESS_DIR):
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+FACELESS_DIR = REPO_ROOT / "pipelines" / "faceless"
+STICK_DIR = Path(__file__).resolve().parent
+for p in (STICK_DIR, FACELESS_DIR):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-from diorama_renderer import HEIGHT, WIDTH, render_diorama_frame
+from stick_renderer import HEIGHT, WIDTH, render_stick_frame
 
 
-def validate_diorama_beats(data: dict[str, Any]) -> tuple[list[str], list[str]]:
-    errors: list[str] = []
-    warnings: list[str] = []
-    beats = data.get("beats", [])
-    if not beats:
-        return ["No beats found in beats.json"], warnings
-    for i, b in enumerate(beats, start=1):
-        words = len(str(b.get("narration", "")).split())
-        if words == 0:
-            errors.append(f"Beat {i}: empty narration")
-        elif words > 22:
-            warnings.append(f"Beat {i}: {words} words (recommend <=16 for punchy 9:16 pacing)")
-    return errors, warnings
-
-
-def _build_caption_states(
+def _build_caption_states_per_beat(
     synced_beats: list[dict[str, Any]],
     total_dur: float,
     chunk_size: int = 3,
@@ -56,20 +39,37 @@ def _build_caption_states(
         end = min(total_dur, float(b.get("end_sec", start + float(b.get("duration_sec", 3.0)))))
         dur = max(0.2, end - start)
         per_word = dur / len(words)
-        for cs in range(0, len(words), chunk_size):
-            chunk = words[cs : cs + chunk_size]
-            for li in range(len(chunk)):
-                wi = cs + li
+        for chunk_start in range(0, len(words), chunk_size):
+            chunk = words[chunk_start : chunk_start + chunk_size]
+            for local_idx in range(len(chunk)):
+                w_idx = chunk_start + local_idx
+                w_start = start + w_idx * per_word
+                w_end = min(end, start + (w_idx + 1) * per_word)
                 states.append({
-                    "start": start + wi * per_word,
-                    "end": min(end, start + (wi + 1) * per_word),
+                    "start": w_start,
+                    "end": w_end,
                     "words": chunk,
-                    "active_idx": li,
+                    "active_idx": local_idx,
                 })
     return states
 
 
-def _find_caption_at(states: list[dict[str, Any]], starts: list[float], t: float) -> dict[str, Any] | None:
+def validate_stick_beats(data: dict[str, Any]) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    beats = data.get("beats", [])
+    if not beats:
+        return ["No beats found in beats.json"], warnings
+    for i, b in enumerate(beats, start=1):
+        words = len(str(b.get("narration", "")).split())
+        if words == 0:
+            errors.append(f"Beat {i}: empty narration")
+        elif words > 24:
+            warnings.append(f"Beat {i}: {words} words (recommend <=18 for punchy cartoon pacing)")
+    return errors, warnings
+
+
+def _find_caption_at(states: list[dict], starts: list[float], t: float) -> dict | None:
     if not states:
         return None
     idx = bisect.bisect_right(starts, t) - 1
@@ -78,28 +78,12 @@ def _find_caption_at(states: list[dict[str, Any]], starts: list[float], t: float
     return None
 
 
-def _try_fetch_photo(query: str, cache_dir: Path, idx: int) -> Image.Image | None:
-    if not query.strip():
-        return None
-    try:
-        from scene_renderer import _fetch_image_for_query
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        out_img = cache_dir / f"photo_{idx:03d}.jpg"
-        if not out_img.exists():
-            _fetch_image_for_query(query, out_img)
-        if out_img.exists():
-            return Image.open(out_img).convert("RGB")
-    except Exception:
-        return None
-    return None
-
-
-def build_diorama_video(project_dir: Path, fps: int = 30) -> Path:
+def build_stick_video(project_dir: Path, fps: int = 30) -> Path:
     project_dir = project_dir.resolve()
     raw_data = json.loads((project_dir / "beats.json").read_text(encoding="utf-8"))
-    errors, _ = validate_diorama_beats(raw_data)
+    errors, _ = validate_stick_beats(raw_data)
     if errors:
-        raise ValueError(f"Diorama beats invalid: {errors}")
+        raise ValueError(f"Stick beats invalid: {errors}")
 
     build_dir = project_dir / "build"
     out_dir = project_dir / "output"
@@ -116,17 +100,10 @@ def build_diorama_video(project_dir: Path, fps: int = 30) -> Path:
     total_frames = int(round(total_dur * fps))
 
     burn_captions = bool(raw_data.get("burn_captions", True))
-    cap_states = _build_caption_states(synced_beats, total_dur, chunk_size=3) if burn_captions else []
+    cap_states = _build_caption_states_per_beat(synced_beats, total_dur, chunk_size=3) if burn_captions else []
     cap_starts = [s["start"] for s in cap_states]
 
-    # Pre-fetch any image_query photos once per beat
-    photo_cache: dict[int, Image.Image | None] = {}
-    img_dir = build_dir / "diorama_photos"
-    for i, b in enumerate(synced_beats):
-        q = str(b.get("image_query", "")).strip()
-        photo_cache[i] = _try_fetch_photo(q, img_dir, i) if q else None
-
-    out_mp4 = out_dir / "shorts_diorama_9x16.mp4"
+    out_mp4 = out_dir / "cartoon_stick_16x9.mp4"
     vcodec = "h264_videotoolbox" if platform.system() == "Darwin" else "libx264"
     vcodec_args = (
         ["-c:v", "h264_videotoolbox", "-b:v", "10M", "-allow_sw", "1"]
@@ -156,7 +133,7 @@ def build_diorama_video(project_dir: Path, fps: int = 30) -> Path:
         b = synced_beats[beat_idx]
         t_beat = max(0.0, t_global - float(b["start_sec"]))
         cap = _find_caption_at(cap_states, cap_starts, t_global) if burn_captions else None
-        img = render_diorama_frame(b, t_beat, float(b["duration_sec"]), cap_state=cap, photo_img=photo_cache.get(beat_idx))
+        img = render_stick_frame(b, t_beat, float(b["duration_sec"]), cap_state=cap)
         proc.stdin.write(img.tobytes())
 
     proc.stdin.close()
@@ -164,7 +141,7 @@ def build_diorama_video(project_dir: Path, fps: int = 30) -> Path:
     if ret != 0:
         err = proc.stderr.read().decode("utf-8", errors="ignore") if proc.stderr else ""
         raise RuntimeError(f"FFmpeg failed ({ret}): {err[-800:]}")
-    print(f"[shorts_diorama] Done in {time.time() - t0:.1f}s -> {out_mp4}")
+    print(f"[cartoon_stick] Done in {time.time() - t0:.1f}s -> {out_mp4}")
     return out_mp4
 
 
@@ -173,7 +150,7 @@ def main() -> int:
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--fps", type=int, default=30)
     args = parser.parse_args()
-    build_diorama_video(args.project, fps=args.fps)
+    build_stick_video(args.project, fps=args.fps)
     return 0
 
 

@@ -3,6 +3,6 @@
   "name": "Shorts Diorama (9:16)",
   "description": "Faceless 9:16 dark diorama motion-graphics Shorts (yellow monospace captions, callout boxes, checklists & price tallies) for 1GB RAM VMs",
   "supports_1gb_vm": true,
-  "prompt_file": "shorts_diorama_pipeline/DIORAMA_PROMPT.md",
+  "prompt_file": "pipelines/shorts_diorama/DIORAMA_PROMPT.md",
   "default_style": "diorama_dark"
 }
