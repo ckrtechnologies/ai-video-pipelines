@@ -1,6 +1,7 @@
 {
   "title": "What If You Grew Taller Every Time You Sneezed?",
   "world": "bedroom_day",
+  "voice": "en-US-AndrewNeural",
   "burn_captions": true,
   "music": false,
   "beats": [

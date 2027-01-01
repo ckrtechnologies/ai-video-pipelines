@@ -1,0 +1,529 @@
+{
+  "title": "What If You Grew Taller Every Time You Sneezed?",
+  "world": "bedroom_day",
+  "voice": "en-US-AndrewNeural",
+  "burn_captions": true,
+  "music": false,
+  "beats": [
+    {
+      "scene": 1,
+      "narration": "You wake up on an ordinary Tuesday morning with a strange tickle right inside your nose.",
+      "pose": "sneeze_prep",
+      "expression": "curious",
+      "hero_scale": 1.0,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 2,
+      "narration": "You rub your eyes, look around your quiet bedroom, and try to ignore the itch.",
+      "pose": "idle",
+      "expression": "neutral",
+      "hero_scale": 1.0,
+      "camera": "wide_room",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 3,
+      "narration": "Then a tiny shaft of morning dust floats off your bookshelf and hits your face.",
+      "pose": "sneeze_prep",
+      "expression": "curious",
+      "hero_scale": 1.0,
+      "camera": "medium_closeup",
+      "prop_action": "dust_puff",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 4,
+      "narration": "Achoo! A small harmless sneeze bursts out, and your slippers feel weirdly tight on your feet.",
+      "pose": "arms_wide",
+      "expression": "surprised",
+      "hero_scale": 1.18,
+      "camera": "wide_low_angle",
+      "prop_action": "sneeze_cloud",
+      "pause_after_sec": 0.06
+    },
+    {
+      "scene": 5,
+      "narration": "You stand up straight and realize your desk monitor suddenly sits near your knees instead of your chest.",
+      "pose": "idle",
+      "expression": "curious",
+      "hero_scale": 1.25,
+      "camera": "over_shoulder",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 6,
+      "narration": "You think you are just still half asleep, so you walk over toward your tall wooden bookshelf.",
+      "pose": "idle",
+      "expression": "neutral",
+      "hero_scale": 1.28,
+      "camera": "wide_room",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 7,
+      "narration": "The top shelf used to be above your forehead, yet now you are staring straight at the dusty top.",
+      "pose": "sneeze_prep",
+      "expression": "surprised",
+      "hero_scale": 1.35,
+      "camera": "medium_closeup",
+      "prop_action": "dust_puff",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 8,
+      "narration": "That dust tickles your nose again, and before you can grab a tissue, it hits hard.",
+      "pose": "sneeze_prep",
+      "expression": "panicked",
+      "hero_scale": 1.35,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 9,
+      "narration": "Achoo! Your jeans rip at the ankles as you shoot upward by another full foot.",
+      "pose": "arms_wide",
+      "expression": "surprised",
+      "hero_scale": 1.62,
+      "camera": "wide_low_angle",
+      "prop_action": "sneeze_cloud",
+      "pause_after_sec": 0.06
+    },
+    {
+      "scene": 10,
+      "narration": "Now the bookshelf looks like a toy cabinet, and your shadow stretches clear across the rug.",
+      "pose": "arms_wide",
+      "expression": "surprised",
+      "hero_scale": 1.68,
+      "camera": "wide_room",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 11,
+      "narration": "Wait a second—every time you sneeze, your body is actually growing taller by the second.",
+      "pose": "idle",
+      "expression": "curious",
+      "hero_scale": 1.68,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 12,
+      "narration": "You laugh nervously, wondering if this superpower could finally get you picked first in basketball.",
+      "pose": "celebrating",
+      "expression": "proud",
+      "hero_scale": 1.70,
+      "camera": "over_shoulder",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 13,
+      "narration": "Then you glance up at the ceiling fan spinning inches away from the top of your hair.",
+      "pose": "crouched_ceiling",
+      "expression": "panicked",
+      "hero_scale": 1.75,
+      "camera": "wide_low_angle",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 14,
+      "narration": "Okay, new rule for survival: do not sneeze again until you get outside the house.",
+      "pose": "sneeze_prep",
+      "expression": "panicked",
+      "hero_scale": 1.75,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.06
+    },
+    {
+      "scene": 15,
+      "narration": "You hold your breath and tiptoe slowly toward the bedroom door like you are defusing a bomb.",
+      "pose": "crouched_ceiling",
+      "expression": "curious",
+      "hero_scale": 1.75,
+      "camera": "wide_room",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 16,
+      "narration": "Unfortunately, you forgot that you have not vacuumed under your bed since last winter.",
+      "pose": "sneeze_prep",
+      "expression": "panicked",
+      "hero_scale": 1.75,
+      "camera": "medium_closeup",
+      "prop_action": "dust_puff",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 17,
+      "narration": "One heavy footstep launches a silent cloud of grey lint straight up toward your nostrils.",
+      "pose": "sneeze_prep",
+      "expression": "panicked",
+      "hero_scale": 1.78,
+      "camera": "over_shoulder",
+      "prop_action": "dust_puff",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 18,
+      "narration": "You pinch your nose shut with both hands, squeezing your eyes tight and counting backwards from ten.",
+      "pose": "sneeze_prep",
+      "expression": "panicked",
+      "hero_scale": 1.78,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 19,
+      "narration": "Nine, eight, seven—it feels like the tickle is actually fading away for good.",
+      "pose": "idle",
+      "expression": "proud",
+      "hero_scale": 1.78,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 20,
+      "narration": "Then a tiny stray feather drifts out of your pillow and lands right on your upper lip.",
+      "pose": "sneeze_prep",
+      "expression": "surprised",
+      "hero_scale": 1.80,
+      "camera": "medium_closeup",
+      "prop_action": "dust_puff",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 21,
+      "narration": "Achoo! The shockwave blows your curtains sideways as you surge past nine feet tall.",
+      "pose": "arms_wide",
+      "expression": "panicked",
+      "hero_scale": 2.15,
+      "camera": "wide_low_angle",
+      "prop_action": "sneeze_cloud",
+      "pause_after_sec": 0.06
+    },
+    {
+      "scene": 22,
+      "narration": "Your shoulders hunch automatically because your head is now pressing flat against the bedroom ceiling.",
+      "pose": "crouched_ceiling",
+      "expression": "panicked",
+      "hero_scale": 2.25,
+      "camera": "wide_room",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 23,
+      "narration": "The whole room suddenly feels like a cramped cardboard shoebox built for someone half your size.",
+      "pose": "crouched_ceiling",
+      "expression": "panicked",
+      "hero_scale": 2.35,
+      "camera": "wide_room",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 24,
+      "narration": "You drop to your knees, crawl through the hallway, and burst out onto the front lawn.",
+      "pose": "arms_wide",
+      "expression": "surprised",
+      "hero_scale": 2.35,
+      "camera": "wide_low_angle",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 25,
+      "narration": "Fresh air hits your face, and for two blissful seconds you finally feel safe outside.",
+      "pose": "celebrating",
+      "expression": "proud",
+      "hero_scale": 2.35,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 26,
+      "narration": "Then you remember the worst possible detail about stepping outside in April: it is allergy season.",
+      "pose": "sneeze_prep",
+      "expression": "panicked",
+      "hero_scale": 2.35,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.06
+    },
+    {
+      "scene": 27,
+      "narration": "A gentle spring breeze sweeps yellow pollen straight across your neighbor's flowering hedge toward your face.",
+      "pose": "sneeze_prep",
+      "expression": "panicked",
+      "hero_scale": 2.40,
+      "camera": "over_shoulder",
+      "prop_action": "dust_puff",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 28,
+      "narration": "Achoo! Achoo! Two rapid sneezes fire back-to-back before you can even blink.",
+      "pose": "arms_wide",
+      "expression": "panicked",
+      "hero_scale": 2.75,
+      "camera": "wide_low_angle",
+      "prop_action": "sneeze_cloud",
+      "pause_after_sec": 0.06
+    },
+    {
+      "scene": 29,
+      "narration": "You shoot past the roofline of your house, looking down at your own chimney like a birdhouse.",
+      "pose": "arms_wide",
+      "expression": "surprised",
+      "hero_scale": 2.90,
+      "camera": "wide_room",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 30,
+      "narration": "Your neighbor drops his garden hose, stares straight up, and whispers that he needs stronger coffee.",
+      "pose": "idle",
+      "expression": "curious",
+      "hero_scale": 2.95,
+      "camera": "over_shoulder",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 31,
+      "narration": "Every single step you take leaves sneaker prints the size of bathtubs across the street.",
+      "pose": "idle",
+      "expression": "surprised",
+      "hero_scale": 3.00,
+      "camera": "wide_low_angle",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 32,
+      "narration": "Cars slam on their brakes as traffic stops dead just to film you through their windshields.",
+      "pose": "arms_wide",
+      "expression": "panicked",
+      "hero_scale": 3.05,
+      "camera": "wide_room",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 33,
+      "narration": "You try to calm your breathing, because if you grow any taller, your clothes will vanish.",
+      "pose": "sneeze_prep",
+      "expression": "panicked",
+      "hero_scale": 3.05,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 34,
+      "narration": "Wait—even worse, at thirty feet tall, the pollen up here is somehow even thicker.",
+      "pose": "sneeze_prep",
+      "expression": "panicked",
+      "hero_scale": 3.10,
+      "camera": "medium_closeup",
+      "prop_action": "dust_puff",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 35,
+      "narration": "Achoo! You rocket upward again, and now streetlamps barely reach the top of your ankles.",
+      "pose": "arms_wide",
+      "expression": "surprised",
+      "hero_scale": 3.25,
+      "camera": "wide_low_angle",
+      "prop_action": "sneeze_cloud",
+      "pause_after_sec": 0.06
+    },
+    {
+      "scene": 36,
+      "narration": "You have to walk on the painted yellow center line so you do not crush parked sedans.",
+      "pose": "idle",
+      "expression": "panicked",
+      "hero_scale": 3.30,
+      "camera": "wide_room",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 37,
+      "narration": "Within minutes, news helicopters start circling your ears like noisy plastic mosquitoes with camera lenses.",
+      "pose": "arms_wide",
+      "expression": "surprised",
+      "hero_scale": 3.35,
+      "camera": "over_shoulder",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 38,
+      "narration": "Scientists on live television argue whether you are a mutated giant or a walking weather balloon.",
+      "pose": "idle",
+      "expression": "curious",
+      "hero_scale": 3.35,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 39,
+      "narration": "Meanwhile, your only real problem is that a pigeon just flew right past your left nostril.",
+      "pose": "sneeze_prep",
+      "expression": "panicked",
+      "hero_scale": 3.38,
+      "camera": "medium_closeup",
+      "prop_action": "dust_puff",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 40,
+      "narration": "Achoo! The gust sends three news helicopters spinning sideways like maple seeds in a hurricane.",
+      "pose": "arms_wide",
+      "expression": "panicked",
+      "hero_scale": 3.45,
+      "camera": "wide_low_angle",
+      "prop_action": "sneeze_cloud",
+      "pause_after_sec": 0.06
+    },
+    {
+      "scene": 41,
+      "narration": "Your head breaks smoothly above the morning mist as downtown skyscrapers line up beside your waist.",
+      "pose": "idle",
+      "expression": "surprised",
+      "hero_scale": 3.50,
+      "camera": "wide_room",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 42,
+      "narration": "Up here, the sky is crystal clear, the air is freezing, and there is zero pollen.",
+      "pose": "celebrating",
+      "expression": "proud",
+      "hero_scale": 3.50,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 43,
+      "narration": "You finally let out a deep sigh of relief, thinking your growing streak is over forever.",
+      "pose": "idle",
+      "expression": "proud",
+      "hero_scale": 3.50,
+      "camera": "over_shoulder",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 44,
+      "narration": "Wait—why is the air at ten thousand feet suddenly so dry, icy, and razor sharp?",
+      "pose": "sneeze_prep",
+      "expression": "curious",
+      "hero_scale": 3.50,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 45,
+      "narration": "Your nose freezes, your eyes water, and you realize cold air triggers sneezes even faster.",
+      "pose": "sneeze_prep",
+      "expression": "panicked",
+      "hero_scale": 3.50,
+      "camera": "medium_closeup",
+      "prop_action": "dust_puff",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 46,
+      "narration": "You spot a giant commercial airliner banking toward the airport right at eye level with you.",
+      "pose": "arms_wide",
+      "expression": "surprised",
+      "hero_scale": 3.50,
+      "camera": "wide_room",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 47,
+      "narration": "The pilot spills his coffee, grabs the radio, and asks air traffic control if giants are scheduled.",
+      "pose": "idle",
+      "expression": "panicked",
+      "hero_scale": 3.50,
+      "camera": "over_shoulder",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 48,
+      "narration": "You wave politely at the stunned passengers while desperately fighting the biggest sneeze of your life.",
+      "pose": "celebrating",
+      "expression": "panicked",
+      "hero_scale": 3.50,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 49,
+      "narration": "Suddenly, a rescue drone drops a parachute package right into your giant waiting palm.",
+      "pose": "arms_wide",
+      "expression": "curious",
+      "hero_scale": 3.50,
+      "camera": "wide_low_angle",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 50,
+      "narration": "Inside is a single tiny white allergy pill, which looks like a grain of salt to you.",
+      "pose": "idle",
+      "expression": "surprised",
+      "hero_scale": 3.50,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.05
+    },
+    {
+      "scene": 51,
+      "narration": "You swallow it dry, wait five agonizing seconds, and feel the tickle vanish completely.",
+      "pose": "celebrating",
+      "expression": "proud",
+      "hero_scale": 3.50,
+      "camera": "medium_closeup",
+      "prop_action": "none",
+      "pause_after_sec": 0.06
+    },
+    {
+      "scene": 52,
+      "narration": "You cheer in victory—until your phone buzzes in your pocket: you are still stuck fifty stories high.",
+      "pose": "crouched_ceiling",
+      "expression": "panicked",
+      "hero_scale": 3.50,
+      "camera": "wide_room",
+      "prop_action": "none",
+      "pause_after_sec": 0.08
+    }
+  ]
+}

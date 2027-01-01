@@ -1,0 +1,8 @@
+{
+  "id": "what_if_2d",
+  "name": "2D What-If Story (If Nation Style)",
+  "description": "Vibrant 2D cel-shaded comic storytelling with multi-world backgrounds, dynamic camera angles, speed lines, secondary props, and burned-in captions (1GB VM ready)",
+  "supports_1gb_vm": true,
+  "prompt_file": "pipelines/what_if_2d/WHAT_IF_2D_PROMPT.md",
+  "default_style": "if_nation_2d"
+}

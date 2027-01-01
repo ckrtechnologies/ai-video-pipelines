@@ -1,4 +1,4 @@
-g#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 what_if_3d_pipeline: Headless Blender bpy + edge-tts + FFmpeg Builder.
 """
@@ -6,8 +6,10 @@ what_if_3d_pipeline: Headless Blender bpy + edge-tts + FFmpeg Builder.
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -15,7 +17,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 PY_ROOT = Path(__file__).resolve().parent.parent.parent
 FACELESS_DIR = PY_ROOT / "pipelines" / "faceless"
@@ -65,6 +67,83 @@ def _make_contact_sheet(preview_dir: Path, out_png: Path) -> None:
     sheet.save(out_png)
 
 
+def _load_caption_font(sample_text: str, size: int = 40) -> ImageFont.FreeTypeFont:
+    has_devanagari = bool(re.search(r"[\u0900-\u097F]", sample_text))
+    candidates = (
+        [
+            "/System/Library/Fonts/Kohinoor.ttc",
+            "/System/Library/Fonts/Supplemental/Devanagari Sangam MN.ttc",
+            "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+        ]
+        if has_devanagari
+        else [
+            "/System/Library/Fonts/HelveticaNeue.ttc",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        ]
+    )
+    for p in candidates:
+        if Path(p).exists():
+            try:
+                return ImageFont.truetype(p, size=size)
+            except Exception:
+                continue
+    return ImageFont.load_default()
+
+
+def _burn_captions_on_frames(frames_dir: Path, synced_beats: list[dict[str, Any]], total_dur: float, fps: int) -> None:
+    """Burns word-highlighted captions (supports Hindi Devanagari & English) onto rendered PNG frames."""
+    states: list[dict[str, Any]] = []
+    all_text = " ".join(str(b.get("narration", "")) for b in synced_beats)
+    font = _load_caption_font(all_text, size=42)
+    chunk_size = 3
+    for b in synced_beats:
+        words = str(b.get("narration", "")).split()
+        if not words:
+            continue
+        start = float(b.get("start_sec", 0.0))
+        end = min(total_dur, float(b.get("end_sec", start + float(b.get("duration_sec", 3.0)))))
+        dur = max(0.2, end - start)
+        per_word = dur / len(words)
+        for cs in range(0, len(words), chunk_size):
+            chunk = words[cs : cs + chunk_size]
+            for li in range(len(chunk)):
+                wi = cs + li
+                states.append({
+                    "start": start + wi * per_word,
+                    "end": min(end, start + (wi + 1) * per_word),
+                    "words": chunk,
+                    "active_idx": li,
+                })
+    if not states:
+        return
+    starts = [s["start"] for s in states]
+    frames = sorted(frames_dir.glob("frame_*.png"))
+    for fi, fpath in enumerate(frames):
+        t = fi / fps
+        idx = bisect.bisect_right(starts, t) - 1
+        if not (0 <= idx < len(states) and states[idx]["start"] <= t < states[idx]["end"]):
+            continue
+        st = states[idx]
+        im = Image.open(fpath).convert("RGBA")
+        draw = ImageDraw.Draw(im, "RGBA")
+        words = st["words"]
+        active = st["active_idx"]
+        gap = 16
+        widths = [draw.textbbox((0, 0), w, font=font)[2] for w in words]
+        pill_w = sum(widths) + gap * (len(words) - 1) + 56
+        pill_h = 74
+        px0 = (im.width - pill_w) * 0.5
+        py0 = im.height - 46 - pill_h
+        draw.rounded_rectangle([px0, py0, px0 + pill_w, py0 + pill_h], radius=16, fill=(18, 18, 22, 225))
+        cx = px0 + 28
+        for i, w in enumerate(words):
+            col = (255, 230, 0, 255) if i == active else (255, 255, 255, 255)
+            draw.text((cx, py0 + 13), w, font=font, fill=col)
+            cx += widths[i] + gap
+        im.convert("RGB").save(fpath)
+
+
 def build_whatif_video(project_dir: Path, fps: int = 24, res: str = "1280x720") -> Path:
     project_dir = project_dir.resolve()
     raw_data = json.loads((project_dir / "beats.json").read_text(encoding="utf-8"))
@@ -98,6 +177,9 @@ def build_whatif_video(project_dir: Path, fps: int = 24, res: str = "1280x720") 
         [blender_bin, "--background", "--python", str(scene_script), "--", "--project", str(project_dir), "--mode", "full", "--fps", str(fps), "--res", res],
         check=True,
     )
+
+    if bool(raw_data.get("burn_captions", True)):
+        _burn_captions_on_frames(build_dir / "frames", synced["beats"], float(synced["total_duration_sec"]), fps)
 
     out_mp4 = out_dir / "what_if_3d_16x9.mp4"
     vcodec = "h264_videotoolbox" if platform.system() == "Darwin" else "libx264"

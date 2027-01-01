@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     openai_api_key: str = ""
     anthropic_api_key: str = ""
+    kie_api_key: str = ""
+    pexels_api_key: str = ""
+    pixabay_api_key: str = ""
 
 
 settings = Settings()

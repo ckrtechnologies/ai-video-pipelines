@@ -13,8 +13,8 @@ import math
 import sys
 from pathlib import Path
 
-import bpy
-from mathutils import Vector
+import bpy  # type: ignore[import-not-found]
+from mathutils import Vector  # type: ignore[import-not-found]
 
 
 def _clear_scene() -> None:
@@ -171,21 +171,39 @@ def _build_hero() -> dict[str, bpy.types.Object]:
 
 
 def _setup_lighting_and_camera() -> tuple[bpy.types.Object, bpy.types.Object]:
-    # Warm sun through window + soft fill
-    sun_data = bpy.data.lights.new("SunLight", type="SUN")
-    sun_data.energy = 3.2
+    # 3-Point + Rim Lighting + World Ambient
+    if bpy.context.scene.world is None:
+        bpy.context.scene.world = bpy.data.worlds.new("World")
+    bpy.context.scene.world.use_nodes = True
+    bg = bpy.context.scene.world.node_tree.nodes.get("Background")
+    if bg:
+        bg.inputs[0].default_value = (0.72, 0.80, 0.92, 1.0)
+        bg.inputs[1].default_value = 0.65
+
+    sun_data = bpy.data.lights.new("KeySun", type="SUN")
+    sun_data.energy = 3.6
     sun_data.color = (1.0, 0.95, 0.86)
-    sun = bpy.data.objects.new("SunLight", sun_data)
+    sun = bpy.data.objects.new("KeySun", sun_data)
     bpy.context.collection.objects.link(sun)
     sun.rotation_euler = (math.radians(52), math.radians(-20), math.radians(32))
 
-    area_data = bpy.data.lights.new("RoomFill", type="AREA")
-    area_data.energy = 160.0
-    area_data.size = 4.5
-    area = bpy.data.objects.new("RoomFill", area_data)
+    area_data = bpy.data.lights.new("CoolFill", type="AREA")
+    area_data.energy = 190.0
+    area_data.color = (0.82, 0.90, 1.0)
+    area_data.size = 5.0
+    area = bpy.data.objects.new("CoolFill", area_data)
     bpy.context.collection.objects.link(area)
-    area.location = (0.0, -2.5, 3.2)
-    area.rotation_euler = (math.radians(45), 0.0, 0.0)
+    area.location = (-1.6, -2.8, 3.0)
+    area.rotation_euler = (math.radians(48), 0.0, math.radians(-25))
+
+    rim_data = bpy.data.lights.new("RimBack", type="AREA")
+    rim_data.energy = 260.0
+    rim_data.color = (1.0, 0.88, 0.72)
+    rim_data.size = 3.5
+    rim = bpy.data.objects.new("RimBack", rim_data)
+    bpy.context.collection.objects.link(rim)
+    rim.location = (1.8, 2.2, 3.2)
+    rim.rotation_euler = (math.radians(125), 0.0, math.radians(25))
 
     # Camera + TrackTo target
     target = bpy.data.objects.new("CamTarget", None)
@@ -221,38 +239,41 @@ def _apply_beat_keyframes(
     cam_mode = str(beat.get("camera", "medium_closeup"))
     prop_action = str(beat.get("prop_action", "none"))
 
-    f_mid = (f_start + f_end) // 2
+    f_snap = min(f_end - 1, f_start + 6)  # 0.25s snappy transition instead of slow drift!
 
-    # 1. Hero scale (feet stay at z=0)
+    # 1. Hero scale (snaps to new scale in 6 frames, then holds with subtle breathing)
     hero["root"].scale = (scale, scale, scale)
-    hero["root"].keyframe_insert("scale", frame=f_start)
+    hero["root"].keyframe_insert("scale", frame=f_snap)
+    hero["root"].keyframe_insert("scale", frame=f_end - 1)
 
-    # 2. Pose (arms & head tilt)
+    # 2. Pose (arms & head tilt — snappy 6-frame transition + lively bobbing)
     if pose == "sneeze_prep":
-        hero["arm_l"].rotation_euler = (math.radians(-70), 0.0, math.radians(-25))
-        hero["arm_r"].rotation_euler = (math.radians(-70), 0.0, math.radians(25))
-        hero["head"].rotation_euler = (math.radians(15), 0.0, 0.0)
+        al, ar, hd = (math.radians(-70), 0.0, math.radians(-25)), (math.radians(-70), 0.0, math.radians(25)), (math.radians(15), 0.0, 0.0)
     elif pose == "arms_wide":
-        hero["arm_l"].rotation_euler = (math.radians(-20), math.radians(-75), 0.0)
-        hero["arm_r"].rotation_euler = (math.radians(-20), math.radians(75), 0.0)
-        hero["head"].rotation_euler = (math.radians(-12), 0.0, 0.0)
+        al, ar, hd = (math.radians(-20), math.radians(-75), 0.0), (math.radians(-20), math.radians(75), 0.0), (math.radians(-12), 0.0, 0.0)
     elif pose == "crouched_ceiling":
-        hero["arm_l"].rotation_euler = (math.radians(-135), 0.0, 0.0)
-        hero["arm_r"].rotation_euler = (math.radians(-135), 0.0, 0.0)
-        hero["head"].rotation_euler = (math.radians(22), 0.0, 0.0)
+        al, ar, hd = (math.radians(-135), 0.0, 0.0), (math.radians(-135), 0.0, 0.0), (math.radians(22), 0.0, 0.0)
     elif pose == "celebrating":
-        hero["arm_l"].rotation_euler = (math.radians(-155), math.radians(-25), 0.0)
-        hero["arm_r"].rotation_euler = (math.radians(-155), math.radians(25), 0.0)
-        hero["head"].rotation_euler = (math.radians(-8), 0.0, 0.0)
+        al, ar, hd = (math.radians(-155), math.radians(-25), 0.0), (math.radians(-155), math.radians(25), 0.0), (math.radians(-8), 0.0, 0.0)
     else:
-        hero["arm_l"].rotation_euler = (0.0, math.radians(-10), 0.0)
-        hero["arm_r"].rotation_euler = (0.0, math.radians(10), 0.0)
-        hero["head"].rotation_euler = (0.0, 0.0, 0.0)
+        al, ar, hd = (0.0, math.radians(-10), 0.0), (0.0, math.radians(10), 0.0), (0.0, 0.0, 0.0)
 
+    hero["arm_l"].rotation_euler = al
+    hero["arm_r"].rotation_euler = ar
+    hero["head"].rotation_euler = hd
     for k in ("arm_l", "arm_r", "head"):
-        hero[k].keyframe_insert("rotation_euler", frame=f_start)
+        hero[k].keyframe_insert("rotation_euler", frame=f_snap)
 
-    # 3. Mouth + Eyebrow expression
+    # Continuous secondary motion (bobbing arms & head every 8 frames)
+    for fi, f in enumerate(range(f_snap + 8, f_end, 8)):
+        wob = 0.08 if fi % 2 == 0 else -0.06
+        hero["arm_l"].rotation_euler = (al[0] + wob, al[1], al[2])
+        hero["arm_r"].rotation_euler = (ar[0] - wob, ar[1], ar[2])
+        hero["head"].rotation_euler = (hd[0] + wob * 0.6, hd[1], hd[2] + wob * 0.5)
+        for k in ("arm_l", "arm_r", "head"):
+            hero[k].keyframe_insert("rotation_euler", frame=f)
+
+    # 3. Mouth + Eyebrow expression (snappy)
     if expr in ("surprised", "panicked"):
         hero["mouth"].scale = (0.14, 0.05, 0.14)
         hero["brow_l"].rotation_euler = (0.0, math.radians(18 if expr == "panicked" else -15), 0.0)
@@ -265,32 +286,34 @@ def _apply_beat_keyframes(
         hero["mouth"].scale = (0.09, 0.04, 0.04)
         hero["brow_l"].rotation_euler = (0.0, 0.0, 0.0)
         hero["brow_r"].rotation_euler = (0.0, 0.0, 0.0)
-    hero["mouth"].keyframe_insert("scale", frame=f_start)
-    hero["brow_l"].keyframe_insert("rotation_euler", frame=f_start)
-    hero["brow_r"].keyframe_insert("rotation_euler", frame=f_start)
+    hero["mouth"].keyframe_insert("scale", frame=f_snap)
+    hero["brow_l"].keyframe_insert("rotation_euler", frame=f_snap)
+    hero["brow_r"].keyframe_insert("rotation_euler", frame=f_snap)
 
     # 4. Wispy scattered mist burst (fast 10-frame puff, never a big solid ball)
     puffs = hero["puffs"]
-    burst_end = min(f_end - 1, f_start + 12)
+    burst_end = min(f_end - 1, f_snap + 10)
     for idx, pf in enumerate(puffs):
         ang = (idx - 3) * 0.28
         pf.location = (0.0, -0.22, 1.24)
         pf.scale = (0.001, 0.001, 0.001)
-        pf.keyframe_insert("location", frame=f_start)
-        pf.keyframe_insert("scale", frame=f_start)
+        pf.keyframe_insert("location", frame=f_snap)
+        pf.keyframe_insert("scale", frame=f_snap)
         if prop_action in ("dust_puff", "sneeze_cloud"):
             r_s = 0.08 if prop_action == "dust_puff" else 0.13
             pf.location = (math.sin(ang) * 0.34, -0.46 - (idx % 3) * 0.08, 1.18 + math.cos(ang * 2) * 0.10)
             pf.scale = (r_s, r_s, r_s)
-            pf.keyframe_insert("location", frame=min(burst_end, f_start + 5))
-            pf.keyframe_insert("scale", frame=min(burst_end, f_start + 5))
+            pf.keyframe_insert("location", frame=min(burst_end, f_snap + 4))
+            pf.keyframe_insert("scale", frame=min(burst_end, f_snap + 4))
             pf.scale = (0.001, 0.001, 0.001)
             pf.keyframe_insert("scale", frame=burst_end)
 
-    # 5. Camera framing (tracks hero height dynamically with headroom!)
+    # 5. Camera framing (snappy cut in 4 frames + brisk push-in)
+    f_cam_cut = min(f_end - 1, f_start + 4)
     hero_chest_z = 1.15 * scale
     target.location = (-0.25 if cam_mode != "medium_closeup" else 0.0, 0.4, min(3.4, hero_chest_z))
-    target.keyframe_insert("location", frame=f_start)
+    target.keyframe_insert("location", frame=f_cam_cut)
+    target.keyframe_insert("location", frame=f_end - 1)
 
     if cam_mode == "medium_closeup":
         cam.location = (0.35, -2.2, 1.45 * scale)
@@ -300,11 +323,61 @@ def _apply_beat_keyframes(
         cam.location = (1.5, -5.6, 2.2)
     else:
         cam.location = (-1.1, -3.0, 1.55 * scale)
-    cam.keyframe_insert("location", frame=f_start)
+    cam.keyframe_insert("location", frame=f_cam_cut)
 
-    # Gentle camera drift to keep shot alive
-    cam.location = (cam.location.x + 0.14, cam.location.y + 0.10, cam.location.z)
+    cam.location = (cam.location.x + 0.22, cam.location.y + 0.25, cam.location.z)
     cam.keyframe_insert("location", frame=f_end - 1)
+
+
+def _enable_compositor_bloom(scene: bpy.types.Scene) -> None:
+    """Adds subtle cinematic Fog Glow bloom via Blender's compositor."""
+    try:
+        scene.use_nodes = True
+        tree = scene.node_tree
+        if not tree:
+            return
+        rl = next((n for n in tree.nodes if n.type == "R_LAYERS"), None)
+        comp = next((n for n in tree.nodes if n.type == "COMPOSITE"), None)
+        if not rl or not comp:
+            return
+        glare = tree.nodes.new("CompositorNodeGlare")
+        glare.glare_type = "FOG_GLOW"
+        glare.quality = "MEDIUM"
+        glare.threshold = 1.15
+        glare.size = 6
+        tree.links.new(rl.outputs["Image"], glare.inputs["Image"])
+        tree.links.new(glare.outputs["Image"], comp.inputs["Image"])
+    except Exception:
+        pass
+
+
+def _try_load_custom_world(world_name: str) -> bool:
+    worlds_dir = Path(__file__).resolve().parent / "assets" / "worlds"
+    for ext in (".glb", ".gltf"):
+        cand = worlds_dir / f"{world_name}{ext}"
+        if cand.exists():
+            bpy.ops.import_scene.gltf(filepath=str(cand))
+            return True
+    return False
+
+
+def _try_load_custom_hero() -> bpy.types.Object | None:
+    heroes_dir = Path(__file__).resolve().parent / "assets" / "heroes"
+    if not heroes_dir.exists():
+        return None
+    for cand in sorted(heroes_dir.glob("*.glb")) + sorted(heroes_dir.glob("*.gltf")):
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=str(cand))
+        imported = [o for o in bpy.data.objects if o not in before]
+        if imported:
+            root = bpy.data.objects.new("HeroRoot", None)
+            bpy.context.collection.objects.link(root)
+            root.location = (0.0, 0.4, 0.0)
+            for o in imported:
+                if o.parent is None:
+                    o.parent = root
+            return root
+    return None
 
 
 def main() -> None:
@@ -325,8 +398,16 @@ def main() -> None:
     total_frames = max(1, int(round(total_dur * args.fps)))
 
     _clear_scene()
-    _build_bedroom()
-    hero = _build_hero()
+    world_name = str(synced.get("world", "bedroom_day"))
+    if not _try_load_custom_world(world_name):
+        _build_bedroom()
+    custom_root = _try_load_custom_hero()
+    hero = _build_hero() if custom_root is None else {
+        "root": custom_root, "torso": custom_root, "head": custom_root,
+        "arm_l": custom_root, "arm_r": custom_root, "brow_l": custom_root,
+        "brow_r": custom_root, "mouth": custom_root, "puffs": [],
+        "leg_l": custom_root, "leg_r": custom_root,
+    }
     cam, target = _setup_lighting_and_camera()
 
     scene = bpy.context.scene
@@ -334,6 +415,7 @@ def main() -> None:
     scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
     if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
         scene.eevee.taa_render_samples = 8 if args.mode == "preview" else 16
+    _enable_compositor_bloom(scene)
 
     scene.render.fps = args.fps
     scene.frame_start = 1

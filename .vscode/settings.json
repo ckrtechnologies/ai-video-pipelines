@@ -1,0 +1,14 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/python/venv/bin/python",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/python",
+    "${workspaceFolder}/python/app",
+    "${workspaceFolder}/python/pipelines/faceless",
+    "${workspaceFolder}/python/pipelines/canvas_evolution",
+    "${workspaceFolder}/python/pipelines/hyperframe",
+    "${workspaceFolder}/python/pipelines/cartoon_stick",
+    "${workspaceFolder}/python/pipelines/shorts_diorama",
+    "${workspaceFolder}/python/pipelines/what_if_3d",
+    "${workspaceFolder}/python/pipelines/what_if_2d"
+  ]
+}

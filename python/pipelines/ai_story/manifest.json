@@ -1,0 +1,8 @@
+{
+  "id": "ai_story",
+  "name": "AI Story Animation (Kie.ai Wan 3.0 + Flux)",
+  "description": "Cinematic AI storytelling with Flux Kontext consistent keyframes, Wan 3.0 Image-to-Video animation, edge-tts narration, and burned-in captions (1GB VM ready)",
+  "supports_1gb_vm": true,
+  "prompt_file": "pipelines/ai_story/STORY_PROMPT.md",
+  "default_style": "warm_cinematic"
+}

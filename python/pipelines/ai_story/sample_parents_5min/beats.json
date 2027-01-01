@@ -1,0 +1,564 @@
+{
+  "title": "The TimeLedger: What If Every Scroll Cost You One Hour With Your Parents?",
+  "aspect_ratio": "16:9",
+  "voice": "en-US-AndrewNeural",
+  "image_model": "flux1-kontext",
+  "video_model": "wan/3-0-video",
+  "burn_captions": true,
+  "beats": [
+    {
+      "scene": 1,
+      "narration": "At 11:42 PM, Aarav's phone vibrated with an update he never asked to install.",
+      "image_prompt": "Moody cinematic close-up of a 24-year-old man Aarav lying in a dark modern apartment bed, blue phone light illuminating his tired face, sleek smartphone screen glowing with a mysterious minimal white icon",
+      "motion_prompt": "Slow push-in on Aarav's face lit by the blue smartphone glow in the dark bedroom as he blinks tiredly",
+      "mode": "video",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 2,
+      "narration": "No app icon appeared. Just a quiet silver number in the top corner: 412 hours.",
+      "image_prompt": "Extreme macro cinematic shot of a smartphone status bar in the dark showing a subtle glowing silver counter reading 412h next to the battery icon, shallow depth of field",
+      "motion_prompt": "Subtle focus rack onto the glowing 412h counter on the phone screen",
+      "mode": "image",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 3,
+      "narration": "He assumed it was a bug, laughed once, and opened his feed.",
+      "image_prompt": "Aarav in dark apartment bed chuckling softly while thumb-scrolling through bright vertical video clips on his phone",
+      "motion_prompt": "Thumb scrolling on the phone screen with colorful light reflecting across Aarav's glasses",
+      "mode": "stock",
+      "pause_after_sec": 0.1,
+      "stock_query": "man scrolling smartphone in bed dark",
+      "tone": "cool"
+    },
+    {
+      "scene": 4,
+      "narration": "Every Sunday at eight, his mother called from a kitchen two hundred miles away.",
+      "image_prompt": "Warm cinematic film still of an aging Indian mother in a faded blue cotton saree standing in a cozy tiled kitchen, holding an old smartphone to her ear beside a steaming steel pot of chai",
+      "motion_prompt": "Gentle camera drift as the mother smiles warmly while stirring chai, waiting for the call to connect",
+      "mode": "video",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 5,
+      "narration": "That Sunday, Aarav was three reels deep when her name flashed across his screen.",
+      "image_prompt": "Close-up of Aarav's smartphone on a cluttered desk showing an incoming call from Maa while a paused video glows behind it",
+      "motion_prompt": "Phone vibrates slightly on the wooden desk as the incoming call pulses",
+      "mode": "stock",
+      "pause_after_sec": 0.1,
+      "stock_query": "smartphone incoming call desk",
+      "tone": "cool"
+    },
+    {
+      "scene": 6,
+      "narration": "He tapped 'Call you later' and went right back to scrolling.",
+      "image_prompt": "Close-up of a thumb tapping a small 'Remind me later' button on a phone screen, cold blue indoor light",
+      "motion_prompt": "Thumb taps the screen and immediately swipes upward into a bright feed",
+      "mode": "stock",
+      "pause_after_sec": 0.1,
+      "stock_query": "thumb tapping phone screen",
+      "tone": "cool"
+    },
+    {
+      "scene": 7,
+      "narration": "The silver number in the corner flickered once. 411.",
+      "image_prompt": "Macro shot of the smartphone top corner where the silver number changes from 412h to 411h with a faint red pulse",
+      "motion_prompt": "Faint red flicker around the 411h number in the dark room",
+      "mode": "image",
+      "pause_after_sec": 0.25
+    },
+    {
+      "scene": 8,
+      "narration": "He didn't notice. Nobody ever notices the first hour they lose.",
+      "image_prompt": "Wide shot of Aarav's minimalist city apartment at night, city skyline outside the window, Aarav slumped on his sofa bathed in blue screen light",
+      "motion_prompt": "Slow dolly-out across the quiet lonely apartment as city lights twinkle outside",
+      "mode": "stock",
+      "pause_after_sec": 0.2,
+      "stock_query": "lonely man apartment city night",
+      "tone": "cool"
+    },
+    {
+      "scene": 9,
+      "narration": "Every morning at six, his father sent the exact same weather screenshot and a rose emoji.",
+      "image_prompt": "Warm morning sunlight in a small town living room, an aging father with round reading glasses sitting in a cane chair carefully typing on his phone with one finger",
+      "motion_prompt": "Soft morning sunlight beams through sheer curtains as the father gently taps his phone and smiles",
+      "mode": "image",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 10,
+      "narration": "Aarav muted the chat for eight hours. Then a week. Then a month.",
+      "image_prompt": "Close-up of Aarav's phone notification shade showing 'Mute notifications: Always' selected over a family chat",
+      "motion_prompt": "Quick swipe and tap muting the chat",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "person muting phone notifications",
+      "tone": "cool"
+    },
+    {
+      "scene": 11,
+      "narration": "Three hundred and ninety-eight.",
+      "image_prompt": "Minimalist dark screen showing 398h glowing faintly in silver",
+      "motion_prompt": "Slow zoom onto 398h",
+      "mode": "image",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 12,
+      "narration": "In October, he finally took the overnight train home for Diwali.",
+      "image_prompt": "Cinematic shot of an Indian passenger train gliding through golden morning fields, Aarav looking out the window with headphones on",
+      "motion_prompt": "Golden morning light streaking past the train window as Aarav gazes out",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "train window morning countryside",
+      "tone": "warm"
+    },
+    {
+      "scene": 13,
+      "narration": "His mother had cooked his favorite meal since four in the morning.",
+      "image_prompt": "Warm home kitchen table filled with freshly made festive dishes in steel bowls, mother wiping her hands on her saree with a hopeful smile",
+      "motion_prompt": "Steam rising gently from the warm dishes in golden kitchen light",
+      "mode": "stock",
+      "pause_after_sec": 0.1,
+      "stock_query": "indian food cooking kitchen steam",
+      "tone": "warm"
+    },
+    {
+      "scene": 14,
+      "narration": "At the dinner table, his father asked how his new team was treating him.",
+      "image_prompt": "Warm dining table with Aarav, his mother, and his father sitting together; father leaning forward kindly, Aarav's hand resting near his glowing phone",
+      "motion_prompt": "Father leans in warmly asking a question while Aarav glances down at a Slack ping",
+      "mode": "video",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 15,
+      "narration": "Aarav answered 'Good, busy' without looking up from a Slack message.",
+      "image_prompt": "Close-up of Aarav's face lit by his phone below the table edge, typing rapidly with both thumbs while half-nodding",
+      "motion_prompt": "Thumbs typing fast under the table shadow",
+      "mode": "stock",
+      "pause_after_sec": 0.1,
+      "stock_query": "man typing on phone under table",
+      "tone": "cool"
+    },
+    {
+      "scene": 16,
+      "narration": "His father nodded slowly, looked at his plate, and didn't ask another question.",
+      "image_prompt": "Quiet emotional close-up of the father's face as his warm smile gently fades, looking down at his untouched plate",
+      "motion_prompt": "Subtle slow push-in on the father's quiet disappointed expression",
+      "mode": "video",
+      "pause_after_sec": 0.25
+    },
+    {
+      "scene": 17,
+      "narration": "In Aarav's pocket, the phone grew warm. Three hundred and sixty-four.",
+      "image_prompt": "Moody shot of Aarav's jeans pocket faintly glowing through the fabric, overlay counter ticking down to 364h",
+      "motion_prompt": "Faint pulse of light from the pocket",
+      "mode": "image",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 18,
+      "narration": "That night, while his parents slept ten feet away, Aarav scrolled until three AM.",
+      "image_prompt": "Dim childhood bedroom at 3 AM, Aarav lying awake scrolling on his phone while soft moonlight falls across old school trophies on the shelf",
+      "motion_prompt": "Slow pan from the dusty childhood trophies to Aarav staring at his bright phone",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "man awake in bed scrolling phone night",
+      "tone": "cool"
+    },
+    {
+      "scene": 19,
+      "narration": "And something strange happened in the hallway outside his door.",
+      "image_prompt": "Quiet shadowy hallway of the parents' house at night, a small strip of medicine blister packs and reading glasses resting on a side table",
+      "motion_prompt": "Slow eerie glide down the quiet hallway toward the parents' closed bedroom door",
+      "mode": "stock",
+      "pause_after_sec": 0.2,
+      "stock_query": "dark hallway medicine table night",
+      "tone": "cool"
+    },
+    {
+      "scene": 20,
+      "narration": "Every hour he spent staring at strangers quietly stole one from the people who raised him.",
+      "image_prompt": "Split-tone artistic film frame: cold blue social media glow on Aarav's face on the left, warm fading amber light over his parents' empty living room chairs on the right",
+      "motion_prompt": "Slow cross-fade drift across the two contrasting worlds",
+      "mode": "image",
+      "pause_after_sec": 0.25
+    },
+    {
+      "scene": 21,
+      "narration": "Six months later, Aarav got the promotion he had chased for three years.",
+      "image_prompt": "Sleek glass office overlooking a bright city, Aarav in a crisp shirt receiving congratulations with a coffee cup in hand",
+      "motion_prompt": "Confident camera arc around Aarav smiling in the glass office",
+      "mode": "stock",
+      "pause_after_sec": 0.1,
+      "stock_query": "modern glass office promotion coffee",
+      "tone": "warm"
+    },
+    {
+      "scene": 22,
+      "narration": "Bigger deadlines. Later nights. Faster thumbs.",
+      "image_prompt": "Fast-paced montage style frame of Aarav walking through a metro station staring at his phone, blurred commuters rushing past",
+      "motion_prompt": "Commuters streaking in motion blur around Aarav glued to his phone",
+      "mode": "stock",
+      "pause_after_sec": 0.1,
+      "stock_query": "commuters rushing metro station",
+      "tone": "cool"
+    },
+    {
+      "scene": 23,
+      "narration": "By May, the silver number wasn't in the hundreds anymore.",
+      "image_prompt": "Close-up of Aarav's phone screen at his desk showing the counter now reading 48h in pale amber",
+      "motion_prompt": "Slow zoom onto the amber 48h warning",
+      "mode": "image",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 24,
+      "narration": "Forty-eight hours. That was when he finally tried to delete it.",
+      "image_prompt": "Aarav sitting upright on his couch looking alarmed, frantically tapping his phone settings to find the unknown counter",
+      "motion_prompt": "Aarav tapping nervously on his phone screen in the dim apartment",
+      "mode": "image",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 25,
+      "narration": "He factory-reset his phone. He bought a new SIM card.",
+      "image_prompt": "Close-up of a smartphone showing an 'Erase All Content' progress bar on a wooden table beside a tiny SIM ejector pin",
+      "motion_prompt": "Progress bar filling slowly on the screen",
+      "mode": "stock",
+      "pause_after_sec": 0.1,
+      "stock_query": "smartphone factory reset sim card",
+      "tone": "cool"
+    },
+    {
+      "scene": 26,
+      "narration": "When the new screen booted up, the number was still waiting for him: 47.",
+      "image_prompt": "Freshly booted black welcome screen with only one tiny amber detail in the corner: 47h",
+      "motion_prompt": "Screen fades in from black revealing 47h",
+      "mode": "image",
+      "pause_after_sec": 0.2
+    },
+    {
+      "scene": 27,
+      "narration": "His hands started shaking. He finally pressed call on his mother's name.",
+      "image_prompt": "Close-up of Aarav holding the phone to his ear, genuinely anxious for the first time, staring at the apartment wall",
+      "motion_prompt": "Shallow breathing and slight hand tremor as Aarav waits for her to pick up",
+      "mode": "video",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 28,
+      "narration": "She picked up on the very first ring, as if she had been holding the phone all evening.",
+      "image_prompt": "Mother sitting on the edge of her bed in warm lamplight, her face instantly lighting up with pure relief as she answers",
+      "motion_prompt": "Mother's tired face brightens into a warm, genuine smile",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "elderly woman smiling phone call warm light",
+      "tone": "warm"
+    },
+    {
+      "scene": 29,
+      "narration": "'Did you eat?' she asked. Just those three words.",
+      "image_prompt": "Close-up of the mother speaking softly into her phone, small silver hair strands catching the warm bedside lamp",
+      "motion_prompt": "Gentle warm glow as she speaks softly",
+      "mode": "stock",
+      "pause_after_sec": 0.2,
+      "stock_query": "senior mother talking on phone",
+      "tone": "warm"
+    },
+    {
+      "scene": 30,
+      "narration": "And for the next twenty minutes, Aarav didn't touch another tab.",
+      "image_prompt": "Aarav leaning back against his sofa, laptop closed on the coffee table, actually smiling and listening",
+      "motion_prompt": "Warm peaceful camera stillness as Aarav listens and smiles",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "man smiling relaxing on sofa",
+      "tone": "warm"
+    },
+    {
+      "scene": 31,
+      "narration": "When he hung up, he checked the corner. It hadn't gone up. It was still 47.",
+      "image_prompt": "Close-up of the phone screen showing 47h steady and calm, no longer pulsing red",
+      "motion_prompt": "Calm steady glow on 47h",
+      "mode": "image",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 32,
+      "narration": "It couldn't give back the hours he had already thrown away. It could only stop the bleeding.",
+      "image_prompt": "Poignant shot of an hourglass with fine golden sand paused mid-fall in warm amber light",
+      "motion_prompt": "Tiny dust motes floating in golden light around the paused hourglass",
+      "mode": "stock",
+      "pause_after_sec": 0.2,
+      "stock_query": "hourglass sand falling golden light",
+      "tone": "warm"
+    },
+    {
+      "scene": 33,
+      "narration": "You'd think that scared him enough to change forever. It didn't.",
+      "image_prompt": "Aarav weeks later back at his glowing dual-monitor desk at midnight, cold coffee cup beside him, phone face-up",
+      "motion_prompt": "Slow pull-back showing Aarav swallowed again by bright work monitors",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "man working late dual monitors midnight",
+      "tone": "cool"
+    },
+    {
+      "scene": 34,
+      "narration": "Humans are brilliant at forgetting panic once life feels normal again.",
+      "image_prompt": "Aarav scrolling mindlessly in an elevator surrounded by mirrors reflecting endless blue phone screens",
+      "motion_prompt": "Elevator doors slowly closing on Aarav's illuminated face",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "person scrolling phone in elevator",
+      "tone": "cool"
+    },
+    {
+      "scene": 35,
+      "narration": "'Just one big launch,' he told himself. 'I'll visit them right after.'",
+      "image_prompt": "Calendar app on a monitor with every weekend crossed out in red blocks labeled 'SPRINT'",
+      "motion_prompt": "Mouse cursor dragging a 'Visit Home' calendar block two months forward",
+      "mode": "image",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 36,
+      "narration": "He missed his father's sixty-second birthday because of a slide deck.",
+      "image_prompt": "Warm quiet living room far away: a small birthday cake with two unlit candles on a table, father smiling bravely on a muted video call",
+      "motion_prompt": "Soft candlelight flicker beside the small untouched cake",
+      "mode": "stock",
+      "pause_after_sec": 0.2,
+      "stock_query": "birthday cake unlit candles table",
+      "tone": "warm"
+    },
+    {
+      "scene": 37,
+      "narration": "Eleven hours left.",
+      "image_prompt": "Dark screen corner with 11h glowing sharp crimson red",
+      "motion_prompt": "Crimson pulse on 11h",
+      "mode": "image",
+      "pause_after_sec": 0.25
+    },
+    {
+      "scene": 38,
+      "narration": "Then came a rainy Tuesday night in November.",
+      "image_prompt": "Rain pouring down a dark apartment window, neon city lights blurred into streaks on wet glass",
+      "motion_prompt": "Raindrops sliding rapidly down the dark window glass",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "raindrops on night window neon",
+      "tone": "cool"
+    },
+    {
+      "scene": 39,
+      "narration": "At 3:14 AM, Aarav woke up to a single missed call.",
+      "image_prompt": "Aarav bolting upright in bed in the pitch dark, staring at his glowing phone screen reading '1 Missed Call: Papa - 3:14 AM'",
+      "motion_prompt": "Aarav sits up sharply in bed, chest heaving as the phone illuminates his stunned face",
+      "mode": "video",
+      "pause_after_sec": 0.2
+    },
+    {
+      "scene": 40,
+      "narration": "His father had never called past nine at night in twenty-four years.",
+      "image_prompt": "Close-up of Aarav's trembling thumb calling his father back \u2014 screen shows 'No Answer'",
+      "motion_prompt": "Screen flashes 'Calling...' then 'No Answer' in harsh white light",
+      "mode": "image",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 41,
+      "narration": "He looked at the top corner of his screen. Three hours.",
+      "image_prompt": "Extreme close-up of the phone corner glowing bright blood-red: 03h",
+      "motion_prompt": "Urgent red glow pulsing on 03h",
+      "mode": "image",
+      "pause_after_sec": 0.2
+    },
+    {
+      "scene": 42,
+      "narration": "Aarav didn't pack a bag. He grabbed his keys and ran into the rain.",
+      "image_prompt": "Aarav sprinting out of his apartment building into heavy night rain, streetlamps reflecting on wet asphalt",
+      "motion_prompt": "Dynamic handheld tracking shot as Aarav runs through the pouring rain",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "man running in rain night street",
+      "tone": "cool"
+    },
+    {
+      "scene": 43,
+      "narration": "The overnight express took four hours. His phone said three.",
+      "image_prompt": "Rain-streaked train window at night, Aarav sitting forward on the edge of his seat clutching his phone with both hands",
+      "motion_prompt": "Train lights streaking outside as Aarav stares desperately at the floor",
+      "mode": "stock",
+      "pause_after_sec": 0.2,
+      "stock_query": "night train window rain",
+      "tone": "cool"
+    },
+    {
+      "scene": 44,
+      "narration": "For the first time in his life, he didn't open a single app.",
+      "image_prompt": "Aarav's phone resting on his knee showing only the lock screen clock and 02h ticking down",
+      "motion_prompt": "Train carriage gently shaking as the lock screen dims and brightens",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "person holding phone on train",
+      "tone": "cool"
+    },
+    {
+      "scene": 45,
+      "narration": "He just stared at the dark window and remembered every dinner he had stared at a screen.",
+      "image_prompt": "Reflection of Aarav's tear-filled eyes in the dark train window superimposed over passing lonely streetlights",
+      "motion_prompt": "Slow close-up onto Aarav's quiet reflection in the wet glass",
+      "mode": "stock",
+      "pause_after_sec": 0.2,
+      "stock_query": "man looking out train window reflection",
+      "tone": "cool"
+    },
+    {
+      "scene": 46,
+      "narration": "Every 'I'll call tomorrow.' Every muted message.",
+      "image_prompt": "Dreamlike flash of his mother's empty kitchen, a cooling cup of chai sitting beside a silent phone",
+      "motion_prompt": "Faint steam disappearing from the cooling cup",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "hot tea cup steam fading table",
+      "tone": "warm"
+    },
+    {
+      "scene": 47,
+      "narration": "One hour left. The train pulled into his hometown station at dawn.",
+      "image_prompt": "Blue-grey dawn at a quiet small-town railway platform, mist rising, Aarav jumping off the train before it fully stops",
+      "motion_prompt": "Aarav hurrying down the misty dawn platform toward the exit",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "train arriving misty station dawn",
+      "tone": "cool"
+    },
+    {
+      "scene": 48,
+      "narration": "He ran down the empty street he knew with his eyes closed.",
+      "image_prompt": "Quiet tree-lined neighborhood street in soft blue morning mist, Aarav running toward a small familiar house with a warm porch light on",
+      "motion_prompt": "Tracking shot running toward the house with the single glowing porch bulb",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "running down empty morning street",
+      "tone": "cool"
+    },
+    {
+      "scene": 49,
+      "narration": "Zero hours. Zero-one minutes.",
+      "image_prompt": "Close-up of the phone screen in Aarav's hand as he reaches the front door: 00:01 pulsing faintly",
+      "motion_prompt": "Hand trembling slightly on the brass door handle",
+      "mode": "image",
+      "pause_after_sec": 0.25
+    },
+    {
+      "scene": 50,
+      "narration": "He pushed the front door open, terrified of what he would find.",
+      "image_prompt": "Front wooden door swinging open into a quiet dawn-lit living room, soft golden kitchen light spilling from the hallway",
+      "motion_prompt": "Slow suspenseful push through the opening doorway",
+      "mode": "stock",
+      "pause_after_sec": 0.25,
+      "stock_query": "opening wooden front door morning light",
+      "tone": "warm"
+    },
+    {
+      "scene": 51,
+      "narration": "The house wasn't silent. The kettle was humming softly on the stove.",
+      "image_prompt": "Warm cozy kitchen at dawn: a steel kettle steaming gently on the stove, soft golden morning sun touching the counter",
+      "motion_prompt": "Gentle steam curling up from the kettle in morning sunlight",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "kettle steaming on stove morning",
+      "tone": "warm"
+    },
+    {
+      "scene": 52,
+      "narration": "His father was sitting at the wooden table, pale, a hospital wristband still on his arm.",
+      "image_prompt": "Emotional film still of the father sitting at the wooden dining table in a knit sweater, pale and tired with a white hospital wristband visible, holding a warm mug",
+      "motion_prompt": "Father slowly turns his head toward the doorway with gentle surprise and glistening eyes",
+      "mode": "video",
+      "pause_after_sec": 0.25
+    },
+    {
+      "scene": 53,
+      "narration": "His mother was asleep on the sofa beside an untouched plate, exhausted from the night.",
+      "image_prompt": "Mother peacefully asleep under a light shawl on the living room sofa, warm dawn light resting softly on her face",
+      "motion_prompt": "Slow gentle pan over the sleeping mother in quiet dawn light",
+      "mode": "stock",
+      "pause_after_sec": 0.2,
+      "stock_query": "elderly woman sleeping on sofa",
+      "tone": "warm"
+    },
+    {
+      "scene": 54,
+      "narration": "A mild chest scare at two AM. The doctors said he'd be fine \u2014 he just needed rest.",
+      "image_prompt": "Aarav kneeling beside his father's chair at the table, holding his father's hand tightly with forehead bowed in relief",
+      "motion_prompt": "Aarav gently clasps his father's hand while the father places his other hand on Aarav's shoulder",
+      "mode": "video",
+      "pause_after_sec": 0.25
+    },
+    {
+      "scene": 55,
+      "narration": "And that's when Aarav finally understood what the counter had been measuring all along.",
+      "image_prompt": "Close-up of Aarav looking up at his father with quiet tears of relief, warm morning sunlight filling the room",
+      "motion_prompt": "Warm sunlight slowly brightens across Aarav's face",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "emotional man tears morning light",
+      "tone": "warm"
+    },
+    {
+      "scene": 56,
+      "narration": "It wasn't counting down to their death. It was counting down to the moment they needed him \u2014 and he almost wasn't there.",
+      "image_prompt": "Wide warm shot of Aarav sitting beside his father at the wooden table, pouring two cups of warm chai as his mother wakes up smiling in the background",
+      "motion_prompt": "Gentle golden morning light filling the dining room as they sit together",
+      "mode": "stock",
+      "pause_after_sec": 0.25,
+      "stock_query": "family drinking tea dining table morning",
+      "tone": "warm"
+    },
+    {
+      "scene": 57,
+      "narration": "Aarav took his phone out of his pocket one last time.",
+      "image_prompt": "Close-up of Aarav's hand holding the smartphone above the warm wooden dining table",
+      "motion_prompt": "Hand slowly lowers the phone toward the table",
+      "mode": "stock",
+      "pause_after_sec": 0.15,
+      "stock_query": "hand placing phone on wooden table",
+      "tone": "warm"
+    },
+    {
+      "scene": 58,
+      "narration": "He placed it face-down on the wooden table. The screen went black.",
+      "image_prompt": "Close-up of the smartphone resting face-down on the sunlit wooden table next to two warm steaming teacups",
+      "motion_prompt": "Phone settles softly onto the wood; steam rises peacefully from the two teacups behind it",
+      "mode": "stock",
+      "pause_after_sec": 0.25,
+      "stock_query": "smartphone face down wooden table tea",
+      "tone": "warm"
+    },
+    {
+      "scene": 59,
+      "narration": "You don't have a TimeLedger app on your phone.",
+      "image_prompt": "Wide serene shot of the family sitting together at the sunlit table talking and laughing, the phone lying forgotten face-down",
+      "motion_prompt": "Slow cinematic pull-back as the family laughs together in warm morning light",
+      "mode": "stock",
+      "pause_after_sec": 0.25,
+      "stock_query": "happy family talking dining table morning",
+      "tone": "warm"
+    },
+    {
+      "scene": 60,
+      "narration": "So how many hours do you think you have left?",
+      "image_prompt": "Minimalist warm amber fade-out over the two teacups on the wooden table, soft bokeh morning light",
+      "motion_prompt": "Gentle fade with floating golden dust motes in the morning sun",
+      "mode": "stock",
+      "pause_after_sec": 0.5,
+      "stock_query": "two teacups morning sunlight bokeh",
+      "tone": "warm"
+    }
+  ]
+}

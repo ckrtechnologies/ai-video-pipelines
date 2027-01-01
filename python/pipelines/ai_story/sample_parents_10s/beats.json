@@ -1,0 +1,27 @@
+{
+  "title": "What If Every Scroll Cost You One Hour With Your Parents?",
+  "aspect_ratio": "16:9",
+  "voice": "en-US-AndrewNeural",
+  "image_model": "flux1-kontext",
+  "video_model": "wan/3-0-video",
+  "burn_captions": true,
+  "beats": [
+    {
+      "scene": 1,
+      "narration": "Every time you scroll at dinner, an hour with them quietly disappears.",
+      "image_prompt": "Warm cinematic film still of a young man sitting at a cozy wooden dining table looking down at his glowing smartphone, while his aging mother and father sit across from him waiting quietly over home-cooked dinner, soft golden lamp light, shallow depth of field, emotional realistic photography",
+      "motion_prompt": "Slow cinematic camera push-in toward the young man scrolling on his phone as his mother gently lowers her eyes and his father waits quietly at the warm dinner table, subtle warm lamp flicker",
+      "mode": "video",
+      "pause_after_sec": 0.15
+    },
+    {
+      "scene": 2,
+      "narration": "Until one day, the chairs across from you are finally empty.",
+      "image_prompt": "Same cozy wooden dining room at dusk, now quiet and dim with two empty wooden chairs across the table, two untouched cooling teacups, a smartphone resting face-down on the table, soft blue-amber twilight through the window, poignant cinematic film still",
+      "motion_prompt": "Slow gentle camera pull-back from the two empty chairs and untouched teacups as faint steam fades into the quiet golden-blue evening light",
+      "mode": "video",
+      "edit_from_prev": true,
+      "pause_after_sec": 0.3
+    }
+  ]
+}
